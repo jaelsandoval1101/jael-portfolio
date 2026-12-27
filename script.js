@@ -1,7 +1,7 @@
 :root {
-  --bg-dark: #111312;          /* 60% Carbón cinematográfico profundo */
-  --paper: #F2EFE9;            /* 30% Papel hueso cálido */
-  --accent: #E06D44;           /* 10% Terracota marcador */
+  --bg-dark: #111312;
+  --paper: #F2EFE9;
+  --accent: #E06D44;
   --glass-fill: rgba(242, 239, 233, 0.10);
   --glass-stroke: rgba(242, 239, 233, 0.26);
 }
@@ -25,7 +25,6 @@ body {
   overflow-x: clip;
 }
 
-/* Textura de grano táctil más visible pero fina */
 .grain-overlay {
   position: fixed;
   inset: 0;
@@ -35,7 +34,6 @@ body {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Luz suave que sigue al mouse */
 .cursor-spotlight {
   position: fixed;
   top: 0;
@@ -49,7 +47,6 @@ body {
   z-index: 1;
 }
 
-/* Navbar cápsula de vidrio con borde brillante superior */
 .nav-glass {
   position: fixed;
   top: 18px;
@@ -98,7 +95,6 @@ body {
   color: var(--paper);
 }
 
-/* HERO */
 .section-hero {
   position: relative;
   min-height: 100svh;
@@ -109,7 +105,6 @@ body {
   overflow: hidden;
 }
 
-/* Orbes de luz intensa detrás para activar el efecto vidrio */
 .ambient-orb {
   position: absolute;
   border-radius: 50%;
@@ -151,7 +146,6 @@ body {
   opacity: 0.72;
 }
 
-/* ESCENARIO CENTRAL */
 .hero-stage {
   position: relative;
   z-index: 5;
@@ -166,7 +160,6 @@ body {
   margin: 0 auto;
 }
 
-/* Nota hand-drawn superior */
 .hand-annotation {
   display: flex;
   flex-direction: column;
@@ -185,14 +178,13 @@ body {
   margin-top: -6px;
 }
 
-/* NOMBRE GIGANTE MIXED-TYPOGRAPHY (¡Sin cortar la J!) */
 .hero-title {
   display: flex;
   align-items: baseline;
   justify-content: center;
   font-family: "Syne", sans-serif;
   font-weight: 800;
-  font-size: clamp(5.2rem, 21vw, 19.5rem);
+  font-size: clamp(5.2rem, 19vw, 17.5rem);
   line-height: 0.92;
   letter-spacing: -0.05em;
   color: var(--paper);
@@ -201,11 +193,10 @@ body {
   text-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
 }
 
-/* Padding inferior generoso para que la curva de la J jamás se corte */
 .char-wrap {
   display: inline-block;
   overflow: hidden;
-  padding: 0.04em 0.02em 0.22em;
+  padding: 0.04em 0.02em 0.24em;
   margin-bottom: -0.18em;
 }
 
@@ -229,10 +220,9 @@ body {
   padding: 0 0.03em;
 }
 
-/* TARJETAS COLLAGE FLOTANTES */
 .collage-card {
   position: absolute;
-  width: clamp(190px, 17vw, 255px);
+  width: clamp(185px, 16vw, 245px);
   border-radius: 14px;
   padding: 8px;
   background: rgba(242, 239, 233, 0.08);
@@ -244,14 +234,14 @@ body {
 }
 
 .card-left {
-  left: 4%;
+  left: 3.5%;
   top: 14%;
   transform: rotate(-6deg);
   z-index: 4;
 }
 
 .card-right-top {
-  right: 4%;
+  right: 3.5%;
   top: 10%;
   transform: rotate(5deg);
   z-index: 7;
@@ -262,7 +252,6 @@ body {
   transform: rotate(0deg) scale(1.05);
 }
 
-/* Cinta masking tape semi-transparente */
 .tape {
   position: absolute;
   top: -11px;
@@ -272,8 +261,8 @@ body {
   height: 22px;
   background: rgba(235, 224, 198, 0.42);
   backdrop-filter: blur(4px);
-  border-left: 1px dashed rgba(0,0,0,0.2);
-  border-right: 1px dashed rgba(0,0,0,0.2);
+  border-left: 1px dashed rgba(0, 0, 0, 0.2);
+  border-right: 1px dashed rgba(0, 0, 0, 0.2);
   z-index: 10;
 }
 
@@ -319,11 +308,10 @@ body {
   opacity: 0.75;
 }
 
-/* Sello circular giratorio */
 .rotating-stamp {
   position: absolute;
   left: 17%;
-  bottom: 14%;
+  bottom: 12%;
   width: 112px;
   height: 112px;
   display: grid;
@@ -332,8 +320,8 @@ body {
 }
 
 .rotating-stamp svg {
-  width: 100%;
-  height: 100%;
+  width: 112px;
+  height: 112px;
   animation: spinSlow 18s linear infinite;
 }
 
@@ -347,12 +335,11 @@ body {
   to { transform: rotate(360deg); }
 }
 
-/* DOCK DE VIDRIO REAL (Pasa por encima de la parte baja de las letras/luces) */
 .hero-glass-dock {
   position: relative;
   z-index: 10;
-  margin-top: -12px;
-  max-width: 650px;
+  margin-top: -8px;
+  max-width: 640px;
   width: 100%;
   padding: 20px 26px;
   border-radius: 18px;
@@ -360,9 +347,7 @@ body {
   backdrop-filter: blur(22px) saturate(160%);
   -webkit-backdrop-filter: blur(22px) saturate(160%);
   border: 1px solid var(--glass-stroke);
-  box-shadow:
-    0 24px 60px rgba(0, 0, 0, 0.5),
-    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.28);
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -415,7 +400,6 @@ body {
   transform: rotate(-2deg);
 }
 
-/* CINTA MARQUEE INFERIOR */
 .hero-ticker {
   position: relative;
   z-index: 6;
@@ -446,7 +430,6 @@ body {
   100% { transform: translateX(-50%); }
 }
 
-/* RESPONSIVE MÓVIL */
 @media (max-width: 960px) {
   .hero-meta.is-center,
   .rotating-stamp,
@@ -467,19 +450,15 @@ body {
     left: auto;
     right: auto;
     top: auto;
-    width: 46%;
-    display: inline-block;
+    width: 100%;
+    max-width: 300px;
   }
 
-  /* En móvil acomodamos las 2 polaroids lado a lado debajo del dock */
-  .hero-title {
-    order: 2;
-    font-size: clamp(4.6rem, 23vw, 8.5rem);
-  }
   .hand-annotation { order: 1; }
+  .hero-title { order: 2; font-size: clamp(4.6rem, 23vw, 8.5rem); }
   .hero-glass-dock { order: 3; margin-top: 0; }
-  .card-left { order: 4; width: 100%; max-width: 300px; transform: rotate(-2deg); }
-  .card-right-top { order: 5; width: 100%; max-width: 300px; transform: rotate(2deg); }
+  .card-left { order: 4; transform: rotate(-2deg); }
+  .card-right-top { order: 5; transform: rotate(2deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
