@@ -3,90 +3,146 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JAEL — Tourism Marketing & Digital Design</title>
+  <title>JAEL — Creative Direction, Tourism & Web</title>
 
-  <!-- Tipografías gratuitas de Google Fonts: Instrument Serif, Inter y Caveat (hand-drawn) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Instrument+Serif:ital@0;1&family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 
-  <!-- Estilos -->
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="page-wrapper">
-    <!-- Textura de grano de película/papel encima de todo (no bloquea clics) -->
+    <!-- Grano cinematográfico real -->
     <div class="grain-overlay" aria-hidden="true"></div>
 
-    <!-- Navbar flotante de vidrio (Glassmorphism) -->
+    <!-- Luz que sigue sutilmente a tu cursor -->
+    <div class="cursor-spotlight" aria-hidden="true"></div>
+
+    <!-- Navbar cápsula de vidrio -->
     <nav class="nav-glass">
-      <a href="#hero" class="nav-link is-brand">JAEL</a>
-      <a href="#work" class="nav-link">Work</a>
+      <a href="#hero" class="nav-link is-brand">JAEL✳</a>
+      <a href="#work" class="nav-link">Archive (05)</a>
       <a href="#about" class="nav-link">About</a>
-      <a href="#contact" class="nav-link">Contact</a>
+      <a href="#contact" class="nav-link is-pill">Let’s talk</a>
     </nav>
 
-    <!-- Sección Hero cinemática -->
     <section id="hero" class="section-hero">
-      <!-- Fondo orgánico para que el vidrio refracté color y profundidad -->
-      <div class="hero-bg-glow" aria-hidden="true"></div>
+      <!-- Luces de fondo para que el vidrio refracte de verdad -->
+      <div class="ambient-orb orb-1" aria-hidden="true"></div>
+      <div class="ambient-orb orb-2" aria-hidden="true"></div>
 
-      <div class="hero-content">
-        <!-- Fila superior: Eyebrow + Sello editorial -->
-        <header class="hero-top">
-          <span class="hero-eyebrow">ISSUE 01 — TOURISM MARKETING &amp; DIGITAL DESIGN</span>
-          <span class="hero-stamp">MX · CA · 2027</span>
-        </header>
+      <!-- Fila superior tipo revista -->
+      <header class="hero-top">
+        <span class="hero-meta">ISSUE 01 / ARCHIVE 2026–2027</span>
+        <span class="hero-meta is-center">TOURISM MARKETING · EDITORIAL · WEB</span>
+        <span class="hero-meta">MX ⇄ CA</span>
+      </header>
 
-        <!-- Bloque central: Nota manuscrita + JAEL gigante + Subtítulo -->
-        <div class="hero-center">
-          <span class="hero-hand-note">human-made, anti-AI.</span>
+      <!-- ESCENARIO CENTRAL: Collage + Tipografía Gigante + Glass + Hand-drawn -->
+      <div class="hero-stage">
 
-          <div class="hero-mask">
-            <h1 class="hero-name">JAEL</h1>
+        <!-- Sello giratorio tipo pasaporte / archivo -->
+        <div class="rotating-stamp" data-parallax="18" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <defs>
+              <path id="circlePath" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0" />
+            </defs>
+            <text font-size="10.2" letter-spacing="2.4" fill="#E06D44">
+              <textPath href="#circlePath">HUMAN MADE • ANTI-AI • MEXICO &amp; CANADA •</textPath>
+            </text>
+          </svg>
+          <span class="stamp-star">✦</span>
+        </div>
+
+        <!-- Pieza flotante izquierda (Proyecto Estrella: Libro 50 años) -->
+        <article class="collage-card card-left" data-parallax="-28">
+          <span class="tape" aria-hidden="true"></span>
+          <div class="collage-img-wrap">
+            <!-- Placeholder editorial: cámbialo después por vg-book-hero.webp -->
+            <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=700&q=80" alt="50th Anniversary Editorial Book preview" />
           </div>
+          <div class="glass-tag">
+            <span class="tag-num">★ 01 / STAR PROJECT</span>
+            <strong>50th Anniversary Book</strong>
+            <small>150 printed copies · Art Direction</small>
+          </div>
+        </article>
 
-          <div class="hero-sub-row">
-            <p class="hero-subtitle">
-              Crafting <em>destination stories</em>, editorial print, and interactive web experiences for Canada &amp; Mexico.
-            </p>
-            <div class="hero-cta-wrap">
-              <!-- Flecha hand-drawn SVG -->
-              <svg class="hand-arrow" viewBox="0 0 80 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M2 8C24 6 48 10 68 28M68 28L55 29M68 28L66 15" stroke="#E06D44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              <a href="#work" class="hero-cta">Selected work ↓</a>
-            </div>
+        <!-- Pieza flotante derecha arriba (Co-op Canadá / BC / Whistler) -->
+        <article class="collage-card card-right-top" data-parallax="32">
+          <div class="collage-img-wrap">
+            <!-- Placeholder montaña BC: cámbialo después por coop-bc.webp -->
+            <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=700&q=80" alt="British Columbia & North America Co-op Campaigns" />
+          </div>
+          <div class="glass-tag">
+            <span class="tag-num">02 / YVR · YUL · RNO</span>
+            <strong>Co-op Campaigns</strong>
+            <small>BC, Whistler, Montréal &amp; Reno Tahoe</small>
+          </div>
+        </article>
+
+        <!-- Nota hand-drawn arriba del nombre -->
+        <div class="hand-annotation" data-parallax="-12">
+          <span>not another AI template</span>
+          <svg class="hand-svg-line" viewBox="0 0 180 22" fill="none">
+            <path class="draw-path" d="M3 16C48 5 122 4 177 14" stroke="#E06D44" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- NOMBRE MASIVO DE PUNTA A PUNTA (sin cortar la J) -->
+        <h1 class="hero-title" aria-label="JAEL">
+          <span class="char-wrap"><span class="char is-serif">J</span></span>
+          <span class="char-wrap"><span class="char">A</span></span>
+          <span class="char-wrap"><span class="char is-italic">E</span></span>
+          <span class="char-wrap"><span class="char">L</span></span>
+        </h1>
+
+        <!-- Tarjeta de vidrio verdadera cruzando encima de la composición -->
+        <div class="hero-glass-dock" data-parallax="14">
+          <p class="hero-pitch">
+            Bilingual creative marketer turning <em>destination stories</em> into tactile print, co-op campaigns &amp; interactive web.
+          </p>
+          <div class="dock-actions">
+            <a href="#work" class="btn-primary">Explore 5 projects ↓</a>
+            <span class="hand-note-side">
+              scroll or hover around!
+            </span>
           </div>
         </div>
 
-        <!-- Fila inferior: 3 tarjetas de vidrio (Glassmorphism) -->
-        <div id="work" class="hero-glass-grid">
-          <article class="glass-card">
-            <span class="card-code">01 — 50 YRS</span>
-            <h2 class="card-title">VG Tours Anniversary Book</h2>
-            <p class="card-desc">Editorial direction &amp; print design — 150 limited copies.</p>
-          </article>
-
-          <article class="glass-card">
-            <span class="card-code">02 — YVR / YUL / RNO</span>
-            <h2 class="card-title">North America Co-op Campaigns</h2>
-            <p class="card-desc">British Columbia, Whistler, Montréal &amp; Reno Tahoe.</p>
-          </article>
-
-          <article class="glass-card">
-            <span class="card-code">03 — WEB &amp; CODE</span>
-            <h2 class="card-title">Catalog, RSVP &amp; Interactive Mail</h2>
-            <p class="card-desc">Figma to Web, BC events (León &amp; Mérida) &amp; HTML email.</p>
-          </article>
-        </div>
       </div>
+
+      <!-- Barra inferior estilo cinta editorial / códigos de tus 5 proyectos -->
+      <footer id="work" class="hero-ticker">
+        <div class="ticker-track">
+          <span>01 — 50 YRS PRINT BOOK (150 COPIES)</span>
+          <span class="dot">✦</span>
+          <span>02 — BC · WHISTLER · MONTRÉAL · RENO TAHOE</span>
+          <span class="dot">✦</span>
+          <span>03 — INTERACTIVE HOLIDAY HTML MAIL</span>
+          <span class="dot">✦</span>
+          <span>04 — BC TRADE RSVP (LEÓN &amp; MÉRIDA)</span>
+          <span class="dot">✦</span>
+          <span>05 — WEB CATALOG FIGMA → CODE</span>
+          <span class="dot">✦</span>
+          <!-- Duplicado para loop infinito suave -->
+          <span>01 — 50 YRS PRINT BOOK (150 COPIES)</span>
+          <span class="dot">✦</span>
+          <span>02 — BC · WHISTLER · MONTRÉAL · RENO TAHOE</span>
+          <span class="dot">✦</span>
+          <span>03 — INTERACTIVE HOLIDAY HTML MAIL</span>
+          <span class="dot">✦</span>
+          <span>04 — BC TRADE RSVP (LEÓN &amp; MÉRIDA)</span>
+          <span class="dot">✦</span>
+          <span>05 — WEB CATALOG FIGMA → CODE</span>
+          <span class="dot">✦</span>
+        </div>
+      </footer>
     </section>
   </div>
 
-  <!-- Librerías GSAP + ScrollTrigger (100% gratis vía CDN) -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
