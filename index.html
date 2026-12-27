@@ -64,9 +64,7 @@
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
-    /* =========================================================
-       1. PRELOADER SHUTTER
-    ========================================================= */
+    /* 1. PRELOADER SHUTTER */
     .shutter-loader {
       position: fixed;
       inset: 0;
@@ -102,9 +100,7 @@
       line-height: 1;
     }
 
-    /* =========================================================
-       2. CURSOR REFINADO (NUNCA TAPA BOTONES NI FOTOS)
-    ========================================================= */
+    /* 2. CURSOR REFINADO */
     .cursor-ring {
       position: fixed;
       top: 0;
@@ -139,7 +135,6 @@
       white-space: nowrap;
     }
 
-    /* Píldora compacta desplazada un poco arriba-derecha para no tapar lo que tocas */
     .cursor-ring.is-expanded {
       width: 68px;
       height: 30px;
@@ -164,9 +159,7 @@
       .cursor-ring { display: none !important; }
     }
 
-    /* =========================================================
-       3. NAVBAR CON MINI-AVATAR PERSONAL
-    ========================================================= */
+    /* 3. NAVBAR CON TU AVATAR */
     .nav-dock {
       position: fixed;
       top: 16px;
@@ -204,8 +197,8 @@
 
     .nav-avatar-wrap {
       position: relative;
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       padding: 1.5px;
       background: linear-gradient(135deg, var(--accent), #2ECC71);
@@ -215,6 +208,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: 48% 28%;
       border-radius: 50%;
       display: block;
     }
@@ -274,9 +268,7 @@
       white-space: nowrap;
     }
 
-    /* =========================================================
-       4. HERO INTERACTIVO (AISLADO PARA EVITAR OVERLAP AL SUBIR)
-    ========================================================= */
+    /* 4. HERO INTERACTIVO */
     .hero-section {
       position: relative;
       z-index: 15;
@@ -462,7 +454,7 @@
       color: rgba(246, 242, 234, 0.78);
     }
 
-    /* ABANICO 3D (4 TARJETAS: 3 PROYECTOS + 1 TUYA EN RUTA) */
+    /* ABANICO 3D */
     .deck-stage {
       position: relative;
       height: clamp(340px, 48vh, 450px);
@@ -474,8 +466,8 @@
 
     .deck-card {
       position: absolute;
-      width: clamp(255px, 24vw, 335px);
-      aspect-ratio: 4 / 4.8;
+      width: clamp(265px, 25vw, 350px);
+      aspect-ratio: 4 / 4.5;
       border-radius: 20px;
       padding: 10px 10px 16px;
       background: rgba(255, 252, 246, 0.96);
@@ -515,7 +507,7 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      filter: saturate(1.12) contrast(1.04);
+      filter: saturate(1.08) contrast(1.03);
     }
 
     .deck-pill {
@@ -605,9 +597,7 @@
       color: var(--cream);
     }
 
-    /* =========================================================
-       5. CINTA CINÉTICA DOBLE
-    ========================================================= */
+    /* 5. CINTA CINÉTICA DOBLE */
     .velocity-marquees {
       padding: 24px 0;
       background: var(--accent);
@@ -640,9 +630,7 @@
       margin-top: 4px;
     }
 
-    /* =========================================================
-       6. GALERÍA HORIZONTAL ANCLADA (SIN EMPALMES AL SUBIR)
-    ========================================================= */
+    /* 6. GALERÍA HORIZONTAL ANCLADA */
     .horizontal-section {
       position: relative;
       z-index: 10;
@@ -740,7 +728,7 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      filter: saturate(1.12) contrast(1.04);
+      filter: saturate(1.08) contrast(1.03);
       transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
@@ -840,9 +828,7 @@
       color: #fff;
     }
 
-    /* =========================================================
-       7. ZONA PAPEL + NUEVA HOJA DE CONTACTOS CON TUS FOTOS
-    ========================================================= */
+    /* 7. ZONA PAPEL + TUS 3 FOTOS REALES OPTIMIZADAS A 4:3 */
     .paper-zone {
       background: var(--paper);
       color: var(--ink);
@@ -895,10 +881,10 @@
       color: #4A4741;
     }
 
-    /* HOJA DE CONTACTOS EDITORIAL (TUS 3 FOTOS PERSONALES) */
+    /* HOJA DE CONTACTOS EDITORIAL AJUSTADA A PROPORCIÓN 4:3 REAL */
     .personal-sheet {
       display: grid;
-      grid-template-columns: 0.95fr 1.15fr 0.9fr;
+      grid-template-columns: 1fr 1.08fr 1.08fr;
       gap: 22px;
       margin-bottom: 56px;
       align-items: stretch;
@@ -910,20 +896,20 @@
       border: 1px solid rgba(18, 20, 19, 0.12);
       border-radius: 18px;
       padding: 12px 12px 16px;
-      box-shadow: 0 18px 40px rgba(18, 20, 19, 0.07);
+      box-shadow: 0 18px 40px rgba(18, 20, 19, 0.08);
       transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
 
-    .sheet-frame:nth-child(1) { transform: rotate(-1.6deg); }
+    .sheet-frame:nth-child(1) { transform: rotate(-1.5deg); }
     .sheet-frame:nth-child(2) { transform: translateY(-8px) rotate(0.8deg); }
-    .sheet-frame:nth-child(3) { transform: rotate(1.8deg); }
+    .sheet-frame:nth-child(3) { transform: rotate(1.5deg); }
 
     .sheet-frame:hover {
       transform: translateY(-10px) rotate(0deg) scale(1.02);
-      box-shadow: 0 26px 55px rgba(18, 20, 19, 0.14);
+      box-shadow: 0 26px 55px rgba(18, 20, 19, 0.15);
       z-index: 5;
     }
 
@@ -934,29 +920,25 @@
       transform: translateX(-50%) rotate(-2deg);
       width: 74px;
       height: 20px;
-      background: rgba(255, 84, 41, 0.25);
+      background: rgba(255, 84, 41, 0.28);
       border-left: 1px dashed rgba(255, 255, 255, 0.7);
       border-right: 1px dashed rgba(255, 255, 255, 0.7);
       z-index: 4;
     }
 
     .sheet-tape.is-green {
-      background: rgba(25, 135, 84, 0.25);
+      background: rgba(25, 135, 84, 0.28);
       transform: translateX(-50%) rotate(3deg);
     }
 
     .sheet-photo {
       position: relative;
       width: 100%;
-      aspect-ratio: 4 / 4.5;
+      aspect-ratio: 4 / 3.15;
       border-radius: 12px;
       overflow: hidden;
       margin-bottom: 12px;
       background: #E5DEC9;
-    }
-
-    .sheet-frame:nth-child(2) .sheet-photo {
-      aspect-ratio: 16 / 13;
     }
 
     .sheet-photo img {
@@ -975,7 +957,7 @@
       position: absolute;
       top: 10px;
       right: 10px;
-      background: rgba(18, 20, 19, 0.75);
+      background: rgba(18, 20, 19, 0.78);
       backdrop-filter: blur(6px);
       color: #FFB099;
       font-size: 9.5px;
@@ -1014,7 +996,6 @@
       white-space: nowrap;
     }
 
-    /* Contadores Bento */
     .metrics-bento {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -1052,7 +1033,6 @@
       line-height: 1.4;
     }
 
-    /* Lista Gigante Interactiva */
     .capabilities-wrap {
       border-top: 1.5px solid var(--ink);
     }
@@ -1079,9 +1059,7 @@
       z-index: 0;
     }
 
-    .cap-row:hover .cap-curtain {
-      transform: scaleY(1);
-    }
+    .cap-row:hover .cap-curtain { transform: scaleY(1); }
 
     .cap-num, .cap-title, .cap-meta {
       position: relative;
@@ -1115,17 +1093,14 @@
       transform: translateX(16px);
     }
 
-    .cap-row:hover .cap-meta {
-      color: #FF9A7B;
-    }
+    .cap-row:hover .cap-meta { color: #FF9A7B; }
 
-    /* Ventana flotante desplazada para no tapar el cursor ni el texto central */
     .velocity-floater {
       position: fixed;
       top: 0;
       left: 0;
-      width: 265px;
-      aspect-ratio: 4 / 4.6;
+      width: 280px;
+      aspect-ratio: 4 / 3.2;
       border-radius: 18px;
       overflow: hidden;
       pointer-events: none;
@@ -1140,7 +1115,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: saturate(1.15);
+      filter: saturate(1.1);
     }
 
     .resume-strip {
@@ -1178,9 +1153,7 @@
       color: #57534C;
     }
 
-    /* =========================================================
-       8. FOOTER
-    ========================================================= */
+    /* 8. FOOTER */
     .finale-footer {
       background: var(--bg);
       color: var(--cream);
@@ -1250,9 +1223,7 @@
       color: var(--muted);
     }
 
-    /* =========================================================
-       9. MODAL DE CASO DE ESTUDIO
-    ========================================================= */
+    /* 9. MODAL */
     .case-overlay {
       position: fixed;
       inset: 0;
@@ -1296,11 +1267,10 @@
 
     .case-hero-img {
       width: 100%;
-      aspect-ratio: 16 / 9;
+      aspect-ratio: 16 / 10;
       object-fit: cover;
       border-radius: 14px;
       margin: 16px 0 20px;
-      filter: saturate(1.12);
     }
 
     .case-cols {
@@ -1366,7 +1336,7 @@
     </div>
   </div>
 
-  <!-- 2. CURSOR PERSONALIZADO NO INTRUSIVO -->
+  <!-- 2. CURSOR PERSONALIZADO -->
   <div class="cursor-ring" id="cursorRing" aria-hidden="true">
     <span class="cursor-label" id="cursorLabel">VIEW</span>
   </div>
@@ -1376,11 +1346,11 @@
     <img id="velFloaterImg" src="" alt="" />
   </div>
 
-  <!-- 3. NAVBAR CON TU AVATAR (Reemplaza src por jael-retrato.webp cuando la subas) -->
+  <!-- 3. NAVBAR CON TU FOTO REAL jael-retrato.webp -->
   <nav class="nav-dock" id="navDock">
     <a href="#hero" class="nav-logo" data-no-cursor>
       <span class="nav-avatar-wrap">
-        <img id="jael-retrato.webp" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80" alt="Jael Sandoval" />
+        <img id="foto-jael-avatar" src="jael-retrato.webp?v=2" alt="Jael Sandoval" />
         <span class="live-dot"></span>
       </span>
       <span>Jael Sandoval</span>
@@ -1392,14 +1362,14 @@
     <a href="#contact" class="nav-btn" data-magnetic data-no-cursor data-i18n="navTalk">Let’s talk</a>
   </nav>
 
-  <!-- 4. HERO INTERACTIVO -->
+  <!-- 4. HERO INTERACTIVO CON TUS FOTOS REALES EN LA BARAJA -->
   <section id="hero" class="hero-section" data-cursor="STAMP ✦">
     <div class="hero-aura" id="heroAura" aria-hidden="true"></div>
     <div class="hero-grid-lines" aria-hidden="true"></div>
     <div class="stamp-canvas" id="stampCanvas" aria-hidden="true"></div>
 
     <header class="hero-statusbar">
-      <span id="heroCoord">49.2827° N, 123.1207° W — BRITISH COLUMBIA &amp; MEXICO</span>
+      <span id="heroCoord">39.5296° N, 119.8138° W — RENO TAHOE &amp; 50TH ANNIVERSARY BOOK</span>
       <div class="status-clocks">
         <span>CDMX <strong id="clockMx">--:--</strong></span>
         <span>YVR <strong id="clockCa">--:--</strong></span>
@@ -1430,13 +1400,14 @@
         </div>
       </div>
 
-      <!-- Baraja 3D (ahora incluye también una tarjeta tuya en ruta/FAM trip) -->
+      <!-- Baraja 3D: Abre con tu foto real presentando el Libro 50 Años + tu foto en el arco de Reno -->
       <div class="deck-stage" id="deckStage" data-cursor="SHUFFLE ↻">
-        <article class="deck-card" data-aura1="rgba(255, 84, 41, 0.44)" data-aura2="rgba(234, 179, 8, 0.28)" data-coord="19.4326° N, 99.1332° W — 150 PRINTED COPIES · MEXICO CITY">
+        <!-- Tarjeta 1: Tu foto real presentando Viajes de Gala 50 Años -->
+        <article class="deck-card" data-aura1="rgba(255, 84, 41, 0.44)" data-aura2="rgba(37, 99, 235, 0.34)" data-coord="19.4326° N ⇄ RENO TAHOE — 50TH ANNIVERSARY BOOK (150 COPIES)">
           <div class="card-glare"></div>
           <div class="deck-photo">
             <span class="deck-pill" data-i18n="d1Pill">★ 01 · Star Print</span>
-            <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=900&q=85" alt="VG Tours 50th Anniversary Book" />
+            <img src="jael-accion.webp?v=2" style="object-position: center 32%;" alt="Jael Sandoval with VG Tours 50th Anniversary Book at Reno Tahoe" />
           </div>
           <div class="deck-meta">
             <div>
@@ -1447,6 +1418,23 @@
           </div>
         </article>
 
+        <!-- Tarjeta 2: Tu foto real en Reno Arch (FAM Trip) -->
+        <article class="deck-card" data-aura1="rgba(225, 29, 72, 0.44)" data-aura2="rgba(37, 99, 235, 0.40)" data-coord="39.5296° N, 119.8138° W — RENO TAHOE FAM TRIP · ON LOCATION">
+          <div class="card-glare"></div>
+          <div class="deck-photo">
+            <span class="deck-pill" data-i18n="d4Pill">✦ On Location · Reno</span>
+            <img id="foto-jael-deck" src="jael-famtrip.webp?v=2" style="object-position: center 38%;" alt="Jael Sandoval at Reno Arch FAM trip" />
+          </div>
+          <div class="deck-meta">
+            <div>
+              <span data-i18n="d4Sub">FAM Trips &amp; Trade</span>
+              <h3 data-i18n="d4Title">Reno Tahoe Mission</h3>
+            </div>
+            <span>MX ⇄ US/CA</span>
+          </div>
+        </article>
+
+        <!-- Tarjeta 3: Co-op Norteamérica -->
         <article class="deck-card" data-aura1="rgba(25, 135, 84, 0.48)" data-aura2="rgba(37, 99, 235, 0.34)" data-coord="50.1163° N, 122.9574° W — BRITISH COLUMBIA &amp; WHISTLER">
           <div class="card-glare"></div>
           <div class="deck-photo">
@@ -1462,6 +1450,7 @@
           </div>
         </article>
 
+        <!-- Tarjeta 4: Web & Eventos -->
         <article class="deck-card" data-aura1="rgba(37, 99, 235, 0.45)" data-aura2="rgba(255, 84, 41, 0.32)" data-coord="FIGMA → WEBFLOW · LEÓN &amp; MÉRIDA RSVP · MAILJET">
           <div class="card-glare"></div>
           <div class="deck-photo">
@@ -1474,23 +1463,6 @@
               <h3 data-i18n="d3Title">Catalog, RSVP &amp; Mail</h3>
             </div>
             <span data-i18n="d3Right">Interactive</span>
-          </div>
-        </article>
-
-        <!-- Tarjeta 4: Tu foto personal en FAM Trip / Dirección Creativa -->
-        <article class="deck-card" data-aura1="rgba(217, 119, 6, 0.42)" data-aura2="rgba(25, 135, 84, 0.36)" data-coord="CDMX ⇄ RENO TAHOE &amp; CANADA — ON LOCATION">
-          <div class="card-glare"></div>
-          <div class="deck-photo">
-            <span class="deck-pill" data-i18n="d4Pill">✦ The Designer</span>
-            <!-- Reemplaza por jael-famtrip.webp -->
-            <img id="jael-famtrip.webp" src="https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&fit=crop&w=900&q=85" alt="Jael Sandoval on destination FAM trip" />
-          </div>
-          <div class="deck-meta">
-            <div>
-              <span data-i18n="d4Sub">FAM Trips &amp; Trade</span>
-              <h3 data-i18n="d4Title">Jael on Location</h3>
-            </div>
-            <span>MX ⇄ CA</span>
           </div>
         </article>
 
@@ -1510,7 +1482,7 @@
     </footer>
   </section>
 
-  <!-- 5. DOBLE MARQUEE REACTIVO AL SCROLL -->
+  <!-- 5. DOBLE MARQUEE -->
   <div class="velocity-marquees" aria-hidden="true">
     <div class="v-track" id="marquee1">
       <span>DESTINATION CAMPAIGNS ✦ EDITORIAL PRINT ✦ WEBFLOW &amp; FIGMA ✦ TRADE EVENTS RSVP ✦ META ADS ✦</span>
@@ -1522,7 +1494,7 @@
     </div>
   </div>
 
-  <!-- 6. GALERÍA HORIZONTAL CON PIN LIMPIO -->
+  <!-- 6. GALERÍA HORIZONTAL CON PIN -->
   <section id="work" class="horizontal-section">
     <div class="h-sticky-wrap" id="hPinWrap">
       <div class="h-top-header">
@@ -1538,16 +1510,17 @@
       </div>
 
       <div class="h-track" id="hTrack">
+        <!-- PÓSTER 01 CON TU FOTO REAL PRESENTANDO EL LIBRO DE 50 AÑOS -->
         <article class="poster-card" style="--card-accent:#FF5429" data-case="0" data-cursor="OPEN ↗">
           <div>
             <div class="poster-visual">
               <span class="poster-sticker" data-i18n="p1Stick">★ Star Project · 150 Copies</span>
-              <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=1000&q=85" alt="VG Tours 50th Anniversary Book" />
+              <img src="jael-accion.webp?v=2" style="object-position: center 30%;" alt="VG Tours 50th Anniversary Book — El Pasaporte de Invierno" />
               <span class="poster-num">01</span>
             </div>
             <span class="poster-kicker" data-i18n="p1Kick">Editorial Design &amp; Print Production</span>
             <h3 class="poster-title" data-i18n="p1Title">VG Tours 50th Anniversary Book</h3>
-            <p class="poster-desc" data-i18n="p1Desc">Designed the flagship 50-year commemorative book and coordinated print production of 150 collector copies for international partners and clients.</p>
+            <p class="poster-desc" data-i18n="p1Desc">Designed the flagship 50-year commemorative book (“El Pasaporte de Invierno”) and coordinated print production of 150 collector copies presented to international partners.</p>
           </div>
           <div class="poster-footer">
             <div class="poster-chips"><span>150 Printed</span><span>InDesign</span><span>Pre-press</span></div>
@@ -1555,11 +1528,12 @@
           </div>
         </article>
 
+        <!-- PÓSTER 02 -->
         <article class="poster-card" style="--card-accent:#198754" data-case="1" data-cursor="OPEN ↗">
           <div>
             <div class="poster-visual">
               <span class="poster-sticker">BC · Whistler · Montréal · Reno</span>
-              <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=85" alt="North America Destination Co-op Campaigns" />
+              <img src="jael-famtrip.webp?v=2" style="object-position: center 35%;" alt="North America Destination Co-op Campaigns — Reno Tahoe" />
               <span class="poster-num">02</span>
             </div>
             <span class="poster-kicker" data-i18n="p2Kick">Destination Co-op &amp; Meta Ads</span>
@@ -1572,6 +1546,7 @@
           </div>
         </article>
 
+        <!-- PÓSTER 03 -->
         <article class="poster-card" style="--card-accent:#2563EB" data-case="2" data-cursor="OPEN ↗">
           <div>
             <div class="poster-visual">
@@ -1589,6 +1564,7 @@
           </div>
         </article>
 
+        <!-- PÓSTER 04 -->
         <article class="poster-card" style="--card-accent:#D97706" data-case="3" data-cursor="OPEN ↗">
           <div>
             <div class="poster-visual">
@@ -1606,6 +1582,7 @@
           </div>
         </article>
 
+        <!-- PÓSTER 05 -->
         <article class="poster-card" style="--card-accent:#E11D48" data-case="4" data-cursor="OPEN ↗">
           <div>
             <div class="poster-visual">
@@ -1626,7 +1603,7 @@
     </div>
   </section>
 
-  <!-- 7. ZONA PAPEL EDITORIAL: TUS FOTOS PERSONALES + MÉTRICAS + SERVICIOS -->
+  <!-- 7. ZONA PAPEL EDITORIAL: TUS 3 FOTOS PERSONALES CONECTADAS -->
   <section id="about-me" class="paper-zone">
     <div class="paper-container">
       <div class="paper-intro-grid">
@@ -1641,56 +1618,53 @@
         </p>
       </div>
 
-      <!-- HOJA DE CONTACTOS CON TUS 3 FOTOS PERSONALES -->
+      <!-- HOJA DE CONTACTOS CON TUS 3 FOTOS REALES -->
       <div class="personal-sheet">
-        <!-- FOTO TUYA 1: Retrato -->
+        <!-- FOTO 1: jael-retrato.webp -->
         <figure class="sheet-frame">
           <span class="sheet-tape" aria-hidden="true"></span>
           <div class="sheet-photo">
             <span class="film-code">35MM · PORTRAIT 01</span>
-            <!-- Sube jael-retrato.webp a GitHub y cámbialo aquí -->
-            <img id="jael-retrato.webp" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80" alt="Jael Sandoval — Graphic Designer" />
+            <img id="foto-jael-1" src="jael-retrato.webp?v=2" style="object-position: center 25%;" alt="Jael Sandoval — Graphic Designer" />
           </div>
           <figcaption class="sheet-caption">
             <div>
               <strong data-i18n="ph1Title">Jael Gibran Sandoval</strong>
-              <small data-i18n="ph1Sub">Graphic Designer · Mexico City</small>
+              <small data-i18n="ph1Sub">Graphic Designer · Tourism &amp; Culture</small>
             </div>
             <span class="sheet-hand">hey there! ✦</span>
           </figcaption>
         </figure>
 
-        <!-- FOTO TUYA 2: En destino / FAM Trip (Reno Tahoe / Nieve / Viaje) -->
+        <!-- FOTO 2: jael-famtrip.webp (Reno Arch) -->
         <figure class="sheet-frame">
           <span class="sheet-tape is-green" aria-hidden="true"></span>
           <div class="sheet-photo">
-            <span class="film-code">FAM TRIP · RENO TAHOE</span>
-            <!-- Sube jael-famtrip.webp a GitHub y cámbialo aquí -->
-            <img id="jael-famtrip.webp" src="https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&fit=crop&w=900&q=80" alt="Jael Sandoval on Destination FAM Trip" />
+            <span class="film-code">FAM TRIP · RENO NV</span>
+            <img id="foto-jael-2" src="jael-famtrip.webp?v=2" style="object-position: center 35%;" alt="Jael Sandoval at Reno Arch FAM Trip" />
           </div>
           <figcaption class="sheet-caption">
             <div>
-              <strong data-i18n="ph2Title">On-Location Product Knowledge</strong>
-              <small data-i18n="ph2Sub">FAM Trips &amp; Reverse Missions · North America</small>
+              <strong data-i18n="ph2Title">Reno Tahoe Destination Mission</strong>
+              <small data-i18n="ph2Sub">First-Hand Product Knowledge · FAM Trip</small>
             </div>
-            <span class="sheet-hand">field notes ✈</span>
+            <span class="sheet-hand">on location ✈</span>
           </figcaption>
         </figure>
 
-        <!-- FOTO TUYA 3: En producción / Libro 50 años o Evento BC -->
+        <!-- FOTO 3: jael-accion.webp (Presentando el Libro 50 Años con Partners) -->
         <figure class="sheet-frame">
           <span class="sheet-tape" aria-hidden="true"></span>
           <div class="sheet-photo">
-            <span class="film-code">PRINT &amp; TRADE · 03</span>
-            <!-- Sube jael-accion.webp a GitHub y cámbialo aquí -->
-            <img id="jael-accion.webp" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" alt="Jael Sandoval Art Direction & Trade Events" />
+            <span class="film-code">50 YRS BOOK · PARTNERS</span>
+            <img id="foto-jael-3" src="jael-accion.webp?v=2" style="object-position: center 28%;" alt="Jael Sandoval presenting VG Tours 50th Anniversary Book at Reno Tahoe" />
           </div>
           <figcaption class="sheet-caption">
             <div>
-              <strong data-i18n="ph3Title">Print &amp; Trade Execution</strong>
-              <small data-i18n="ph3Sub">150-Copy Book · BC Events · Team Lead</small>
+              <strong data-i18n="ph3Title">50th Anniversary Book Showcase</strong>
+              <small data-i18n="ph3Sub">150 Printed Copies · International Partners</small>
             </div>
-            <span class="sheet-hand">in action ✎</span>
+            <span class="sheet-hand">real print ✎</span>
           </figcaption>
         </figure>
       </div>
@@ -1716,16 +1690,16 @@
       </div>
     </div>
 
-    <!-- Lista gigante estilo @valens.psd sin que el cursor tape la foto -->
+    <!-- Lista gigante con tus fotos reales también en el preview flotante -->
     <div id="capabilities" class="capabilities-wrap">
-      <div class="cap-row" data-img="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=85" data-no-cursor>
+      <div class="cap-row" data-img="jael-famtrip.webp?v=2" data-no-cursor>
         <div class="cap-curtain"></div>
         <span class="cap-num">01</span>
         <h3 class="cap-title" data-i18n="c1">Destination Co-op &amp; Paid Social</h3>
         <span class="cap-meta">DMO Brand Approvals · Meta Ads · B2B &amp; B2C</span>
       </div>
 
-      <div class="cap-row" data-img="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=800&q=85" data-no-cursor>
+      <div class="cap-row" data-img="jael-accion.webp?v=2" data-no-cursor>
         <div class="cap-curtain"></div>
         <span class="cap-num">02</span>
         <h3 class="cap-title" data-i18n="c2">Editorial &amp; Print Production</h3>
@@ -1856,13 +1830,13 @@
         d1Pill: "★ 01 · Star Print", d1Sub: "Editorial Direction", d1Title: "VG 50th Anniversary Book", d1Right: "150 Copies",
         d2Pill: "02 · Co-op Campaigns", d2Title: "North America Co-op",
         d3Pill: "03 · Web & Trade", d3Title: "Catalog, RSVP & Mail", d3Right: "Interactive",
-        d4Pill: "✦ The Designer", d4Sub: "FAM Trips & Trade", d4Title: "Jael on Location",
+        d4Pill: "✦ On Location · Reno", d4Sub: "FAM Trips & Trade", d4Title: "Reno Tahoe Mission",
         deckBadge: "Click card to shuffle ↻",
         heroLeadTag: "Acting Marketing Area Lead · Viajes de Gala (CDMX)",
         workEye: "Selected Exhibition · Click any poster", workTitle: "Five Star Projects",
         p1Stick: "★ Star Project · 150 Copies", p1Kick: "Editorial Design & Print Production",
         p1Title: "VG Tours 50th Anniversary Book",
-        p1Desc: "Designed the flagship 50-year commemorative book and coordinated print production of 150 collector copies for international partners and clients.",
+        p1Desc: "Designed the flagship 50-year commemorative book (“El Pasaporte de Invierno”) and coordinated print production of 150 collector copies presented to international partners.",
         p2Kick: "Destination Co-op & Meta Ads", p2Title: "North America Co-op Campaigns",
         p2Desc: "Lead art direction, partner approvals, and Meta Ads across Canada & U.S. destinations—generating +153.8% conversation growth and 126K+ impressions.",
         p3Kick: "Web UX/UI · B2C & B2B Agency Zone", p3Title: "VG Digital Catalog & Webflow",
@@ -1873,9 +1847,9 @@
         p5Desc: "Institutional and seasonal email campaigns crafted in Mailjet and HTML/CSS, adapting creative for mobile reading and destination partner guidelines.",
         capEye: "● Behind the Campaigns · Acting Marketing Lead",
         paperLead: "Since mid-October 2026, acting lead for the VG Tours marketing area in Mexico City—recovering campaigns, coordinating two interns, managing partner approvals across Canada & the U.S., and representing the brand on FAM trips like Reno Tahoe.",
-        ph1Title: "Jael Gibran Sandoval", ph1Sub: "Graphic Designer · Mexico City",
-        ph2Title: "On-Location Product Knowledge", ph2Sub: "FAM Trips & Reverse Missions · North America",
-        ph3Title: "Print & Trade Execution", ph3Sub: "150-Copy Book · BC Events · Team Lead",
+        ph1Title: "Jael Gibran Sandoval", ph1Sub: "Graphic Designer · Tourism & Culture",
+        ph2Title: "Reno Tahoe Destination Mission", ph2Sub: "First-Hand Product Knowledge · FAM Trip",
+        ph3Title: "50th Anniversary Book Showcase", ph3Sub: "150 Printed Copies · International Partners",
         m1: "Printed copies of the 50th Anniversary Book",
         m2: "Meta Ads conversation growth (165 conv · 33 leads)",
         m3: "Paid social impressions & 1,391 link clicks",
@@ -1904,13 +1878,13 @@
         d1Pill: "★ 01 · Impreso Estrella", d1Sub: "Dirección Editorial", d1Title: "Libro 50 Años VG", d1Right: "150 Copias",
         d2Pill: "02 · Campañas Co-op", d2Title: "Co-op Norteamérica",
         d3Pill: "03 · Web & Eventos", d3Title: "Catálogo, RSVP & Mail", d3Right: "Interactivo",
-        d4Pill: "✦ El Diseñador", d4Sub: "FAM Trips & Destinos", d4Title: "Jael en Ruta",
+        d4Pill: "✦ En Destino · Reno", d4Sub: "FAM Trips & Trade", d4Title: "Misión Reno Tahoe",
         deckBadge: "Clic para barajar ↻",
         heroLeadTag: "Líder Interino de Marketing · Viajes de Gala (CDMX)",
         workEye: "Exhibición Seleccionada · Clic en cualquier póster", workTitle: "Cinco Proyectos Estrella",
         p1Stick: "★ Proyecto Estrella · 150 Copias", p1Kick: "Diseño Editorial y Producción Impresa",
         p1Title: "Libro Conmemorativo 50 Años VG",
-        p1Desc: "Diseñé el libro conmemorativo por los 50 años de VG Tours y coordiné la producción impresa de 150 copias para partners internacionales y clientes.",
+        p1Desc: "Diseñé el libro conmemorativo por los 50 años de VG Tours (“El Pasaporte de Invierno”) y coordiné la producción impresa de 150 copias entregadas a partners internacionales.",
         p2Kick: "Campañas Co-op y Meta Ads", p2Title: "Campañas Co-op Norteamérica",
         p2Desc: "Dirección de arte, aprobaciones con destinos de Canadá y EE. UU. y campañas en Meta Ads: +153.8% en conversaciones y más de 126K impresiones.",
         p3Kick: "Diseño Web UX/UI · B2C y Zona Agencias B2B", p3Title: "Catálogo Digital VG & Webflow",
@@ -1921,9 +1895,9 @@
         p5Desc: "Campañas institucionales y estacionales en Mailjet y HTML/CSS optimizadas para lectura móvil y lineamientos oficiales de cada destino.",
         capEye: "● Detrás de las Campañas · Líder Interino de Marketing",
         paperLead: "Desde mediados de octubre de 2026, líder interino del área de marketing en VG Tours (CDMX): recuperando campañas, coordinando a dos practicantes, aprobaciones con destinos de Canadá y EE. UU., y representando a la marca en FAM trips como Reno Tahoe.",
-        ph1Title: "Jael Gibran Sandoval", ph1Sub: "Diseñador Gráfico · Ciudad de México",
-        ph2Title: "Conocimiento de Destino en Campo", ph2Sub: "FAM Trips y Misiones Inversas · Norteamérica",
-        ph3Title: "Producción Impresa y Eventos Trade", ph3Sub: "Libro 150 Copias · Eventos BC · Coordinación",
+        ph1Title: "Jael Gibran Sandoval", ph1Sub: "Diseñador Gráfico · Turismo y Cultura",
+        ph2Title: "Misión en Destino · Reno Tahoe", ph2Sub: "Conocimiento de Producto en Campo · FAM Trip",
+        ph3Title: "Presentación Libro 50 Años VG", ph3Sub: "150 Copias Impresas · Partners Internacionales",
         m1: "Copias impresas del Libro 50 Años VG Tours",
         m2: "Crecimiento en conversaciones Meta Ads (165 conv · 33 leads)",
         m3: "Impresiones en pauta social y 1,391 clics al enlace",
@@ -1949,30 +1923,30 @@
     const CASES = [
       {
         kicker: "01 — EDITORIAL & PRINT PRODUCTION",
-        img: "https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=1300&q=85",
+        img: "jael-accion.webp?v=2",
         en: {
-          title: "VG Tours 50th Anniversary Commemorative Book",
-          summary: "Collector-grade physical publication commemorating five decades of Viajes de Gala / VG Tours.",
-          challenge: "Translate 50 years of archival photography, company history, and partner milestones into a prestigious print object.",
+          title: "VG Tours 50th Anniversary Book — “El Pasaporte de Invierno”",
+          summary: "Collector-grade physical publication commemorating five decades of Viajes de Gala / VG Tours, showcased directly with destination partners such as Reno Tahoe.",
+          challenge: "Translate 50 years of archival photography, winter destination spreads (including Lake Tahoe and Nevada), and partner milestones into a prestigious print object.",
           role: "Graphic Designer & Print Production Coordinator (InDesign, Photoshop, Illustrator, Pre-press).",
-          deliv: "Multi-chapter editorial system, cover architecture, and full print production run of 150 copies.",
-          impact: "150 physical copies printed and presented to international destination partners and top agency clients."
+          deliv: "Multi-chapter editorial system, cover architecture, and full print production run of 150 physical copies.",
+          impact: "150 physical copies printed and presented directly to international destination partners and top agency clients."
         },
         es: {
-          title: "Libro Conmemorativo 50 Años VG Tours",
-          summary: "Edición física conmemorativa celebrando cinco décadas de trayectoria turística de Viajes de Gala / VG Tours.",
-          challenge: "Transformar 50 años de archivo fotográfico, historia y alianzas internacionales en una pieza editorial impresa de colección.",
+          title: "Libro Conmemorativo 50 Años VG Tours — “El Pasaporte de Invierno”",
+          summary: "Edición física conmemorativa celebrando cinco décadas de Viajes de Gala / VG Tours, presentada directamente junto a socios internacionales como Reno Tahoe.",
+          challenge: "Transformar 50 años de historia, páginas de destinos invernales (como Lake Tahoe y Nevada) y alianzas internacionales en una pieza editorial impresa de colección.",
           role: "Diseñador Gráfico y Coordinador de Producción Impresa (InDesign, Photoshop, Illustrator, Preprensa).",
           deliv: "Sistema editorial por capítulos, diseño de portada y seguimiento de impresión de 150 ejemplares.",
-          impact: "150 copias físicas impresas y entregadas a partners de destinos internacionales y agencias clave."
+          impact: "150 copias físicas impresas y entregadas personalmente a partners de destinos internacionales y agencias clave."
         }
       },
       {
         kicker: "02 — BRITISH COLUMBIA · WHISTLER · MONTRÉAL · RENO TAHOE",
-        img: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1300&q=85",
+        img: "jael-famtrip.webp?v=2",
         en: {
           title: "North America Destination Co-op Campaigns",
-          summary: "End-to-end B2B and B2C co-op campaigns across winter, ski, and city destinations in Canada and the U.S.",
+          summary: "End-to-end B2B and B2C co-op campaigns across winter, ski, and city destinations in Canada and the U.S., backed by first-hand FAM trip experience.",
           challenge: "Recover campaign momentum as acting marketing lead while coordinating two interns and strict DMO brand approvals.",
           role: "Acting Marketing Lead & Graphic Designer (Meta Ads, Adobe Suite, Social Systems, Trade Media).",
           deliv: "Paid social ads, organic content calendars, inbound lead follow-up, and trade media evaluations.",
@@ -1980,7 +1954,7 @@
         },
         es: {
           title: "Campañas Co-op Norteamérica",
-          summary: "Campañas integrales B2B y B2C para destinos de invierno, esquí y ciudad en Canadá y Estados Unidos.",
+          summary: "Campañas integrales B2B y B2C para destinos de invierno, esquí y ciudad en Canadá y Estados Unidos, respaldadas por experiencia directa en FAM trips.",
           challenge: "Recuperar el ritmo de campañas como líder interino coordinando a dos practicantes y aprobaciones oficiales con cada DMO.",
           role: "Líder Interino de Marketing y Diseñador Gráfico (Meta Ads, Suite Adobe, Parrillas y Medios Trade).",
           deliv: "Creativos para pauta en Meta, calendarios orgánicos, seguimiento de prospectos y evaluación de medios.",
@@ -2105,7 +2079,7 @@
         .from(".deck-card", { scale: 0.84, opacity: 0, y: 45, stagger: 0.07, duration: 0.68, ease: "back.out(1.4)" }, "-=0.52");
       }
 
-      /* 2. CURSOR REFINADO (SE OCULTA SOBRE BOTONES/SERVICIOS PARA NO ESTORBAR) */
+      /* 2. CURSOR REFINADO */
       if (isDesktop) {
         const ring = document.getElementById("cursorRing");
         const label = document.getElementById("cursorLabel");
@@ -2168,7 +2142,7 @@
         });
       });
 
-      /* 4. BARAJA 3D DE 4 TARJETAS */
+      /* 4. BARAJA 3D */
       const cards = Array.from(document.querySelectorAll(".deck-card"));
       const root = document.documentElement;
       const coordEl = document.getElementById("heroCoord");
@@ -2266,7 +2240,7 @@
         });
       }
 
-      /* 7. GALERÍA HORIZONTAL CON PIN SUAVE (anticipatePin CORRIGE EL SALTO AL SUBIR) */
+      /* 7. GALERÍA HORIZONTAL CON PIN */
       const mm = gsap.matchMedia();
       mm.add("(min-width: 961px)", () => {
         if (reduceMotion) return;
@@ -2297,7 +2271,7 @@
 
       window.addEventListener("load", () => ScrollTrigger.refresh());
 
-      /* 8. CONTADORES + IMAGEN FLOTANTE DESPLAZADA */
+      /* 8. CONTADORES + IMAGEN FLOTANTE */
       document.querySelectorAll("[data-count]").forEach((el) => {
         const target = Number(el.getAttribute("data-count"));
         const obj = { val: 0 };
@@ -2342,7 +2316,7 @@
         });
       }
 
-      /* 9. COPIAR CORREO + MODAL + SWITCH EN/ES COMPLETO */
+      /* 9. COPIAR CORREO + MODAL + EN/ES */
       const copyBtn = document.getElementById("copyEmailBtn");
       copyBtn.addEventListener("click", (e) => {
         navigator.clipboard.writeText(EMAIL);
