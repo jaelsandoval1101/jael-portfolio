@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JAEL — Tourism Marketing & Digital Design</title>
+
+  <!-- Tipografías gratuitas de Google Fonts: Instrument Serif, Inter y Caveat (hand-drawn) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Textura de grano de película/papel encima de todo (no bloquea clics) -->
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <!-- Navbar flotante de vidrio (Glassmorphism) -->
+    <nav class="nav-glass">
+      <a href="#hero" class="nav-link is-brand">JAEL</a>
+      <a href="#work" class="nav-link">Work</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+
+    <!-- Sección Hero cinemática -->
+    <section id="hero" class="section-hero">
+      <!-- Fondo orgánico para que el vidrio refracté color y profundidad -->
+      <div class="hero-bg-glow" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <!-- Fila superior: Eyebrow + Sello editorial -->
+        <header class="hero-top">
+          <span class="hero-eyebrow">ISSUE 01 — TOURISM MARKETING &amp; DIGITAL DESIGN</span>
+          <span class="hero-stamp">MX · CA · 2027</span>
+        </header>
+
+        <!-- Bloque central: Nota manuscrita + JAEL gigante + Subtítulo -->
+        <div class="hero-center">
+          <span class="hero-hand-note">human-made, anti-AI.</span>
+
+          <div class="hero-mask">
+            <h1 class="hero-name">JAEL</h1>
+          </div>
+
+          <div class="hero-sub-row">
+            <p class="hero-subtitle">
+              Crafting <em>destination stories</em>, editorial print, and interactive web experiences for Canada &amp; Mexico.
+            </p>
+            <div class="hero-cta-wrap">
+              <!-- Flecha hand-drawn SVG -->
+              <svg class="hand-arrow" viewBox="0 0 80 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M2 8C24 6 48 10 68 28M68 28L55 29M68 28L66 15" stroke="#E06D44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <a href="#work" class="hero-cta">Selected work ↓</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fila inferior: 3 tarjetas de vidrio (Glassmorphism) -->
+        <div id="work" class="hero-glass-grid">
+          <article class="glass-card">
+            <span class="card-code">01 — 50 YRS</span>
+            <h2 class="card-title">VG Tours Anniversary Book</h2>
+            <p class="card-desc">Editorial direction &amp; print design — 150 limited copies.</p>
+          </article>
+
+          <article class="glass-card">
+            <span class="card-code">02 — YVR / YUL / RNO</span>
+            <h2 class="card-title">North America Co-op Campaigns</h2>
+            <p class="card-desc">British Columbia, Whistler, Montréal &amp; Reno Tahoe.</p>
+          </article>
+
+          <article class="glass-card">
+            <span class="card-code">03 — WEB &amp; CODE</span>
+            <h2 class="card-title">Catalog, RSVP &amp; Interactive Mail</h2>
+            <p class="card-desc">Figma to Web, BC events (León &amp; Mérida) &amp; HTML email.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Librerías GSAP + ScrollTrigger (100% gratis vía CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
