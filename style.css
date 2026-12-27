@@ -4,7 +4,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const isDesktop = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-  // Preparar trazo SVG hand-drawn para que se dibuje solo
   const drawPath = document.querySelector(".draw-path");
   if (drawPath) {
     const length = drawPath.getTotalLength();
@@ -14,7 +13,6 @@ document.addEventListener("DOMContentLoaded", () => {
   if (!reduceMotion) {
     const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
 
-    // 1. Letras J-A-E-L entrando grandes con giro editorial
     tl.from(".char", {
       yPercent: 120,
       rotateZ: 7,
@@ -22,7 +20,6 @@ document.addEventListener("DOMContentLoaded", () => {
       duration: 1.15,
       stagger: 0.07
     })
-    // 2. Polaroids cayendo sobre la mesa con resorte
     .from(".card-left", {
       y: 90,
       x: -40,
@@ -39,14 +36,12 @@ document.addEventListener("DOMContentLoaded", () => {
       duration: 1.1,
       ease: "back.out(1.4)"
     }, "-=0.9")
-    // 3. Dock central de vidrio esmerilado
     .from(".hero-glass-dock", {
       y: 36,
       scale: 0.95,
       opacity: 0,
       duration: 0.9
     }, "-=0.75")
-    // 4. Nota manuscrita + trazo dibujándose en vivo
     .from(".hand-annotation span", {
       opacity: 0,
       y: 10,
@@ -57,7 +52,6 @@ document.addEventListener("DOMContentLoaded", () => {
       duration: 0.7,
       ease: "power2.out"
     }, "-=0.45")
-    // 5. Navbar, metadatos y sello giratorio
     .from([".nav-glass", ".hero-top", ".rotating-stamp", ".hero-ticker"], {
       opacity: 0,
       y: -10,
@@ -66,7 +60,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }, "-=0.7");
   }
 
-  // INTERACTIVIDAD AL MOVER EL MOUSE (Parallax multicapa + Spotlight)
   if (isDesktop && !reduceMotion) {
     const spotlight = document.querySelector(".cursor-spotlight");
     const parallaxItems = document.querySelectorAll("[data-parallax]");
@@ -80,7 +73,6 @@ document.addEventListener("DOMContentLoaded", () => {
         spotY(e.clientY);
       }
 
-      // Normaliza posición del mouse (-0.5 a 0.5)
       const normX = e.clientX / window.innerWidth - 0.5;
       const normY = e.clientY / window.innerHeight - 0.5;
 
