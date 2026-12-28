@@ -1,28 +1,28 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jael Sandoval — Tourism Marketing Designer &amp; Art Direction</title>
-  <meta name="description" content="Portafolio de Jael Gibran Sandoval Sánchez — Graphic Designer & Acting Marketing Lead en Turismo Internacional (Canadá, EE. UU. y México)." />
+  <title>JAEL SANDOVAL — Art Direction, Destination Marketing &amp; Web</title>
+  <meta name="description" content="Jael Gibran Sandoval Sánchez — Graphic Designer & Acting Marketing Lead. Street-minimal art direction, North America destination campaigns, print & Webflow." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --white: #FAFAFA;
-      --pure-white: #FFFFFF;
-      --black: #080808;
-      --dark-card: #121212;
-      --ink: #111111;
-      --muted-light: #71717A;
-      --muted-dark: rgba(255, 255, 255, 0.62);
-      --accent: #FF3B1D; /* Bermellón vibrante exacto de la referencia */
-      --accent-glow: rgba(255, 59, 29, 0.88);
-      --line-light: rgba(17, 17, 17, 0.09);
-      --line-dark: rgba(255, 255, 255, 0.12);
+      --white: #F5F5F2;
+      --pure: #FFFFFF;
+      --black: #090A0A;
+      --carbon: #121314;
+      --ink: #101111;
+      --muted-dark: #686A6C;
+      --muted-light: rgba(245, 245, 242, 0.62);
+      --flare: #FF3B14;       /* Naranja-rojo eléctrico de alto aura */
+      --flare-soft: #FF6A3D;
+      --line-light: rgba(16, 17, 17, 0.10);
+      --line-dark: rgba(245, 245, 242, 0.14);
     }
 
     * {
@@ -37,1032 +37,1486 @@
     }
 
     body {
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--white);
       color: var(--ink);
+      font-family: "Plus Jakarta Sans", sans-serif;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
-      letter-spacing: -0.02em;
+    }
+
+    .mono {
+      font-family: "Space Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* Progreso minimalista al tope */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2.5px;
+      width: 100%;
+      background: var(--flare);
+      transform-origin: left center;
+      transform: scaleX(0);
+      z-index: 400;
+      pointer-events: none;
+    }
+
+    /* Grano sutil de revista urbana */
+    .grain {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      pointer-events: none;
+      opacity: 0.038;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
     /* =========================================================
-       1. NAVBAR ULTRA MÍNIMA DE 2 PASTILLAS ("Menú +" | "Contacto →")
+       1. PRELOADER SHUTTER MINIMALISTA STREET
     ========================================================= */
-    .top-pills-wrap {
+    .shutter-loader {
       position: fixed;
-      top: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 300;
+      inset: 0;
+      z-index: 600;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .shutter-half {
+      flex: 1;
+      background: var(--black);
+      color: var(--white);
       display: flex;
       align-items: center;
-      gap: 8px;
+      justify-content: space-between;
+      padding: 0 6vw;
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .shutter-count {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 800;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      letter-spacing: -0.05em;
+      color: var(--flare);
+    }
+
+    /* =========================================================
+       2. CURSOR MINIMALISTA DE PRECISIÓN
+    ========================================================= */
+    .cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      background: var(--flare);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 450;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: width 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+                  height 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+                  background 0.24s ease,
+                  opacity 0.2s ease;
+    }
+
+    .cursor-label {
+      font-family: "Space Mono", monospace;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #fff;
+      opacity: 0;
+      white-space: nowrap;
+      transition: opacity 0.18s ease;
+    }
+
+    .cursor-ring.is-expanded {
+      width: 76px;
+      height: 28px;
+      background: var(--black);
+      border: 1px solid var(--flare);
+      transform: translate(14px, -26px);
+    }
+
+    .cursor-ring.is-expanded .cursor-label { opacity: 1; }
+    .cursor-ring.is-subtle { opacity: 0; }
+
+    @media (hover: none), (pointer: coarse), (max-width: 960px) {
+      .cursor-ring { display: none !important; }
+    }
+
+    /* =========================================================
+       3. MICRO-PÍLDORA CENTRAL DE NAVEGACIÓN (ESTILO AURA LIMPIO)
+    ========================================================= */
+    .aura-nav-wrap {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 320;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .aura-pill-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 999px;
+      background: rgba(15, 16, 16, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.25);
     }
 
     .pill-menu-btn {
-      background: rgba(18, 18, 18, 0.9);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 10px 18px;
-      border-radius: 999px;
+      background: transparent;
+      border: none;
+      color: var(--white);
       font-family: inherit;
-      font-size: 13px;
-      font-weight: 500;
-      letter-spacing: -0.01em;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      transition: transform 0.25s ease, background 0.25s ease;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+      gap: 8px;
+      transition: background 0.2s ease;
     }
 
     .pill-menu-btn:hover {
-      transform: translateY(-1px);
-      background: #000;
+      background: rgba(255, 255, 255, 0.1);
     }
 
-    .pill-menu-dot {
+    .pill-dot {
       width: 6px;
       height: 6px;
       border-radius: 50%;
       background: #fff;
-      display: inline-block;
+      transition: background 0.2s ease, transform 0.2s ease;
     }
 
-    .pill-contact-btn {
-      background: rgba(24, 24, 24, 0.88);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      color: #fff;
-      text-decoration: none;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 6px 6px 6px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 500;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
-    }
-
-    .pill-contact-arrow {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: var(--accent);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-size: 13px;
-      transition: transform 0.28s ease;
-    }
-
-    .pill-contact-btn:hover {
-      background: var(--accent);
-      border-color: var(--accent);
-    }
-
-    .pill-contact-btn:hover .pill-contact-arrow {
-      background: #fff;
-      color: var(--accent);
-      transform: translateX(2px);
+    .pill-menu-btn.is-open .pill-dot {
+      background: var(--flare);
+      transform: scale(1.3);
     }
 
     .pill-lang-btn {
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(0, 0, 0, 0.1);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 11px;
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: var(--white);
+      font-family: "Space Mono", monospace;
+      font-size: 10.5px;
       font-weight: 700;
-      padding: 9px 12px;
+      padding: 7px 11px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.2s ease;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
     }
 
     .pill-lang-btn:hover {
-      background: var(--ink);
+      background: var(--white);
+      color: var(--black);
+    }
+
+    .pill-contact-btn {
+      background: var(--flare);
       color: #fff;
-    }
-
-    /* Menú desplegable minimalista */
-    .menu-dropdown {
-      position: fixed;
-      top: 70px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-12px) scale(0.96);
-      z-index: 299;
-      background: rgba(14, 14, 14, 0.94);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 22px;
-      padding: 12px;
-      min-width: 260px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
-    }
-
-    .menu-dropdown.is-open {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateX(-50%) translateY(0) scale(1);
-    }
-
-    .menu-dropdown a {
-      color: rgba(255, 255, 255, 0.86);
       text-decoration: none;
-      font-size: 14px;
-      font-weight: 500;
-      padding: 11px 16px;
-      border-radius: 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .pill-contact-btn:hover {
+      background: #ff512e;
+    }
+
+    /* Menú desplegable minimalista en vidrio oscuro */
+    .aura-dropdown {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 22px;
+      background: rgba(15, 16, 16, 0.94);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: none;
+      flex-direction: column;
+      min-width: 230px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .aura-dropdown.is-open {
+      display: flex;
+    }
+
+    .drop-link {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       transition: background 0.2s ease, color 0.2s ease;
     }
 
-    .menu-dropdown a span {
-      font-size: 11px;
-      color: rgba(255, 255, 255, 0.4);
+    .drop-link span {
+      font-family: "Space Mono", monospace;
+      font-size: 10px;
+      opacity: 0.5;
     }
 
-    .menu-dropdown a:hover {
-      background: rgba(255, 255, 255, 0.1);
-      color: #fff;
+    .drop-link:hover {
+      background: rgba(255, 59, 20, 0.16);
+      color: #FF7B5C;
     }
 
     /* =========================================================
-       2. HERO ESTILO ANGELLUIS: BLANCO PURO + B&W + GLOW ROJO/NARANJA
+       4. HERO EDITORIAL STREET-MINIMAL + LUZ QUEMADA NARANJA
     ========================================================= */
-    .hero-clean {
+    .hero-aura-section {
       position: relative;
       min-height: 100svh;
-      background: var(--pure-white);
+      background: var(--white);
+      color: var(--ink);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 96px 5vw 0;
+      padding: 26px 5vw 0;
+      overflow: hidden;
+      cursor: crosshair;
+    }
+
+    /* Franja de luz quemada naranja/roja en el borde inferior (el sello de aura) */
+    .bottom-flare-burn {
+      position: absolute;
+      left: -8%;
+      right: -8%;
+      bottom: -48px;
+      height: 195px;
+      background: linear-gradient(to top,
+        rgba(255, 46, 12, 0.96) 0%,
+        rgba(255, 78, 32, 0.62) 38%,
+        rgba(255, 110, 55, 0.15) 70%,
+        rgba(245, 245, 242, 0) 100%);
+      filter: blur(12px);
+      z-index: 8;
+      pointer-events: none;
+    }
+
+    /* Sellos urbanos minimalistas al hacer clic */
+    .stamp-canvas {
+      position: absolute;
+      inset: 0;
+      z-index: 9;
+      pointer-events: none;
       overflow: hidden;
     }
 
-    .hero-grid {
+    .ink-stamp {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      padding: 5px 12px;
+      border: 1.5px solid var(--ink);
+      font-family: "Space Mono", monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.85);
+      white-space: nowrap;
+    }
+
+    .hero-top-coords {
       position: relative;
-      z-index: 3;
-      max-width: 1400px;
+      z-index: 6;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--muted-dark);
+      padding-bottom: 14px;
+    }
+
+    .hero-editorial-grid {
+      position: relative;
+      z-index: 5;
+      max-width: 1420px;
       width: 100%;
       margin: auto auto 0;
       display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
+      grid-template-columns: 1.05fr 0.95fr;
       align-items: end;
       gap: 24px;
-      min-height: calc(100svh - 110px);
+      min-height: calc(100svh - 86px);
     }
 
-    .hero-left-meta {
-      align-self: center;
-      padding-bottom: 12vh;
+    .hero-left-type {
+      padding-bottom: clamp(90px, 14vh, 150px);
+      position: relative;
+      z-index: 10;
     }
 
-    .hero-name-clean {
-      font-size: clamp(2.4rem, 4.6vw, 4.4rem);
-      font-weight: 400;
-      line-height: 0.98;
-      letter-spacing: -0.04em;
+    .street-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 11px;
+      border: 1px solid rgba(16, 17, 17, 0.18);
+      border-radius: 4px;
+      margin-bottom: 18px;
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    .street-tag i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--flare);
+    }
+
+    /* NOMBRE SWISS GROTESK ULTRA LIMPIO + CINÉTICO */
+    .aura-display-name {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 800;
+      font-size: clamp(3.3rem, 7.2vw, 6.8rem);
+      line-height: 0.92;
+      letter-spacing: -0.045em;
       text-transform: uppercase;
       color: var(--ink);
-      margin-bottom: 20px;
+      user-select: none;
     }
 
-    .hero-role-list {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted-light);
-      line-height: 1.7;
-      margin-bottom: 22px;
+    .aura-line {
+      display: block;
     }
 
-    .hero-micro-note {
-      max-width: 34ch;
+    .k-char {
+      display: inline-block;
+      cursor: pointer;
+      will-change: transform;
+      transition: color 0.2s ease;
+    }
+
+    .hero-minimal-specs {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 8px 18px;
+      max-width: 470px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line-light);
       font-size: 13.5px;
-      line-height: 1.55;
-      color: #52525B;
     }
 
-    /* Retrato B&N monumental a la derecha */
-    .hero-portrait-stage {
-      position: relative;
+    .spec-key {
+      font-family: "Space Mono", monospace;
+      font-size: 10.5px;
+      color: var(--muted-dark);
+      text-transform: uppercase;
+      padding-top: 2px;
+    }
+
+    .spec-val {
+      color: var(--ink);
+      font-weight: 500;
+      line-height: 1.45;
+    }
+
+    .hero-quick-actions {
+      margin-top: 24px;
       display: flex;
-      justify-content: center;
-      align-items: flex-end;
-      height: 100%;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
-    .hero-portrait-frame {
+    .btn-street {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--white);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: background 0.25s ease;
+    }
+
+    .btn-street:hover {
+      background: var(--flare);
+    }
+
+    .btn-street.is-outline {
+      background: rgba(255, 255, 255, 0.75);
+      color: var(--ink);
+      border: 1px solid rgba(16, 17, 17, 0.2);
+    }
+
+    /* RETRATO EDITORIAL STREETSTYLE A LA DERECHA */
+    .hero-right-portrait {
       position: relative;
-      width: min(100%, 620px);
-      aspect-ratio: 4 / 4.3;
-      border-radius: 28px 28px 0 0;
-      overflow: hidden;
-      background: #E4E4E7;
-      box-shadow: 0 -10px 50px rgba(0, 0, 0, 0.05);
+      height: 100%;
+      min-height: 520px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
     }
 
-    .hero-portrait-frame img {
+    /* Marco editorial limpio en B&W alto contraste que se funde con el blanco y la luz naranja */
+    .portrait-monolith {
+      position: relative;
+      width: min(100%, 540px);
+      height: clamp(440px, 78vh, 720px);
+      overflow: hidden;
+      border-radius: 260px 260px 0 0;
+      background: #E7E6E1;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+    }
+
+    .portrait-monolith img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: 50% 22%;
-      filter: grayscale(100%) contrast(1.22) brightness(1.03);
-      display: block;
+      object-position: 47% 20%;
+      /* Estética editorial B&W streetstyle con contraste fuerte */
+      filter: grayscale(100%) contrast(1.24) brightness(1.04);
       transform: scale(1.03);
+      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
     }
 
-    /* Coordenada minimalista flotante a la derecha como en el video (00:01) */
-    .hero-side-tag {
-      position: absolute;
-      right: 5vw;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 6;
-      font-size: 10.5px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted-light);
+    .portrait-monolith:hover img {
+      transform: scale(1.07);
+      filter: grayscale(75%) contrast(1.2);
     }
 
-    /* LA NIEBLA BERMELLÓN DIFUMINADA ICÓNICA EN LA BASE DEL HERO */
-    .hero-red-gradient {
+    .portrait-tag-float {
       position: absolute;
-      left: -10%;
-      right: -10%;
-      bottom: -35px;
-      height: 230px;
-      z-index: 5;
-      pointer-events: none;
-      background: linear-gradient(
-        to top,
-        #FF3B1D 0%,
-        rgba(255, 59, 29, 0.86) 26%,
-        rgba(255, 59, 29, 0.32) 62%,
-        rgba(255, 59, 29, 0) 100%
-      );
-      filter: blur(8px);
+      top: 18%;
+      right: 0;
+      z-index: 11;
+      background: rgba(16, 17, 17, 0.86);
+      backdrop-filter: blur(12px);
+      color: var(--white);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-family: "Space Mono", monospace;
+      font-size: 10px;
+      line-height: 1.4;
+      letter-spacing: 0.08em;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
+    }
+
+    .portrait-tag-float strong {
+      color: var(--flare-soft);
+      display: block;
     }
 
     /* =========================================================
-       3. MANIFIESTO EN NEGRO ABSOLUTO + SCROLL TEXT REVEAL (00:03)
+       5. ESCENA 2 — CORTE A NEGRO: MANIFIESTO QUE SE ILUMINA AL SCROLL
     ========================================================= */
-    .manifesto-dark {
+    .manifesto-black {
       background: var(--black);
-      color: #fff;
-      min-height: 88svh;
+      color: var(--white);
+      min-height: 82svh;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 120px 6vw;
       position: relative;
-      z-index: 8;
+      z-index: 16;
     }
 
     .manifesto-box {
-      max-width: 1060px;
-      text-align: center;
+      max-width: 1140px;
+      width: 100%;
     }
 
-    .manifesto-text {
-      font-size: clamp(1.55rem, 3.35vw, 3.05rem);
-      font-weight: 500;
-      line-height: 1.22;
+    .manifesto-kicker {
+      color: var(--flare);
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .manifesto-scrub-text {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.75rem, 3.8vw, 3.45rem);
+      line-height: 1.14;
       letter-spacing: -0.03em;
       text-transform: uppercase;
     }
 
-    .inline-thumb {
+    .scrub-word {
       display: inline-block;
-      vertical-align: middle;
-      width: clamp(54px, 6.2vw, 84px);
-      height: clamp(30px, 3.4vw, 46px);
-      border-radius: 10px;
-      overflow: hidden;
-      margin-right: 10px;
-      transform: translateY(-4px);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: rgba(245, 245, 242, 0.18);
+      margin-right: 0.24em;
+      transition: color 0.15s ease;
     }
 
-    .inline-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+    .scrub-word.is-lit {
+      color: var(--white);
     }
 
-    .r-word {
-      opacity: 0.2;
-      transition: opacity 0.25s ease;
-    }
-
-    .r-word.is-lit {
-      opacity: 1;
+    .scrub-word.is-accent.is-lit {
+      color: var(--flare);
     }
 
     /* =========================================================
-       4. SOBRE MÍ: CORTINA SPLIT-SCREEN QUE SE ABRE AL SCROLL (00:04.6)
+       6. ESCENA 3 — RENO STREETWEAR FULL-BLEED + GLASS "SOBRE MÍ"
     ========================================================= */
-    .about-split-section {
+    .street-about-scene {
       position: relative;
-      background: var(--black);
-      min-height: 100svh;
-      overflow: hidden;
-    }
-
-    .about-split-grid {
-      min-height: 100svh;
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-    }
-
-    .about-photo-panel {
-      position: relative;
-      overflow: hidden;
-      min-height: 60svh;
-    }
-
-    .about-photo-panel img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 35%;
-      display: block;
-    }
-
-    /* Línea blanca divisoria limpia estilo video 00:04.6 */
-    .about-copy-panel {
-      background: #0D0D0E;
-      color: #fff;
-      border-left: 10px solid var(--pure-white);
-      padding: clamp(40px, 7vw, 96px);
+      min-height: 94svh;
       display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 22px;
-    }
-
-    .section-tag-mini {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent);
-    }
-
-    .about-heading {
-      font-size: clamp(2.1rem, 4vw, 3.5rem);
-      font-weight: 500;
-      letter-spacing: -0.04em;
-      text-transform: uppercase;
-      line-height: 1;
-    }
-
-    .about-p {
-      font-size: 15px;
-      line-height: 1.68;
-      color: var(--muted-dark);
-      max-width: 52ch;
-    }
-
-    .about-p strong {
-      color: #fff;
-      font-weight: 600;
-    }
-
-    .about-socials {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-      padding-top: 12px;
-      border-top: 1px solid var(--line-dark);
-    }
-
-    .about-socials a {
-      color: #fff;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 500;
-      display: inline-flex;
       align-items: center;
-      gap: 7px;
-      opacity: 0.85;
-      transition: opacity 0.2s ease, color 0.2s ease;
+      justify-content: flex-end;
+      padding: 90px 6vw;
+      overflow: hidden;
+      background: var(--black);
     }
 
-    .about-socials a:hover {
-      opacity: 1;
-      color: var(--accent);
+    .street-bg-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 35% 42%;
+      filter: contrast(1.08) saturate(1.12);
+      z-index: 0;
     }
 
-    /* =========================================================
-       5. GALERÍA EN LIENZO BLANCO: PILA CENTRAL QUE SE EXPANDE (00:05.3 → 00:06)
-    ========================================================= */
-    .white-showcase {
-      background: var(--pure-white);
-      color: var(--ink);
-      padding: 110px 5vw 120px;
+    .street-bg-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(90deg,
+        rgba(9, 10, 10, 0.18) 0%,
+        rgba(9, 10, 10, 0.55) 48%,
+        rgba(9, 10, 10, 0.88) 100%);
+    }
+
+    .about-glass-panel {
       position: relative;
+      z-index: 4;
+      max-width: 570px;
+      width: 100%;
+      padding: 38px;
+      border-radius: 24px;
+      background: rgba(14, 16, 17, 0.64);
+      backdrop-filter: blur(24px) saturate(150%);
+      -webkit-backdrop-filter: blur(24px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+      color: var(--white);
     }
 
-    .showcase-header {
-      max-width: 1360px;
-      margin: 0 auto 48px;
+    .about-glass-panel h2 {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.9rem, 3vw, 2.6rem);
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      margin: 8px 0 16px;
+    }
+
+    .about-glass-panel p {
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: rgba(245, 245, 242, 0.86);
+      margin-bottom: 14px;
+    }
+
+    .about-mini-proof {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line-dark);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .about-mini-proof strong {
+      display: block;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .about-mini-proof span {
+      font-size: 11px;
+      color: var(--muted-light);
+    }
+
+    .about-social-row {
+      margin-top: 22px;
       display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 20px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
-    .showcase-title {
-      font-size: clamp(2rem, 4.2vw, 3.6rem);
-      font-weight: 400;
-      letter-spacing: -0.04em;
-      text-transform: uppercase;
-      line-height: 1;
+    .chip-link {
+      color: var(--white);
+      text-decoration: none;
+      font-family: "Space Mono", monospace;
+      font-size: 11px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      transition: all 0.2s ease;
     }
 
-    .showcase-sub {
-      font-size: 13.5px;
-      color: var(--muted-light);
-      max-width: 42ch;
+    .chip-link:hover {
+      background: var(--flare);
+      border-color: var(--flare);
     }
 
-    /* Stage interactivo estilo 00:06.0: Palabra izquierda | Pieza central grande | Categoría derecha */
-    .spotlight-stage {
+    /* =========================================================
+       7. ESCENA 4 — TU BARAJA 3D EN LIENZO BLANCO MINIMALISTA
+          (CRAFT — [3D SHUFFLE DECK] — IMPACT, COMO 0:06 DEL VIDEO)
+    ========================================================= */
+    .white-deck-showcase {
+      background: var(--white);
+      color: var(--ink);
+      padding: 105px 5vw;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line-light);
+    }
+
+    .showcase-header-center {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .deck-editorial-arena {
       max-width: 1380px;
-      margin: 0 auto 56px;
+      margin: 0 auto;
       display: grid;
-      grid-template-columns: 180px 1fr 180px;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
       gap: 24px;
     }
 
-    .stage-side-word {
-      font-size: clamp(1.3rem, 2.2vw, 2rem);
+    .arena-side-word {
+      font-family: "Plus Jakarta Sans", sans-serif;
       font-weight: 300;
-      letter-spacing: -0.03em;
+      font-size: clamp(2.4rem, 5.2vw, 5rem);
+      letter-spacing: -0.04em;
       text-transform: uppercase;
       color: var(--ink);
+      user-select: none;
     }
 
-    .stage-side-word.is-right {
-      text-align: right;
-      color: var(--muted-light);
-    }
+    .arena-side-word.is-left { text-align: right; }
+    .arena-side-word.is-right { text-align: left; }
 
-    /* Pila central de tarjetas con abanico suave */
-    .center-stack-wrap {
+    .deck-stage {
       position: relative;
-      width: 100%;
-      max-width: 780px;
-      margin: 0 auto;
-      aspect-ratio: 16 / 10;
-      cursor: pointer;
+      width: clamp(300px, 34vw, 450px);
+      height: clamp(300px, 38vh, 390px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1200px;
+      touch-action: pan-y;
     }
 
-    .stack-back-card {
+    .deck-card {
+      position: absolute;
+      width: 100%;
+      aspect-ratio: 16 / 12.6;
+      border-radius: 18px;
+      padding: 9px 9px 13px;
+      background: var(--pure);
+      color: var(--ink);
+      box-shadow: 0 26px 60px rgba(16, 17, 17, 0.16);
+      border: 1px solid rgba(16, 17, 17, 0.08);
+      cursor: pointer;
+      user-select: none;
+      transform-style: preserve-3d;
+      overflow: hidden;
+    }
+
+    .card-glare {
       position: absolute;
       inset: 0;
-      border-radius: 20px;
-      background: #0C3B52;
-      overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
-      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+      z-index: 10;
+      background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.7), transparent 58%);
+      opacity: 0;
+      mix-blend-mode: overlay;
+      transition: opacity 0.25s ease;
     }
 
-    .stack-back-card.is-b1 {
-      transform: rotate(-4.5deg) scale(0.93) translate(-18px, 6px);
-      opacity: 0.55;
-    }
+    .deck-card:hover .card-glare { opacity: 1; }
 
-    .stack-back-card.is-b2 {
-      transform: rotate(4deg) scale(0.95) translate(18px, 4px);
-      opacity: 0.7;
-    }
-
-    .center-stack-wrap:hover .stack-back-card.is-b1 {
-      transform: rotate(-7deg) scale(0.94) translate(-34px, 8px);
-    }
-
-    .center-stack-wrap:hover .stack-back-card.is-b2 {
-      transform: rotate(6.5deg) scale(0.95) translate(34px, 6px);
-    }
-
-    .stack-main-card {
-      position: relative;
-      z-index: 5;
+    .deck-photo {
       width: 100%;
-      height: 100%;
-      border-radius: 22px;
+      height: 77%;
+      border-radius: 11px;
       overflow: hidden;
-      background: #0B2D40;
-      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.18);
-      border: 1px solid rgba(0, 0, 0, 0.08);
+      position: relative;
+      background: #0C3B52;
     }
 
-    .stack-main-card img,
-    .stack-back-card img {
+    .deck-photo img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
     }
 
-    .center-stack-wrap:hover .stack-main-card img {
-      transform: scale(1.03);
+    .deck-photo img.is-contain-mockup {
+      object-fit: contain;
+      background: radial-gradient(circle at center, #146282 0%, #092436 100%);
     }
 
-    .stack-floating-bar {
+    .deck-pill {
       position: absolute;
-      left: 18px;
-      right: 18px;
-      bottom: 18px;
-      z-index: 6;
-      background: rgba(12, 12, 12, 0.82);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      top: 9px;
+      left: 9px;
+      z-index: 3;
+      background: rgba(16, 17, 17, 0.85);
       color: #fff;
-      padding: 14px 20px;
-      border-radius: 16px;
+      font-family: "Space Mono", monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .deck-meta {
+      padding: 8px 4px 0;
       display: flex;
       justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .deck-meta h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .deck-meta span {
+      font-family: "Space Mono", monospace;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--flare);
+      text-transform: uppercase;
+    }
+
+    .deck-controls-bottom {
+      margin-top: 28px;
+      display: flex;
+      justify-content: center;
       align-items: center;
       gap: 14px;
     }
 
-    .stack-floating-bar strong {
-      font-size: 15px;
-      font-weight: 600;
+    /* =========================================================
+       8. ESCENA 5 — GALERÍA HORIZONTAL CON PIN (5 PROYECTOS)
+    ========================================================= */
+    .horizontal-section {
+      position: relative;
+      z-index: 10;
+      background: var(--black);
+      color: var(--white);
+    }
+
+    .h-sticky-wrap {
+      min-height: 100svh;
+      background: var(--black);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 84px 0 40px;
+      overflow: hidden;
+    }
+
+    .h-top-header {
+      padding: 0 5vw 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+    }
+
+    .h-top-header h2 {
+      font-weight: 800;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      letter-spacing: -0.035em;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .h-progress-pill {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: "Space Mono", monospace;
+      font-size: 11px;
+    }
+
+    .h-bar-bg {
+      width: 120px;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.16);
+      overflow: hidden;
+    }
+
+    .h-bar-fill {
+      width: 20%;
+      height: 100%;
+      background: var(--flare);
+    }
+
+    .h-track {
+      display: flex;
+      gap: 28px;
+      padding: 10px 5vw;
+      width: max-content;
+      will-change: transform;
+    }
+
+    .poster-card {
+      width: clamp(320px, 42vw, 560px);
+      flex-shrink: 0;
+      border-radius: 20px;
+      padding: 18px;
+      background: var(--carbon);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: border-color 0.3s ease, transform 0.35s ease;
+    }
+
+    .poster-card:hover {
+      border-color: var(--flare);
+      transform: translateY(-6px);
+    }
+
+    .poster-visual {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      background: radial-gradient(circle at center, #146282 0%, #092233 100%);
+    }
+
+    .poster-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .poster-card:hover .poster-visual img { transform: scale(1.05); }
+
+    .poster-sticker {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 3;
+      background: rgba(9, 10, 10, 0.84);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff;
+      font-family: "Space Mono", monospace;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .poster-kicker {
+      font-family: "Space Mono", monospace;
+      font-size: 10.5px;
+      color: var(--flare);
+      text-transform: uppercase;
+      margin-bottom: 6px;
       display: block;
     }
 
-    .stack-floating-bar span {
-      font-size: 12px;
-      color: rgba(255, 255, 255, 0.68);
+    .poster-title {
+      font-size: clamp(1.45rem, 2.2vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      margin-bottom: 10px;
     }
 
-    .stack-open-pill {
-      background: var(--accent);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 8px 15px;
-      border-radius: 999px;
-      white-space: nowrap;
+    .poster-tension {
+      font-size: 0.88rem;
+      color: rgba(245, 245, 242, 0.9);
+      background: rgba(255, 59, 20, 0.09);
+      border-left: 2px solid var(--flare);
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      line-height: 1.45;
     }
 
-    /* Selector limpio de los 5 proyectos debajo del stage central */
-    .project-pills-nav {
-      max-width: 980px;
-      margin: 0 auto;
+    .poster-desc {
+      font-size: 0.9rem;
+      color: var(--muted-light);
+      line-height: 1.52;
+      margin-bottom: 16px;
+    }
+
+    .poster-footer {
       display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid var(--line-dark);
     }
 
-    .proj-selector-btn {
-      background: #F4F4F5;
-      border: 1px solid rgba(0, 0, 0, 0.07);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 500;
+    .poster-arrow {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--black);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+    }
+
+    .poster-card:hover .poster-arrow {
+      transform: rotate(-45deg);
+      background: var(--flare);
+      color: #fff;
+    }
+
+    .mobile-swipe-hint { display: none; }
+
+    /* =========================================================
+       9. ESCENA 6 — SISTEMA DE PESTAÑAS EN VIDRIO OSCURO SOBRE ATMÓSFERA
+          (INSPIRADO EN EL BLOQUE GLASS DE 0:07 DEL VIDEO)
+    ========================================================= */
+    .glass-modes-scene {
+      position: relative;
+      padding: 110px 5vw;
+      background: var(--black);
+      color: var(--white);
+      overflow: hidden;
+    }
+
+    .modes-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+      opacity: 0.34;
+      filter: contrast(1.15) saturate(0.9);
+    }
+
+    .modes-bg-gradient {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(255, 59, 20, 0.22), rgba(9, 10, 10, 0.92) 75%);
+    }
+
+    .modes-inner {
+      position: relative;
+      z-index: 4;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .modes-title {
+      font-weight: 800;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      letter-spacing: -0.035em;
+      text-transform: uppercase;
+      margin: 8px 0 26px;
+    }
+
+    .glass-tabs-bar {
+      display: inline-flex;
+      gap: 6px;
+      padding: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .mode-tab {
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.72);
+      font-family: "Space Mono", monospace;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
       padding: 10px 18px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.22s ease;
     }
 
-    .proj-selector-btn:hover {
-      background: #E4E4E7;
+    .mode-tab.is-active {
+      background: var(--white);
+      color: var(--black);
     }
 
-    .proj-selector-btn.is-active {
-      background: var(--ink);
-      color: #fff;
-      border-color: var(--ink);
-    }
-
-    /* =========================================================
-       6. SECCIÓN GLASSMORPHISM SOBRE PAISAJE CINEMÁTICO (00:06.6 → 00:08)
-          (Adaptado a Especialidades / Cómo Trabajo para Equipos y Clientes)
-    ========================================================= */
-    .glass-landscape-section {
-      position: relative;
-      min-height: 95svh;
-      padding: 110px 5vw;
-      display: flex;
-      align-items: center;
-      overflow: hidden;
-      color: #fff;
-    }
-
-    .landscape-bg {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-    }
-
-    .landscape-bg img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 35%;
-      filter: brightness(0.68) contrast(1.08) saturate(1.1);
-      transform: scale(1.04);
-    }
-
-    .landscape-warm-tint {
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(circle at 20% 30%, rgba(255, 120, 50, 0.28), transparent 55%),
-        linear-gradient(to bottom, rgba(10, 10, 10, 0.45), rgba(10, 10, 10, 0.78));
-    }
-
-    .glass-container {
-      position: relative;
-      z-index: 3;
-      max-width: 1180px;
-      width: 100%;
-      margin: 0 auto;
-    }
-
-    .glass-big-label {
-      font-size: clamp(2.1rem, 4vw, 3.4rem);
-      font-weight: 400;
-      letter-spacing: -0.03em;
-      text-transform: uppercase;
-      margin-bottom: 28px;
-    }
-
-    /* Tarjeta maestra de vidrio oscuro esmerilado con pestañas (idéntica a 00:07.3) */
-    .frosted-panel {
-      background: rgba(16, 16, 18, 0.56);
-      backdrop-filter: blur(26px) saturate(140%);
-      -webkit-backdrop-filter: blur(26px) saturate(140%);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 26px;
-      padding: clamp(24px, 4vw, 44px);
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
-    }
-
-    .frosted-tabs {
-      display: flex;
-      gap: 24px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-      padding-bottom: 16px;
-      margin-bottom: 32px;
-      overflow-x: auto;
-    }
-
-    .frosted-tab {
-      background: none;
-      border: none;
-      color: rgba(255, 255, 255, 0.5);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      cursor: pointer;
-      padding-bottom: 6px;
-      white-space: nowrap;
-      position: relative;
-      transition: color 0.2s ease;
-    }
-
-    .frosted-tab.is-active {
-      color: #fff;
-    }
-
-    .frosted-tab.is-active::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -17px;
-      height: 2px;
-      background: var(--accent);
-    }
-
-    .frosted-body {
+    .glass-mode-card {
+      border-radius: 24px;
+      padding: 38px;
+      background: rgba(16, 18, 19, 0.66);
+      backdrop-filter: blur(26px) saturate(150%);
+      -webkit-backdrop-filter: blur(26px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
       display: grid;
       grid-template-columns: 0.9fr 1.1fr;
-      gap: 40px;
+      gap: 36px;
       align-items: center;
     }
 
-    .frosted-highlight-metric {
+    .mode-big-metric {
+      font-weight: 800;
       font-size: clamp(2.6rem, 5vw, 4.4rem);
-      font-weight: 500;
       letter-spacing: -0.04em;
       line-height: 1;
-      margin-bottom: 12px;
-    }
-
-    .frosted-role-desc {
-      font-size: 15px;
-      color: rgba(255, 255, 255, 0.78);
-      line-height: 1.6;
-      margin-bottom: 24px;
-    }
-
-    .frosted-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: #fff;
-      color: var(--ink);
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 12px 22px;
-      border-radius: 999px;
-      transition: background 0.25s ease, color 0.25s ease;
-    }
-
-    .frosted-cta:hover {
-      background: var(--accent);
       color: #fff;
+      margin-bottom: 10px;
     }
 
-    .frosted-checklist-title {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.5);
-      margin-bottom: 16px;
+    .mode-big-metric span { color: var(--flare); }
+
+    .mode-sub {
+      font-size: 1rem;
+      color: rgba(245, 245, 242, 0.85);
+      line-height: 1.55;
     }
 
-    .frosted-list {
+    .mode-checklist {
       list-style: none;
       display: grid;
-      gap: 14px;
+      gap: 12px;
     }
 
-    .frosted-list li {
+    .mode-checklist li {
       display: flex;
       align-items: flex-start;
       gap: 12px;
-      font-size: 14px;
-      line-height: 1.5;
-      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.95rem;
+      color: rgba(245, 245, 242, 0.92);
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
 
-    .check-icon {
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      display: grid;
-      place-items: center;
-      font-size: 11px;
-      flex-shrink: 0;
-      margin-top: 1px;
+    .mode-checklist li i {
+      color: var(--flare);
+      font-style: normal;
+      font-weight: 800;
     }
 
     /* =========================================================
-       7. DESTINOS Y RESULTADOS EN BLANCO + TARJETAS 3D FLOTANTES (00:08.6)
+       10. ESCENA 7 — BLANCO PURO: ANILLO ORBITAL 3D DE DESTINOS
+           + MÉTRICAS + LISTA INTERACTIVA CON FLOATER
     ========================================================= */
-    .brands-results-white {
-      background: var(--pure-white);
+    .partners-results-white {
+      background: var(--white);
       color: var(--ink);
-      padding: 120px 5vw;
+      padding: 100px 0 90px;
+      position: relative;
+      z-index: 18;
+    }
+
+    .pr-container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 0 5vw;
+    }
+
+    /* Carrusel Orbital 3D estilo 0:09 del video */
+    .orbit-stage {
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1100px;
+      margin-bottom: 44px;
       overflow: hidden;
     }
 
-    .brands-inner {
-      max-width: 1320px;
-      margin: 0 auto;
+    .orbit-ring {
+      position: relative;
+      width: 240px;
+      height: 64px;
+      transform-style: preserve-3d;
+      animation: spinOrbit 24s linear infinite;
     }
 
-    /* Abanico flotante 3D de destinos oficiales estilo 00:08.6 */
-    .floating-logos-arc {
+    .orbit-item {
+      position: absolute;
+      inset: 0;
       display: flex;
-      justify-content: center;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 18px;
-      margin-bottom: 72px;
-      perspective: 1000px;
-    }
-
-    .logo-tile-3d {
-      background: #FFFFFF;
-      border: 1px solid rgba(0, 0, 0, 0.1);
-      border-radius: 16px;
-      padding: 20px 28px;
-      min-width: 190px;
-      text-align: center;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.07);
-      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
-    }
-
-    .logo-tile-3d:nth-child(1) { transform: rotate(-6deg) translateY(14px); }
-    .logo-tile-3d:nth-child(2) { transform: rotate(-3deg) translateY(4px); }
-    .logo-tile-3d:nth-child(3) { transform: rotate(0deg) translateY(-4px); border-color: var(--ink); }
-    .logo-tile-3d:nth-child(4) { transform: rotate(3deg) translateY(4px); }
-    .logo-tile-3d:nth-child(5) { transform: rotate(6deg) translateY(14px); }
-
-    .logo-tile-3d:hover {
-      transform: rotate(0deg) translateY(-8px) scale(1.05);
-      border-color: var(--accent);
-      z-index: 5;
-    }
-
-    .logo-tile-3d strong {
-      display: block;
-      font-size: 15px;
+      justify-content: center;
+      font-family: "Plus Jakarta Sans", sans-serif;
       font-weight: 800;
-      letter-spacing: -0.02em;
-      text-transform: uppercase;
-    }
-
-    .logo-tile-3d span {
-      font-size: 10.5px;
-      font-weight: 600;
+      font-size: 1.05rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--muted-light);
+      color: var(--ink);
+      border: 1.5px solid rgba(16, 17, 17, 0.22);
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 8px;
+      backface-visibility: visible;
+      white-space: nowrap;
+      padding: 0 16px;
     }
 
-    .results-heading {
-      font-size: clamp(1.9rem, 3.6vw, 3.1rem);
-      font-weight: 400;
+    @keyframes spinOrbit {
+      from { transform: rotateX(-8deg) rotateY(0deg); }
+      to   { transform: rotateX(-8deg) rotateY(360deg); }
+    }
+
+    .pr-heading-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      padding-bottom: 22px;
+      border-bottom: 1.5px solid var(--ink);
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .pr-heading-row h2 {
+      font-weight: 300;
+      font-size: clamp(2.1rem, 4.4vw, 3.8rem);
       letter-spacing: -0.035em;
       text-transform: uppercase;
-      margin-bottom: 36px;
-      padding-bottom: 18px;
+      line-height: 1;
+    }
+
+    .pr-heading-row h2 strong { font-weight: 800; }
+
+    .clean-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-bottom: 76px;
+    }
+
+    .clean-stat {
+      padding: 20px 0;
       border-bottom: 1px solid var(--line-light);
     }
 
-    .results-numbers-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 28px;
-    }
-
-    .res-metric-box strong {
-      display: block;
-      font-size: clamp(2.6rem, 4.8vw, 4.2rem);
-      font-weight: 300;
+    .clean-stat-num {
+      font-weight: 800;
+      font-size: clamp(2.5rem, 4.4vw, 3.9rem);
       letter-spacing: -0.04em;
       line-height: 1;
-      margin-bottom: 10px;
+      display: block;
+      margin-bottom: 8px;
       color: var(--ink);
     }
 
-    .res-metric-box p {
-      font-size: 13.5px;
-      color: var(--muted-light);
-      line-height: 1.5;
+    .clean-stat-label {
+      font-size: 12.5px;
+      color: var(--muted-dark);
+      font-weight: 600;
+      line-height: 1.45;
     }
 
-    /* =========================================================
-       8. FOOTER MONUMENTAL ESTILO "angelluis." (00:02.0)
-    ========================================================= */
-    .signature-footer {
+    /* Lista interactiva con cortina y preview flotante */
+    .capabilities-wrap {
+      border-top: 1.5px solid var(--ink);
+    }
+
+    .cap-row {
+      position: relative;
+      border-bottom: 1px solid var(--line-light);
+      padding: 24px 5vw;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .cap-row-main {
+      display: grid;
+      grid-template-columns: 64px 1fr auto;
+      align-items: center;
+      gap: 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cap-curtain {
+      position: absolute;
+      inset: 0;
       background: var(--black);
-      color: #fff;
-      padding: 90px 5vw 38px;
+      transform: scaleY(0);
+      transform-origin: center;
+      transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 0;
+    }
+
+    @media (hover: hover) and (min-width: 961px) {
+      .cap-row:hover .cap-curtain { transform: scaleY(1); }
+      .cap-row:hover .cap-title {
+        color: var(--white);
+        transform: translateX(14px);
+      }
+      .cap-row:hover .cap-meta { color: var(--flare-soft); }
+    }
+
+    .cap-num {
+      font-family: "Space Mono", monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--flare);
+    }
+
+    .cap-title {
+      font-weight: 800;
+      font-size: clamp(1.5rem, 3.2vw, 2.75rem);
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      transition: color 0.3s ease, transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .cap-meta {
+      font-family: "Space Mono", monospace;
+      font-size: 11px;
+      color: var(--muted-dark);
+      text-align: right;
+      transition: color 0.3s ease;
+    }
+
+    .cap-mobile-drawer {
+      display: none;
+      position: relative;
+      z-index: 2;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--line-light);
+    }
+
+    .cap-mobile-drawer img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 8px;
+    }
+
+    .velocity-floater {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 330px;
+      aspect-ratio: 16 / 10;
+      border-radius: 14px;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 330;
+      opacity: 0;
+      transform: translate(28px, -55%) scale(0.84);
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.35);
+      border: 3px solid #fff;
+      background: #0C3B52;
+    }
+
+    .velocity-floater img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Créditos minimalistas */
+    .resume-strip {
+      max-width: 1380px;
+      margin: 72px auto 0;
+      padding: 0 5vw;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    .resume-col h4 {
+      font-family: "Space Mono", monospace;
+      font-size: 11px;
+      color: var(--flare);
+      text-transform: uppercase;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line-light);
+      margin-bottom: 16px;
+    }
+
+    .resume-item { margin-bottom: 16px; }
+    .resume-item strong { display: block; font-size: 1.05rem; font-weight: 800; }
+    .resume-item span { font-size: 12.5px; color: var(--muted-dark); }
+
+    /* =========================================================
+       11. FOOTER STREET-MINIMAL NEGRO + FLARE INFERIOR
+    ========================================================= */
+    .finale-footer {
+      background: var(--black);
+      color: var(--white);
+      padding: 100px 5vw 48px;
       position: relative;
       overflow: hidden;
     }
 
-    .sig-inner {
-      max-width: 1400px;
+    .footer-flare {
+      position: absolute;
+      left: -10%;
+      right: -10%;
+      bottom: -60px;
+      height: 180px;
+      background: radial-gradient(ellipse at center, rgba(255, 59, 20, 0.55), transparent 70%);
+      filter: blur(24px);
+      pointer-events: none;
+    }
+
+    .finale-inner {
+      max-width: 1380px;
       margin: 0 auto;
+      position: relative;
+      z-index: 2;
     }
 
-    /* Tarjeta flotante B&W inclinada encima de la firma gigante */
-    .footer-floating-card {
-      width: clamp(210px, 22vw, 290px);
-      aspect-ratio: 16 / 10;
-      border-radius: 16px;
-      overflow: hidden;
-      margin: 0 auto 36px;
-      transform: rotate(-4deg);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    .finale-big {
+      font-weight: 800;
+      font-size: clamp(2.8rem, 8.5vw, 7.6rem);
+      line-height: 0.92;
+      letter-spacing: -0.045em;
+      text-transform: uppercase;
+      margin: 12px 0 22px;
     }
 
-    .footer-floating-card:hover {
-      transform: rotate(0deg) scale(1.05);
+    .finale-big span {
+      font-family: "Instrument Serif", serif;
+      font-style: italic;
+      font-weight: 400;
+      text-transform: none;
+      color: var(--flare);
     }
 
-    .footer-floating-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      filter: grayscale(100%) contrast(1.15);
+    .finale-pitch {
+      max-width: 56ch;
+      font-size: 1rem;
+      color: var(--muted-light);
+      margin-bottom: 32px;
+      line-height: 1.6;
     }
 
-    .footer-top-bar {
+    .finale-cta-bar {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
+      gap: 12px;
       flex-wrap: wrap;
-      gap: 18px;
-      padding-bottom: 24px;
+      padding-bottom: 52px;
       border-bottom: 1px solid var(--line-dark);
     }
 
-    .footer-question {
-      font-size: clamp(1.1rem, 1.8vw, 1.5rem);
-      font-weight: 400;
-      letter-spacing: -0.02em;
-    }
-
-    .footer-links-inline {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      flex-wrap: wrap;
-    }
-
-    .footer-links-inline a,
-    .footer-copy-btn {
-      color: rgba(255, 255, 255, 0.82);
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 500;
-      background: none;
+    .btn-flare {
+      background: var(--flare);
+      color: #fff;
       border: none;
       font-family: inherit;
-      cursor: pointer;
-      transition: color 0.2s ease;
-    }
-
-    .footer-links-inline a:hover,
-    .footer-copy-btn:hover {
-      color: var(--accent);
-    }
-
-    /* WORDMARK GIGANTE CON PUNTO ROJO/NARANJA */
-    .giant-wordmark {
-      font-size: clamp(3.6rem, 13.8vw, 14.5rem);
+      font-size: 13.5px;
       font-weight: 700;
-      letter-spacing: -0.055em;
-      line-height: 0.92;
-      text-align: center;
-      padding: 28px 0 34px;
-      user-select: none;
-      white-space: nowrap;
+      padding: 14px 26px;
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    .giant-wordmark .accent-dot {
-      color: var(--accent);
+    .btn-dark-pill {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 14px 22px;
+      border-radius: 999px;
+      text-decoration: none;
     }
 
-    .footer-legal-row {
+    .burst-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 500;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--flare);
+      color: #fff;
+      font-family: "Space Mono", monospace;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .finale-bottom {
+      padding-top: 22px;
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
-      font-size: 10.5px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.42);
-      padding-top: 18px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 11.5px;
+      color: var(--muted-light);
     }
 
     /* =========================================================
-       9. MODAL LIMPIO PARA LEER CADA UNO DE LOS 5 CASOS
+       12. MODAL DE CASO DE ESTUDIO
     ========================================================= */
-    .clean-modal-overlay {
+    .case-overlay {
       position: fixed;
       inset: 0;
-      z-index: 450;
-      background: rgba(0, 0, 0, 0.82);
+      z-index: 520;
+      background: rgba(5, 6, 6, 0.86);
       backdrop-filter: blur(16px);
       display: none;
       align-items: center;
@@ -1070,829 +1524,1587 @@
       padding: 18px;
     }
 
-    .clean-modal-overlay.is-open {
-      display: flex;
-    }
+    .case-overlay.is-open { display: flex; }
 
-    .clean-modal-card {
-      background: #111113;
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 24px;
-      max-width: 860px;
+    .case-dialog {
+      background: #111314;
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 22px;
+      max-width: 900px;
       width: 100%;
       max-height: 90vh;
       overflow-y: auto;
-      padding: clamp(22px, 4vw, 38px);
-      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.7);
+      padding: 32px;
     }
 
-    .modal-close-x {
+    .case-close {
       position: sticky;
       top: 0;
       float: right;
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       border: none;
-      background: #fff;
-      color: #000;
-      font-weight: 700;
+      background: var(--white);
+      color: var(--black);
+      font-weight: 800;
       cursor: pointer;
     }
 
-    .modal-img-stage {
+    .case-hero-img {
       width: 100%;
       aspect-ratio: 16 / 10;
       object-fit: contain;
-      background: #08202E;
-      border-radius: 16px;
-      margin: 16px 0 18px;
+      background: radial-gradient(circle at center, #146282 0%, #091d2b 100%);
+      border-radius: 14px;
+      margin: 14px 0 12px;
     }
 
-    .modal-grid-2 {
+    .case-hero-img.is-cover-photo { object-fit: cover; }
+
+    .modal-gallery-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .modal-tab-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--white);
+      font-family: "Space Mono", monospace;
+      font-size: 10.5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .modal-tab-btn.is-active {
+      background: var(--flare);
+      border-color: var(--flare);
+    }
+
+    .case-director-quote {
+      margin: 14px 0 18px;
+      padding: 14px 18px;
+      background: rgba(255, 59, 20, 0.1);
+      border-left: 3px solid var(--flare);
+      font-family: "Instrument Serif", serif;
+      font-style: italic;
+      font-size: 1.35rem;
+    }
+
+    .case-cols {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 18px;
-      margin-top: 20px;
-      padding-top: 20px;
+      margin-top: 18px;
+      padding-top: 18px;
       border-top: 1px solid var(--line-dark);
     }
 
-    .modal-cell h5 {
-      font-size: 10.5px;
-      letter-spacing: 0.1em;
+    .case-box h5 {
+      font-family: "Space Mono", monospace;
+      font-size: 10px;
+      color: var(--flare);
       text-transform: uppercase;
-      color: var(--accent);
       margin-bottom: 6px;
     }
 
-    .modal-cell p {
-      font-size: 14px;
-      line-height: 1.58;
-      color: rgba(255, 255, 255, 0.84);
+    .case-box p { font-size: 0.92rem; line-height: 1.55; color: rgba(245, 245, 242, 0.88); }
+
+    .case-anatomy {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line-dark);
     }
 
+    .case-anatomy h5 {
+      font-family: "Space Mono", monospace;
+      font-size: 10px;
+      color: #8CF0B6;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .case-anatomy ul { list-style: none; display: grid; gap: 8px; }
+    .case-anatomy li { font-size: 0.9rem; padding-left: 18px; position: relative; }
+    .case-anatomy li::before { content: "→"; position: absolute; left: 0; color: var(--flare); }
+
     /* =========================================================
-       10. RESPONSIVE MÓVIL IMPECABLE
+       RESPONSIVE MOBILE (MISMO AURA LIMPIO EN CELULAR)
     ========================================================= */
-    @media (max-width: 920px) {
-      .hero-grid {
+    @media (max-width: 960px) {
+      .hero-top-coords { padding-top: 52px; font-size: 9.5px; }
+
+      .hero-editorial-grid {
         grid-template-columns: 1fr;
         min-height: auto;
-        padding-top: 16px;
+        padding-top: 12px;
       }
 
-      .hero-left-meta {
-        padding-bottom: 12px;
-        text-align: center;
+      .hero-left-type { padding-bottom: 12px; }
+
+      .hero-right-portrait { min-height: 370px; }
+
+      .portrait-monolith {
+        height: 390px;
+        width: min(100%, 360px);
       }
 
-      .hero-micro-note {
-        margin: 0 auto;
+      .portrait-tag-float {
+        top: 10%;
+        right: 4%;
       }
 
-      .hero-side-tag {
-        display: none;
-      }
-
-      .hero-portrait-frame {
-        aspect-ratio: 4 / 4.4;
-      }
-
-      .about-split-grid,
-      .frosted-body,
-      .modal-grid-2 {
+      .deck-editorial-arena {
         grid-template-columns: 1fr;
-      }
-
-      .about-copy-panel {
-        border-left: none;
-        border-top: 8px solid var(--pure-white);
-      }
-
-      .spotlight-stage {
-        grid-template-columns: 1fr;
+        justify-items: center;
         gap: 12px;
       }
 
-      .stage-side-word,
-      .stage-side-word.is-right {
+      .arena-side-word.is-left,
+      .arena-side-word.is-right {
         text-align: center;
-        font-size: 13px;
-        letter-spacing: 0.1em;
+        font-size: 2rem;
       }
 
-      .stack-back-card {
-        display: none;
+      .deck-stage {
+        width: min(90vw, 355px);
+        height: 285px;
       }
 
-      .stack-floating-bar {
-        left: 10px;
-        right: 10px;
-        bottom: 10px;
-        padding: 10px 14px;
+      .h-sticky-wrap { min-height: auto; padding: 56px 0 44px; }
+      .mobile-swipe-hint {
+        display: block;
+        padding: 0 5vw 10px;
+        font-family: "Space Mono", monospace;
+        font-size: 10.5px;
+        color: var(--flare);
       }
 
-      .results-numbers-grid {
+      .h-track {
+        width: 100%;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding: 8px 5vw 20px;
+        gap: 16px;
+      }
+      .h-track::-webkit-scrollbar { display: none; }
+      .poster-card { width: 86vw; max-width: 390px; scroll-snap-align: center; }
+
+      .glass-mode-card,
+      .resume-strip,
+      .case-cols {
+        grid-template-columns: 1fr;
+      }
+
+      .glass-mode-card { padding: 24px; }
+
+      .clean-stats-grid {
         grid-template-columns: 1fr 1fr;
-        gap: 22px;
       }
 
-      .logo-tile-3d {
-        transform: none !important;
-        min-width: calc(50% - 10px);
-        padding: 16px;
-      }
-
-      .giant-wordmark {
-        font-size: 13.2vw;
-      }
+      .cap-row-main { grid-template-columns: 38px 1fr; }
+      .cap-meta { grid-column: 2; text-align: left; }
+      .cap-row.is-open-mobile .cap-mobile-drawer { display: block; }
+      .velocity-floater { display: none !important; }
     }
   </style>
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="grain" aria-hidden="true"></div>
 
-  <!-- 1. NAVBAR DE 2 PASTILLAS ESTILO ANGELLUIS -->
-  <div class="top-pills-wrap">
-    <button type="button" class="pill-menu-btn" id="menuToggleBtn">
-      <span data-i18n="navMenu">Menú</span>
-      <span class="pill-menu-dot"></span>
-    </button>
-    <a href="#contacto" class="pill-contact-btn">
-      <span data-i18n="navContact">Contacto</span>
-      <span class="pill-contact-arrow">→</span>
-    </a>
-    <button type="button" class="pill-lang-btn" id="langSwitchBtn">ES / EN</button>
+  <!-- 1. PRELOADER -->
+  <div class="shutter-loader" id="shutterLoader" aria-hidden="true">
+    <div class="shutter-half shutter-top">
+      <span class="mono">JAEL SANDOVAL // ARCHIVE 2026–2027</span>
+      <span class="shutter-count" id="shutterCount">00</span>
+    </div>
+    <div class="shutter-half shutter-bottom">
+      <span class="mono">CDMX ⇄ VANCOUVER · WHISTLER · MONTRÉAL · RENO</span>
+      <span class="mono">STREET-MINIMAL EDITION</span>
+    </div>
   </div>
 
-  <!-- Menú desplegable flotante -->
-  <nav class="menu-dropdown" id="menuDropdown" aria-label="Navegación principal">
-    <a href="#inicio"><strong data-i18n="mHome">Inicio</strong><span>01</span></a>
-    <a href="#sobre-mi"><strong data-i18n="mAbout">Sobre mí</strong><span>02</span></a>
-    <a href="#proyectos"><strong data-i18n="mWork">Proyectos (05)</strong><span>03</span></a>
-    <a href="#especialidades"><strong data-i18n="mSpec">Cómo trabajo</strong><span>04</span></a>
-    <a href="#resultados"><strong data-i18n="mRes">Destinos y resultados</strong><span>05</span></a>
-  </nav>
+  <!-- 2. CURSOR -->
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true">
+    <span class="cursor-label" id="cursorLabel">OPEN</span>
+  </div>
+
+  <!-- FLOATER DE CAPACIDADES -->
+  <div class="velocity-floater" id="velFloater" aria-hidden="true">
+    <img id="velFloaterImg" src="" alt="" />
+  </div>
+
+  <!-- 3. MICRO-PÍLDORA CENTRAL DE NAVEGACIÓN (IGUAL DE LIMPIA QUE TU REFERENCIA) -->
+  <div class="aura-nav-wrap">
+    <nav class="aura-pill-bar" aria-label="Main navigation">
+      <button type="button" class="pill-menu-btn" id="menuToggleBtn" data-no-cursor>
+        <span data-i18n="navMenu">Menu</span>
+        <i class="pill-dot"></i>
+      </button>
+      <button type="button" class="pill-lang-btn" id="langBtn" data-no-cursor>EN/ES</button>
+      <a href="#contact" class="pill-contact-btn" data-magnetic data-no-cursor>
+        <span data-i18n="navContact">Contact</span>
+        <span>→</span>
+      </a>
+    </nav>
+
+    <div class="aura-dropdown" id="auraDropdown">
+      <a href="#hero" class="drop-link" data-no-cursor><strong data-i18n="dHome">Index</strong><span>00</span></a>
+      <a href="#manifesto" class="drop-link" data-no-cursor><strong data-i18n="dVision">Manifesto</strong><span>01</span></a>
+      <a href="#about" class="drop-link" data-no-cursor><strong data-i18n="dAbout">About &amp; Story</strong><span>02</span></a>
+      <a href="#work" class="drop-link" data-no-cursor><strong data-i18n="dWork">5 Chronicles</strong><span>03</span></a>
+      <a href="#modes" class="drop-link" data-no-cursor><strong data-i18n="dModes">How I Add Value</strong><span>04</span></a>
+      <a href="#results" class="drop-link" data-no-cursor><strong data-i18n="dResults">Partners &amp; Metrics</strong><span>05</span></a>
+    </div>
+  </div>
 
   <!-- =========================================================
-       2. HERO LIMPIO EN BLANCO + RETRATO B&N + NIEBLA ROJA/NARANJA
+       ESCENA 1: HERO BLANCO HUESO + RETRATO B&W + FLARE NARANJA
   ========================================================= -->
-  <section id="inicio" class="hero-clean">
-    <span class="hero-side-tag">CDMX ⇄ CANADA · 2026/27</span>
+  <section id="hero" class="hero-aura-section" data-cursor="STAMP +">
+    <div class="stamp-canvas" id="stampCanvas" aria-hidden="true"></div>
+    <div class="bottom-flare-burn" aria-hidden="true"></div>
 
-    <div class="hero-grid">
-      <div class="hero-left-meta">
-        <h1 class="hero-name-clean">JAEL<br />SANDOVAL</h1>
-        <p class="hero-role-list" data-i18n="heroRoles">
-          TOURISM MARKETING DESIGNER<br />
-          ART DIRECTION · PRINT · WEBFLOW
-        </p>
-        <p class="hero-micro-note" data-i18n="heroMicro">
-          Campañas internacionales de destino, ediciones impresas de colección y experiencias digitales para Canadá, EE. UU. y México.
-        </p>
-      </div>
+    <header class="hero-top-coords mono">
+      <span>CDMX <strong id="clockMx">--:--</strong> // YVR <strong id="clockCa">--:--</strong></span>
+      <span data-i18n="topStatus">AVAILABLE FOR CANADA &amp; MEXICO TEAMS</span>
+    </header>
 
-      <div class="hero-portrait-stage">
-        <div class="hero-portrait-frame">
-          <img src="jael-retrato.webp?v=6" alt="Jael Sandoval — Retrato editorial en blanco y negro" />
+    <div class="hero-editorial-grid">
+      <div class="hero-left-type">
+        <div class="street-tag mono">
+          <i></i>
+          <span data-i18n="roleBadge">ART DIRECTION · DESTINATION MARKETING · WEBFLOW</span>
+        </div>
+
+        <h1 class="aura-display-name" data-cursor="KINETIC" aria-label="Jael Sandoval">
+          <span class="aura-line">
+            <span class="k-char">J</span><span class="k-char">A</span><span class="k-char">E</span><span class="k-char">L</span>
+          </span>
+          <span class="aura-line">
+            <span class="k-char">S</span><span class="k-char">A</span><span class="k-char">N</span><span class="k-char">D</span><span class="k-char">O</span><span class="k-char">V</span><span class="k-char">A</span><span class="k-char">L</span>
+          </span>
+        </h1>
+
+        <div class="hero-minimal-specs">
+          <span class="spec-key" data-i18n="kFocus">FOCUS</span>
+          <span class="spec-val" data-i18n="vFocus">Turning North American destinations (BC, Whistler, Montréal, Reno Tahoe) into high-aura campaigns, collector print &amp; interactive web.</span>
+
+          <span class="spec-key" data-i18n="kRole">LEADERSHIP</span>
+          <span class="spec-val" data-i18n="vRole">Acting Marketing Area Lead at VG Tours · +153.8% Meta Ads conversations · 150-copy 50th Anniversary hardcover book.</span>
+        </div>
+
+        <div class="hero-quick-actions">
+          <a href="#work" class="btn-street" data-magnetic data-no-cursor data-i18n="btnExplore">Explore 5 Chronicles ↓</a>
+          <a href="#deck-arena" class="btn-street is-outline" data-magnetic data-no-cursor data-i18n="btnDeck">Interactive Deck</a>
         </div>
       </div>
-    </div>
 
-    <!-- Franja roja/naranja difuminada idéntica a la apertura del video -->
-    <div class="hero-red-gradient" aria-hidden="true"></div>
+      <div class="hero-right-portrait">
+        <div class="portrait-tag-float">
+          <strong>MX ⇄ CA / US</strong>
+          <span data-i18n="floatSub">STREET-MINIMAL CRAFT</span>
+        </div>
+        <figure class="portrait-monolith">
+          <img src="jael-retrato.webp?v=6" alt="Jael Sandoval — Graphic Designer & Art Director" />
+        </figure>
+      </div>
+    </div>
   </section>
 
   <!-- =========================================================
-       3. MANIFIESTO EN NEGRO ABSOLUTO CON SCROLL TEXT REVEAL
+       ESCENA 2: CORTE A NEGRO — MANIFIESTO ILUMINADO AL SCROLL
   ========================================================= -->
-  <section class="manifesto-dark">
+  <section id="manifesto" class="manifesto-black">
     <div class="manifesto-box">
-      <p class="manifesto-text" id="manifestoText">
-        <span class="inline-thumb"><img src="jael-famtrip.webp?v=6" alt="Reno Tahoe FAM Trip" /></span>
-        <span data-manifesto-copy>UN DISEÑADOR QUE NO SOLO ENTREGA PIEZAS GRÁFICAS, SINO LA HISTORIA QUE VIAJEROS Y AGENCIAS NECESITAN SENTIR PARA QUE UN DESTINO LLEGUE A DONDE QUIERE LLEGAR.</span>
+      <div class="manifesto-kicker mono">
+        <span>[ 01 // STATEMENT ]</span>
+      </div>
+      <p class="manifesto-scrub-text" id="scrubText">
+        A DESIGNER WHO DOESN’T JUST DELIVER ASSETS, BUT BUILDS THE VISUAL AURA, EDITORIAL AUTHORITY &amp; CAMPAIGN SYSTEMS YOUR DESTINATION NEEDS TO MOVE REAL TRAVELERS.
       </p>
     </div>
   </section>
 
   <!-- =========================================================
-       4. SOBRE MÍ — SPLIT SCREEN LIMPIO CON TU FOTO EN DESTINO
+       ESCENA 3: RENO STREETWEAR FULL-BLEED + GLASS "SOBRE MÍ"
   ========================================================= -->
-  <section id="sobre-mi" class="about-split-section">
-    <div class="about-split-grid">
-      <div class="about-photo-panel">
-        <img src="jael-famtrip.webp?v=6" alt="Jael Sandoval en Reno Tahoe" />
-      </div>
+  <section id="about" class="street-about-scene">
+    <img class="street-bg-photo" src="jael-famtrip.webp?v=6" alt="Jael Sandoval in Reno Tahoe at night" />
+    <div class="street-bg-scrim" aria-hidden="true"></div>
 
-      <div class="about-copy-panel">
-        <span class="section-tag-mini" data-i18n="aboutTag">CDMX · LÍDER INTERINO DE MARKETING EN VG TOURS</span>
-        <h2 class="about-heading" data-i18n="aboutTitle">SOBRE MÍ</h2>
-        <p class="about-p" id="aboutP1">
-          Soy <strong>Jael Gibran Sandoval Sánchez</strong>, diseñador gráfico especializado en marketing turístico internacional. A mediados de octubre de 2026 —en plena temporada alta de invierno— asumí el <strong>liderazgo interino del área de marketing</strong> en Viajes de Gala, coordinando equipo, pauta en Meta Ads y aprobaciones directas con destinos de Canadá y Estados Unidos.
-        </p>
-        <p class="about-p" id="aboutP2">
-          Conozco el producto pisando el destino en FAM trips como <strong>Reno Tahoe</strong>, cuidando manuales de marca de <strong>British Columbia, Whistler y Montréal</strong>, y llevando ideas desde un libro físico de 150 copias hasta sistemas vivos en Figma y Webflow.
-        </p>
+    <div class="about-glass-panel">
+      <span class="mono" style="color:var(--flare-soft);" data-i18n="abKick">[ 02 // BEHIND THE AURA ]</span>
+      <h2 data-i18n="abTitle">ABOUT ME</h2>
+      <p data-i18n="abP1">
+        I’m Jael Gibran Sandoval Sánchez—a Mexico City graphic designer blending minimalist street culture with international tourism marketing. When my manager went on medical leave in mid-October 2026 right as peak winter ski season hit, I stepped up to lead the entire marketing area at VG Tours.
+      </p>
+      <p data-i18n="abP2">
+        Over the next 60 days I coordinated two interns, reorganized 45,000+ chaotic files into a 10-folder OS, cleared strict DMO approvals across Canada &amp; the U.S., cut Reno Tahoe ad costs by more than half, and put 150 hardcover anniversary books into partners’ hands.
+      </p>
 
-        <div class="about-socials">
-          <a href="https://linkedin.com/in/jaelsandoval" target="_blank" rel="noopener">↗ LinkedIn</a>
-          <a href="https://wa.me/525568855125" target="_blank" rel="noopener">↗ WhatsApp</a>
-          <a href="mailto:jael.sandoval@hotmail.com">✉ jael.sandoval@hotmail.com</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================
-       5. PROYECTOS EN LIENZO BLANCO PURO (STAGE CENTRAL + STACK)
-  ========================================================= -->
-  <section id="proyectos" class="white-showcase">
-    <div class="showcase-header">
-      <h2 class="showcase-title" data-i18n="workHeading">PROYECTOS SELECCIONADOS</h2>
-      <p class="showcase-sub" data-i18n="workSub">Toca la pieza central para abrir el caso de estudio completo o cambia entre las 5 entregas clave.</p>
-    </div>
-
-    <div class="spotlight-stage">
-      <div class="stage-side-word" id="stageLeftWord">EDITORIAL</div>
-
-      <div class="center-stack-wrap" id="centerStackCard">
-        <div class="stack-back-card is-b1">
-          <img id="stackBackImg1" src="proyecto-coop.webp?v=6" alt="" />
-        </div>
-        <div class="stack-back-card is-b2">
-          <img id="stackBackImg2" src="proyecto-web.webp?v=6" alt="" />
-        </div>
-
-        <div class="stack-main-card">
-          <img id="stackMainImg" src="proyecto-libro.webp?v=6" alt="Proyecto destacado" />
-          <div class="stack-floating-bar">
-            <div>
-              <strong id="stackTitle">Libro 50 Años VG — “El Pasaporte de Invierno”</strong>
-              <span id="stackSub">150 copias pasta dura · Dirección Editorial e Imprenta</span>
-            </div>
-            <span class="stack-open-pill" data-i18n="openCaseBtn">Ver caso →</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="stage-side-word is-right" id="stageRightWord">01 / 05</div>
-    </div>
-
-    <div class="project-pills-nav" id="projectPillsNav">
-      <button type="button" class="proj-selector-btn is-active" data-proj="0">01 · Libro 50 Años</button>
-      <button type="button" class="proj-selector-btn" data-proj="1">02 · Co-op Norteamérica</button>
-      <button type="button" class="proj-selector-btn" data-proj="2">03 · Figma &amp; Webflow</button>
-      <button type="button" class="proj-selector-btn" data-proj="3">04 · RSVP British Columbia</button>
-      <button type="button" class="proj-selector-btn" data-proj="4">05 · Mailing 50 Años</button>
-    </div>
-  </section>
-
-  <!-- =========================================================
-       6. PANEL DE GLASSMORPHISM OSCURO SOBRE FOTOGRAFÍA (COMO "TARIFAS" DEL VIDEO)
-  ========================================================= -->
-  <section id="especialidades" class="glass-landscape-section">
-    <div class="landscape-bg" aria-hidden="true">
-      <img src="jael-accion.webp?v=6" alt="Presentación Libro 50 Años con Reno Tahoe" />
-      <div class="landscape-warm-tint"></div>
-    </div>
-
-    <div class="glass-container">
-      <h2 class="glass-big-label" data-i18n="specHeading">CÓMO SUMO A TU EQUIPO</h2>
-
-      <div class="frosted-panel">
-        <div class="frosted-tabs" role="tablist">
-          <button type="button" class="frosted-tab is-active" data-spec="0" data-i18n="tab0">CAMPAÑAS CO-OP &amp; ADS</button>
-          <button type="button" class="frosted-tab" data-spec="1" data-i18n="tab1">WEBFLOW &amp; UX/UI</button>
-          <button type="button" class="frosted-tab" data-spec="2" data-i18n="tab2">EDITORIAL &amp; EVENTOS TRADE</button>
-        </div>
-
-        <div class="frosted-body">
-          <div>
-            <div class="frosted-highlight-metric" id="specMetric">+153.8%</div>
-            <p class="frosted-role-desc" id="specDesc">
-              Dirección de arte y ejecución completa de campañas B2B y B2C para destinos internacionales, desde el concepto y pauta en Meta Ads hasta la aprobación oficial con cada DMO.
-            </p>
-            <a href="#contacto" class="frosted-cta" data-i18n="specCta">Agendar conversación →</a>
-          </div>
-
-          <div>
-            <div class="frosted-checklist-title" data-i18n="incTitle">QUÉ INCLUYE MI EJECUCIÓN</div>
-            <ul class="frosted-list" id="specList">
-              <li><span class="check-icon">✓</span><span>Parrillas multicanal y anuncios en Meta Ads orientados a conversaciones reales y leads.</span></li>
-              <li><span class="check-icon">✓</span><span>Dominio de manuales de marca de Destination BC, Whistler, Montréal y Reno Tahoe.</span></li>
-              <li><span class="check-icon">✓</span><span>Coordinación creativa de equipo/practicantes y seguimiento comercial de prospectos.</span></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================
-       7. DESTINOS Y RESULTADOS EN BLANCO + TARJETAS 3D (00:08.6)
-  ========================================================= -->
-  <section id="resultados" class="brands-results-white">
-    <div class="brands-inner">
-      <div class="floating-logos-arc">
-        <div class="logo-tile-3d">
-          <strong>DESTINATION BC</strong>
-          <span>Co-op &amp; VIP Events</span>
-        </div>
-        <div class="logo-tile-3d">
-          <strong>WHISTLER</strong>
-          <span>Winter &amp; Pride Ski</span>
-        </div>
-        <div class="logo-tile-3d">
-          <strong>VG TOURS · 50</strong>
-          <span>Acting Mktg Lead</span>
-        </div>
-        <div class="logo-tile-3d">
-          <strong>MONTRÉAL</strong>
-          <span>Tourisme Co-op</span>
-        </div>
-        <div class="logo-tile-3d">
-          <strong>RENO TAHOE</strong>
-          <span>FAM Trip &amp; Meta Ads</span>
-        </div>
-      </div>
-
-      <h2 class="results-heading" data-i18n="resHeading">DESTINOS Y RESULTADOS</h2>
-
-      <div class="results-numbers-grid">
-        <div class="res-metric-box">
+      <div class="about-mini-proof">
+        <div>
           <strong>+153.8%</strong>
-          <p data-i18n="rm1">Crecimiento en conversaciones de Meta Ads (165 conversaciones y 33 leads en oct–dic 2026).</p>
+          <span data-i18n="abM1">Meta Ads Conv.</span>
         </div>
-        <div class="res-metric-box">
+        <div>
           <strong>150</strong>
-          <p data-i18n="rm2">Ejemplares pasta dura impresos y entregados del Libro Conmemorativo 50 Años VG.</p>
+          <span data-i18n="abM2">Hardcover Books</span>
         </div>
-        <div class="res-metric-box">
-          <strong>126.2K</strong>
-          <p data-i18n="rm3">Impresiones pagadas y 1,391 clics al enlace reduciendo -56% el costo por conversación en Reno Tahoe.</p>
+        <div>
+          <strong>45K+</strong>
+          <span data-i18n="abM3">Files Systematized</span>
         </div>
-        <div class="res-metric-box">
-          <strong>45,000+</strong>
-          <p data-i18n="rm4">Archivos de marketing reorganizados en un sistema operativo limpio de 10 carpetas para el equipo.</p>
+      </div>
+
+      <div class="about-social-row">
+        <a href="https://linkedin.com/in/jaelsandoval" target="_blank" rel="noopener" class="chip-link" data-no-cursor>LinkedIn ↗</a>
+        <a href="https://wa.me/525568855125" target="_blank" rel="noopener" class="chip-link" data-no-cursor>WhatsApp ↗</a>
+        <a href="mailto:jael.sandoval@hotmail.com" class="chip-link" data-no-cursor>jael.sandoval@hotmail.com</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       ESCENA 4: BARAJA 3D EN LIENZO BLANCO (CRAFT — DECK — IMPACT)
+  ========================================================= -->
+  <section id="deck-arena" class="white-deck-showcase">
+    <div class="showcase-header-center">
+      <span class="mono" style="color:var(--muted-dark);" id="deckCoord">01 / 04 — 50TH ANNIVERSARY HARDCOVER EDITION</span>
+    </div>
+
+    <div class="deck-editorial-arena">
+      <div class="arena-side-word is-left" data-i18n="sideLeft">CRAFT</div>
+
+      <div class="deck-stage" id="deckStage" data-cursor="SHUFFLE ↻">
+        <article class="deck-card" data-coord="01 / 04 — 50TH ANNIVERSARY HARDCOVER (150 COPIES)">
+          <div class="card-glare"></div>
+          <div class="deck-photo">
+            <span class="deck-pill">01 · PRINT</span>
+            <img src="proyecto-libro.webp?v=6" alt="Viajes de Gala 50 Años Hardcover" />
+          </div>
+          <div class="deck-meta">
+            <h3 data-i18n="d1Title">El Pasaporte de Invierno</h3>
+            <span>150 COPIES</span>
+          </div>
+        </article>
+
+        <article class="deck-card" data-coord="02 / 04 — WHISTLER · MONTRÉAL · RENO TAHOE CO-OP">
+          <div class="card-glare"></div>
+          <div class="deck-photo">
+            <span class="deck-pill">02 · CO-OP</span>
+            <img class="is-contain-mockup" src="proyecto-coop.webp?v=6" alt="North America Co-op Campaigns" />
+          </div>
+          <div class="deck-meta">
+            <h3 data-i18n="d2Title">North America Co-op</h3>
+            <span>+153.8%</span>
+          </div>
+        </article>
+
+        <article class="deck-card" data-coord="03 / 04 — FIGMA DESIGN SYSTEM → LIVE WEBFLOW">
+          <div class="card-glare"></div>
+          <div class="deck-photo">
+            <span class="deck-pill">03 · WEBFLOW</span>
+            <img class="is-contain-mockup" src="proyecto-web.webp?v=6" alt="Figma and Webflow Platform" />
+          </div>
+          <div class="deck-meta">
+            <h3 data-i18n="d3Title">Digital Catalog &amp; BC Web</h3>
+            <span>UX / UI</span>
+          </div>
+        </article>
+
+        <article class="deck-card" data-coord="04 / 04 — BRITISH COLUMBIA VIP FOLIO RSVP">
+          <div class="card-glare"></div>
+          <div class="deck-photo">
+            <span class="deck-pill">04 · VIP UX</span>
+            <img class="is-contain-mockup" src="proyecto-rsvp.webp?v=6" alt="BC Winter Experience RSVP" />
+          </div>
+          <div class="deck-meta">
+            <h3 data-i18n="d4Title">BC Folio Invitations</h3>
+            <span>20-SEAT VIP</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="arena-side-word is-right" data-i18n="sideRight">IMPACT</div>
+    </div>
+
+    <div class="deck-controls-bottom">
+      <button type="button" class="btn-street" id="shuffleTrigger" data-magnetic data-no-cursor data-i18n="btnShuffle">Shuffle Stack ↻</button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       ESCENA 5: 5 CRÓNICAS HORIZONTALES CON PIN
+  ========================================================= -->
+  <section id="work" class="horizontal-section">
+    <div class="h-sticky-wrap" id="hPinWrap">
+      <div class="h-top-header">
+        <div>
+          <span class="mono" style="color:var(--flare);" data-i18n="workEye">[ 03 // SELECTED CHRONICLES · CLICK TO OPEN ]</span>
+          <h2 data-i18n="workTitle">FIVE CASE STUDIES</h2>
+        </div>
+        <div class="h-progress-pill">
+          <span>01</span>
+          <div class="h-bar-bg"><div class="h-bar-fill" id="hBarFill"></div></div>
+          <span>05</span>
+        </div>
+      </div>
+
+      <span class="mobile-swipe-hint" data-i18n="mSwipeHint">← SWIPE SIDEWAYS TO EXPLORE →</span>
+
+      <div class="h-track" id="hTrack">
+        <article class="poster-card" data-case="0" data-cursor="READ ↗">
+          <div>
+            <div class="poster-visual">
+              <span class="poster-sticker">01 // HARDCOVER PRINT</span>
+              <img src="proyecto-libro.webp?v=6" alt="Viajes de Gala 50 Años" />
+            </div>
+            <span class="poster-kicker" data-i18n="p1Kick">Editorial Art Direction &amp; Print Production</span>
+            <h3 class="poster-title" data-i18n="p1Title">“El Pasaporte de Invierno” — 50th Book</h3>
+            <p class="poster-tension" data-i18n="p1Tension">How do you turn 50 years of tour-operator heritage into an object international partners actually keep on their desk?</p>
+            <p class="poster-desc" data-i18n="p1Desc">Illustrated alpine hardcover, Lake Tahoe/Nevada/Canada spreads, and full pre-press coordination for 150 collector copies.</p>
+          </div>
+          <div class="poster-footer">
+            <span class="mono" data-i18n="readFull">OPEN CHRONICLE</span>
+            <span class="poster-arrow">→</span>
+          </div>
+        </article>
+
+        <article class="poster-card" data-case="1" data-cursor="READ ↗">
+          <div>
+            <div class="poster-visual">
+              <span class="poster-sticker">02 // CO-OP &amp; META ADS</span>
+              <img src="proyecto-coop.webp?v=6" alt="North America Co-op Campaigns" />
+            </div>
+            <span class="poster-kicker" data-i18n="p2Kick">Destination Co-op &amp; Paid Performance</span>
+            <h3 class="poster-title" data-i18n="p2Title">North America Co-op System</h3>
+            <p class="poster-tension" data-i18n="p2Tension">Four strict DMOs (BC, Whistler, Montréal, Reno Tahoe) and urgent winter targets on a disciplined ad budget.</p>
+            <p class="poster-desc" data-i18n="p2Desc">Led concept-to-approval creative and Meta Ads: +153.8% conversations and Reno Tahoe cost/conv cut from $84.46 to $36.51 MXN.</p>
+          </div>
+          <div class="poster-footer">
+            <span class="mono" data-i18n="readFull">OPEN CHRONICLE</span>
+            <span class="poster-arrow">→</span>
+          </div>
+        </article>
+
+        <article class="poster-card" data-case="2" data-cursor="READ ↗">
+          <div>
+            <div class="poster-visual">
+              <span class="poster-sticker">03 // FIGMA → WEBFLOW</span>
+              <img src="proyecto-web.webp?v=6" alt="VG Digital Travel Platform" />
+            </div>
+            <span class="poster-kicker" data-i18n="p3Kick">Web UX/UI · B2C &amp; B2B Agency Zone</span>
+            <h3 class="poster-title" data-i18n="p3Title">VG Digital Platform &amp; BC Powder Snow</h3>
+            <p class="poster-tension" data-i18n="p3Tension">Agencies need fast itinerary filters; travelers crave atmosphere (“Where the Pacific turns into Powder Snow”).</p>
+            <p class="poster-desc" data-i18n="p3Desc">Multi-page Figma UI systems paired with live responsive Webflow builds across B2C, B2B, and British Columbia winter chapters.</p>
+          </div>
+          <div class="poster-footer">
+            <span class="mono" data-i18n="readFull">OPEN CHRONICLE</span>
+            <span class="poster-arrow">→</span>
+          </div>
+        </article>
+
+        <article class="poster-card" data-case="3" data-cursor="READ ↗">
+          <div>
+            <div class="poster-visual">
+              <span class="poster-sticker">04 // VIP EVENT UX</span>
+              <img src="proyecto-rsvp.webp?v=6" alt="BC Winter Experience RSVP" />
+            </div>
+            <span class="poster-kicker" data-i18n="p4Kick">Folio Validation &amp; Trade Activations</span>
+            <h3 class="poster-title" data-i18n="p4Title">British Columbia VIP RSVP — León &amp; Mérida</h3>
+            <p class="poster-tension" data-i18n="p4Tension">20-seat private executive dinners where forwarded WhatsApp links could easily overbook the venue.</p>
+            <p class="poster-desc" data-i18n="p4Desc">Mobile-first editorial invitations with nominal folio validation before calendar emission, plus ITB Américas 2026 collateral.</p>
+          </div>
+          <div class="poster-footer">
+            <span class="mono" data-i18n="readFull">OPEN CHRONICLE</span>
+            <span class="poster-arrow">→</span>
+          </div>
+        </article>
+
+        <article class="poster-card" data-case="4" data-cursor="READ ↗">
+          <div>
+            <div class="poster-visual">
+              <span class="poster-sticker">05 // MAILJET &amp; HTML</span>
+              <img src="proyecto-mailing.webp?v=6" alt="50 Años Viajando Juntos Mailing" />
+            </div>
+            <span class="poster-kicker" data-i18n="p5Kick">Email Art Direction &amp; Inbox Engineering</span>
+            <h3 class="poster-title" data-i18n="p5Title">“50 Años Viajando Juntos” Holiday Email</h3>
+            <p class="poster-tension" data-i18n="p5Tension">Cutting through December inbox noise with quiet alpine authority across desktop and mobile Gmail.</p>
+            <p class="poster-desc" data-i18n="p5Desc">Commemorative 1976–2026 seasonal email produced in Mailjet and responsive HTML/CSS with cross-client dark-mode fidelity.</p>
+          </div>
+          <div class="poster-footer">
+            <span class="mono" data-i18n="readFull">OPEN CHRONICLE</span>
+            <span class="poster-arrow">→</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       ESCENA 6: PANEL DE CRISTAL CON PESTAÑAS SOBRE ATMÓSFERA
+       (EL EQUIVALENTE DE AURA AL BLOQUE GLASS DE 0:07 DEL VIDEO)
+  ========================================================= -->
+  <section id="modes" class="glass-modes-scene">
+    <img class="modes-bg-img" src="jael-accion.webp?v=6" alt="Jael Sandoval presenting VG 50th Book with Reno Tahoe partners" />
+    <div class="modes-bg-gradient" aria-hidden="true"></div>
+
+    <div class="modes-inner">
+      <span class="mono" style="color:var(--flare-soft);" data-i18n="modEye">[ 04 // WORKING MODES ]</span>
+      <h2 class="modes-title" data-i18n="modTitle">WHAT I BRING TO YOUR TEAM</h2>
+
+      <div class="glass-tabs-bar" role="tablist">
+        <button type="button" class="mode-tab is-active" data-mode="0" data-no-cursor data-i18n="tab0">01 · Destination Co-op</button>
+        <button type="button" class="mode-tab" data-mode="1" data-no-cursor data-i18n="tab1">02 · Editorial &amp; Print</button>
+        <button type="button" class="mode-tab" data-mode="2" data-no-cursor data-i18n="tab2">03 · Webflow &amp; Ops</button>
+      </div>
+
+      <div class="glass-mode-card" id="glassModeCard">
+        <div>
+          <div class="mode-big-metric" id="modeMetric">+153.8<span>%</span></div>
+          <p class="mode-sub" id="modeDesc">
+            Full-funnel destination campaigns built from real FAM-trip insight, strict DMO brand compliance, and profitable Meta Ads execution.
+          </p>
+        </div>
+        <ul class="mode-checklist" id="modeList">
+          <li><i>✓</i><span>Concept-to-approval co-op management (BC, Whistler, Montréal, Reno Tahoe)</span></li>
+          <li><i>✓</i><span>Paid social creative &amp; Meta Ads optimization + inbound lead follow-up</span></li>
+          <li><i>✓</i><span>Intern workflow coordination &amp; quality gates before partner submission</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       ESCENA 7: BLANCO PURO — ANILLO ORBITAL 3D + MÉTRICAS + LISTA
+  ========================================================= -->
+  <section id="results" class="partners-results-white">
+    <div class="pr-container">
+      <!-- Anillo Orbital 3D estilo 0:09 del video -->
+      <div class="orbit-stage" aria-hidden="true">
+        <div class="orbit-ring">
+          <div class="orbit-item" style="transform: rotateY(0deg) translateZ(235px);">DESTINATION BC</div>
+          <div class="orbit-item" style="transform: rotateY(60deg) translateZ(235px);">WHISTLER</div>
+          <div class="orbit-item" style="transform: rotateY(120deg) translateZ(235px);">MONTRÉAL</div>
+          <div class="orbit-item" style="transform: rotateY(180deg) translateZ(235px);">RENO TAHOE</div>
+          <div class="orbit-item" style="transform: rotateY(240deg) translateZ(235px);">VG 50 YEARS</div>
+          <div class="orbit-item" style="transform: rotateY(300deg) translateZ(235px);">ITB AMÉRICAS</div>
+        </div>
+      </div>
+
+      <div class="pr-heading-row">
+        <h2 id="prHeading">DESTINATIONS &amp; <strong>RESULTS</strong></h2>
+        <span class="mono" style="color:var(--muted-dark);" data-i18n="prSub">VERIFIED IMPACT · OCT–DEC 2026</span>
+      </div>
+
+      <div class="clean-stats-grid">
+        <div class="clean-stat">
+          <span class="clean-stat-num"><span data-count="126">0</span>K+</span>
+          <span class="clean-stat-label" data-i18n="m1">Paid social impressions &amp; 1,391 link clicks (1.10% CTR)</span>
+        </div>
+        <div class="clean-stat">
+          <span class="clean-stat-num">+<span data-count="154">0</span>%</span>
+          <span class="clean-stat-label" data-i18n="m2">Meta Ads conversation growth (165 conv · 33 leads)</span>
+        </div>
+        <div class="clean-stat">
+          <span class="clean-stat-num">-<span data-count="56">0</span>%</span>
+          <span class="clean-stat-label" data-i18n="m3">Reno Tahoe cost/conv drop ($84.46 → $36.51 MXN)</span>
+        </div>
+        <div class="clean-stat">
+          <span class="clean-stat-num"><span data-count="150">0</span></span>
+          <span class="clean-stat-label" data-i18n="m4">Hardcover 50th Anniversary books printed &amp; delivered</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lista interactiva con imagen flotante -->
+    <div id="capabilities" class="capabilities-wrap">
+      <div class="cap-row" data-img="proyecto-coop.webp?v=6" data-no-cursor>
+        <div class="cap-curtain"></div>
+        <div class="cap-row-main">
+          <span class="cap-num">01</span>
+          <h3 class="cap-title" data-i18n="c1">Destination Co-op &amp; Meta Ads</h3>
+          <span class="cap-meta">DMO APPROVALS · B2B &amp; B2C</span>
+        </div>
+        <div class="cap-mobile-drawer">
+          <img src="proyecto-coop.webp?v=6" alt="Co-op Campaigns" />
+        </div>
+      </div>
+
+      <div class="cap-row" data-img="proyecto-libro.webp?v=6" data-no-cursor>
+        <div class="cap-curtain"></div>
+        <div class="cap-row-main">
+          <span class="cap-num">02</span>
+          <h3 class="cap-title" data-i18n="c2">Editorial &amp; Print Production</h3>
+          <span class="cap-meta">HARDCOVER · PRE-PRESS</span>
+        </div>
+        <div class="cap-mobile-drawer">
+          <img src="proyecto-libro.webp?v=6" alt="50th Anniversary Book" />
+        </div>
+      </div>
+
+      <div class="cap-row" data-img="proyecto-web.webp?v=6" data-no-cursor>
+        <div class="cap-curtain"></div>
+        <div class="cap-row-main">
+          <span class="cap-num">03</span>
+          <h3 class="cap-title" data-i18n="c3">Figma Systems &amp; Webflow</h3>
+          <span class="cap-meta">CATALOGUES · 45K+ FILE OS</span>
+        </div>
+        <div class="cap-mobile-drawer">
+          <img src="proyecto-web.webp?v=6" alt="Figma and Webflow" />
+        </div>
+      </div>
+
+      <div class="cap-row" data-img="proyecto-rsvp.webp?v=6" data-no-cursor>
+        <div class="cap-curtain"></div>
+        <div class="cap-row-main">
+          <span class="cap-num">04</span>
+          <h3 class="cap-title" data-i18n="c4">VIP Trade RSVP &amp; Mailjet</h3>
+          <span class="cap-meta">FOLIO UX · HTML EMAIL</span>
+        </div>
+        <div class="cap-mobile-drawer">
+          <img src="proyecto-rsvp.webp?v=6" alt="BC RSVP Mobile" />
+        </div>
+      </div>
+    </div>
+
+    <div class="resume-strip">
+      <div class="resume-col">
+        <h4 data-i18n="rExp">Experience</h4>
+        <div class="resume-item">
+          <strong>Viajes de Gala / VG Tours</strong>
+          <span data-i18n="rVg">Tourism Marketing Designer · Acting Area Lead (Oct 2026–Present) · Jun 2025–Present</span>
+        </div>
+        <div class="resume-item">
+          <strong>Academia Lobos CDM</strong>
+          <span data-i18n="rLobos">Community Manager &amp; Visual Identity Redesign · 2024</span>
+        </div>
+      </div>
+
+      <div class="resume-col">
+        <h4 data-i18n="rEdu">Education</h4>
+        <div class="resume-item">
+          <strong>Universidad Tecmilenio</strong>
+          <span data-i18n="rTec">B.A. in Graphic Design &amp; Digital Animation · May 2026</span>
+        </div>
+        <div class="resume-item">
+          <strong>Universidad Santo Tomás, Colombia</strong>
+          <span data-i18n="rCol">International Academic Exchange · 2025</span>
+        </div>
+      </div>
+
+      <div class="resume-col">
+        <h4 data-i18n="rCert">Stack &amp; Languages</h4>
+        <div class="resume-item">
+          <strong>Figma Advanced · Webflow · Adobe Suite</strong>
+          <span>Design for Production · Mailjet · Meta Ads</span>
+        </div>
+        <div class="resume-item">
+          <strong>B1 First — Cambridge English</strong>
+          <span data-i18n="rLang">Spanish (Native) · English (Working Proficiency)</span>
         </div>
       </div>
     </div>
   </section>
 
   <!-- =========================================================
-       8. FOOTER MONUMENTAL ESTILO "angelluis." (00:02.0)
+       FOOTER NEGRO CON FLARE QUEMADO
   ========================================================= -->
-  <footer id="contacto" class="signature-footer">
-    <div class="sig-inner">
-      <div class="footer-floating-card">
-        <img src="proyecto-libro.webp?v=6" alt="Viajes de Gala 50 Años" />
+  <footer id="contact" class="finale-footer">
+    <div class="footer-flare" aria-hidden="true"></div>
+    <div class="finale-inner">
+      <span class="mono" style="color:var(--flare);" data-i18n="footKick">[ 05 // NEXT DESTINATION ]</span>
+      <h2 class="finale-big" id="footTitle">READY TO BUILD <span>aura?</span></h2>
+      <p class="finale-pitch" data-i18n="footPitch">
+        Open to graphic design, destination marketing, and creative Webflow roles across Canada and Mexico. Let’s talk campaigns, print, or your next launch.
+      </p>
+
+      <div class="finale-cta-bar">
+        <button type="button" class="btn-flare" id="copyEmailBtn" data-magnetic data-no-cursor>
+          Copy email — jael.sandoval@hotmail.com
+        </button>
+        <a href="https://wa.me/525568855125" target="_blank" rel="noopener" class="btn-dark-pill" data-magnetic data-no-cursor data-i18n="waBtn">
+          WhatsApp / +52 55 6885 5125 ↗
+        </a>
+        <a href="https://linkedin.com/in/jaelsandoval" target="_blank" rel="noopener" class="btn-dark-pill" data-magnetic data-no-cursor>
+          LinkedIn ↗
+        </a>
       </div>
 
-      <div class="footer-top-bar">
-        <p class="footer-question" data-i18n="footQ">¿Tienes un destino o marca que merece ser contado?</p>
-        <div class="footer-links-inline">
-          <button type="button" class="footer-copy-btn" id="copyMailBtn">✉ jael.sandoval@hotmail.com (Copiar)</button>
-          <a href="https://linkedin.com/in/jaelsandoval" target="_blank" rel="noopener">LinkedIn ↗</a>
-          <a href="https://wa.me/525568855125" target="_blank" rel="noopener">+52 55 6885 5125 ↗</a>
-        </div>
-      </div>
-
-      <div class="giant-wordmark">jaelsandoval<span class="accent-dot">.</span></div>
-
-      <div class="footer-legal-row">
-        <span>© 2026–2027 JAEL GIBRAN SANDOVAL SÁNCHEZ · MEXICO CITY ⇄ CANADA</span>
-        <span data-i18n="footLegal">PORTAFOLIO SELECCIONADO · DATOS CONFIDENCIALES OMITIDOS</span>
+      <div class="finale-bottom mono">
+        <span>JAEL GIBRAN SANDOVAL SÁNCHEZ // CDMX ⇄ CANADA</span>
+        <span data-i18n="footSafe">SELECTED WORK AT VG TOURS (CONFIDENTIAL TARIFFS OMITTED)</span>
       </div>
     </div>
   </footer>
 
-  <!-- MODAL DE CASO DE ESTUDIO -->
-  <div class="clean-modal-overlay" id="caseModal" role="dialog" aria-modal="true">
-    <div class="clean-modal-card">
-      <button type="button" class="modal-close-x" id="closeModalBtn" aria-label="Cerrar">✕</button>
-      <span class="section-tag-mini" id="mKicker"></span>
-      <h3 style="font-size:clamp(1.6rem,3vw,2.4rem); font-weight:500; margin-top:6px;" id="mTitle"></h3>
-      <img class="modal-img-stage" id="mImg" src="" alt="" />
-      <p style="font-size:15px; line-height:1.62; color:rgba(255,255,255,0.88);" id="mSummary"></p>
+  <!-- MODAL PROFUNDO DE CRÓNICAS -->
+  <div class="case-overlay" id="caseOverlay" role="dialog" aria-modal="true">
+    <div class="case-dialog">
+      <button type="button" class="case-close" id="caseClose" aria-label="Close">✕</button>
+      <span class="poster-kicker" id="mKicker"></span>
+      <h3 class="poster-title" id="mTitle" style="margin-top:4px;"></h3>
+      <img class="case-hero-img" id="mImg" src="" alt="" />
+      <div class="modal-gallery-tabs" id="mTabs"></div>
 
-      <div class="modal-grid-2">
-        <div class="modal-cell">
-          <h5 data-i18n="mc1">EL RETO</h5>
+      <blockquote class="case-director-quote" id="mQuote"></blockquote>
+      <p class="poster-desc" id="mSummary" style="color:var(--white); margin-bottom:0;"></p>
+
+      <div class="case-cols">
+        <div class="case-box">
+          <h5 data-i18n="mc1">The Real Friction</h5>
           <p id="mChallenge"></p>
         </div>
-        <div class="modal-cell">
-          <h5 data-i18n="mc2">DECISIÓN CREATIVA Y ROL</h5>
+        <div class="case-box">
+          <h5 data-i18n="mc2">Creative &amp; Strategic Call</h5>
           <p id="mRole"></p>
         </div>
-        <div class="modal-cell">
-          <h5 data-i18n="mc3">ENTREGABLES</h5>
+        <div class="case-box">
+          <h5 data-i18n="mc3">What I Shipped</h5>
           <p id="mDeliv"></p>
         </div>
-        <div class="modal-cell">
-          <h5 data-i18n="mc4">RESULTADO VERIFICADO</h5>
+        <div class="case-box">
+          <h5 data-i18n="mc4">Verified Proof</h5>
           <p id="mImpact"></p>
         </div>
+      </div>
+
+      <div class="case-anatomy">
+        <h5 data-i18n="mc5">System Anatomy</h5>
+        <ul id="mAnatomy"></ul>
       </div>
     </div>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
   <script>
     const EMAIL = "jael.sandoval@hotmail.com";
-    let lang = "es";
-    let activeProj = 0;
-    let activeSpec = 0;
 
-    const PROJECTS = [
+    const MODES_DATA = [
       {
-        leftEs: "EDITORIAL", leftEn: "EDITORIAL",
-        num: "01 / 05",
-        img: "proyecto-libro.webp?v=6",
-        back1: "jael-accion.webp?v=6",
-        back2: "proyecto-coop.webp?v=6",
-        es: {
-          pill: "01 · Libro 50 Años",
-          title: "Libro 50 Años VG — “El Pasaporte de Invierno”",
-          sub: "150 copias pasta dura · Dirección Editorial e Imprenta",
-          kicker: "01 · DIRECCIÓN EDITORIAL Y PRODUCCIÓN IMPRESA",
-          summary: "Publicación conmemorativa en pasta dura celebrando cinco décadas de Viajes de Gala (1976–2026), diseñada como un objeto de colección invernal para socios internacionales y agencias.",
-          challenge: "Condensar 50 años de historia y rutas de invierno (Lake Tahoe, Nevada, Canadá) en un libro físico digno de exhibirse en escritorios ejecutivos.",
-          role: "Concepto visual 'El Pasaporte de Invierno', ilustración alpina de portada, maquetación en InDesign y supervisión de preprensa.",
-          deliv: "Portada y lomo pasta dura, retícula editorial multicapítulo y producción impresa de 150 ejemplares.",
-          impact: "150 copias físicas impresas y entregadas personalmente a partners internacionales como Reno Tahoe y agencias líderes."
-        },
+        metric: "+153.8<span>%</span>",
         en: {
-          pill: "01 · 50th Book",
-          title: "VG 50th Anniversary Book — “El Pasaporte de Invierno”",
-          sub: "150 hardcover copies · Editorial Art Direction & Print",
-          kicker: "01 · EDITORIAL ART DIRECTION & PRINT PRODUCTION",
-          summary: "Collector-grade hardcover book celebrating five decades of Viajes de Gala (1976–2026), crafted for international destination partners and top travel agencies.",
-          challenge: "Synthesize 50 years of heritage and winter destination spreads (Lake Tahoe, Nevada, Canada) into a prestigious physical edition.",
-          role: " Visual concept, illustrated alpine cover architecture, InDesign layout system, and print production coordination.",
-          deliv: "Hardcover jacket & spine, multi-chapter editorial spreads, and 150-unit print run.",
-          impact: "150 physical copies printed and presented directly to international partners including Reno Tahoe representatives."
-        }
-      },
-      {
-        leftEs: "CO-OP ADS", leftEn: "CO-OP ADS",
-        num: "02 / 05",
-        img: "proyecto-coop.webp?v=6",
-        back1: "jael-famtrip.webp?v=6",
-        back2: "proyecto-libro.webp?v=6",
-        es: {
-          pill: "02 · Co-op Norteamérica",
-          title: "Campañas Co-op Norteamérica & Meta Ads",
-          sub: "BC · Whistler · Montréal · Reno Tahoe (+153.8% conv.)",
-          kicker: "02 · MARKETING DE DESTINOS Y META ADS",
-          summary: "Campañas integrales B2B y B2C ejecutadas junto a Destination British Columbia, Tourism Whistler, Tourisme Montréal y Reno Tahoe.",
-          challenge: "Recuperar el rendimiento en plena temporada alta coordinando a dos practicantes y cumpliendo manuales estrictos de 4 DMOs internacionales.",
-          role: "Líder interino de marketing: dirección de arte, pauta en Meta Ads, revisión de calidad y seguimiento de leads entrantes.",
-          deliv: "Carruseles, reels/stories (Whistler Pride, Bonjour Montréal, Reno Tahoe), anuncios pagados y evaluación de medios trade.",
-          impact: "165 conversaciones (+153.8%), 33 leads, 126,264 impresiones y reducción de costo/conv en Reno Tahoe de $84.46 a $36.51 MXN."
-        },
-        en: {
-          pill: "02 · North America Co-op",
-          title: "North America Co-op Campaigns & Meta Ads",
-          sub: "BC · Whistler · Montréal · Reno Tahoe (+153.8% conv.)",
-          kicker: "02 · DESTINATION CO-OP & PAID SOCIAL",
-          summary: "End-to-end B2B and B2C co-op campaigns produced with Destination BC, Tourism Whistler, Tourisme Montréal, and Reno Tahoe.",
-          challenge: "Recover seasonal campaign momentum as acting marketing lead while managing two interns and strict international DMO brand approvals.",
-          role: "Acting Marketing Lead: art direction, Meta Ads management, quality gates, and inbound lead follow-up.",
-          deliv: "Paid social creative, carousels (Whistler Pride, Bonjour Montréal, Reno Tahoe), stories, and trade media placements.",
-          impact: "165 conversations (+153.8%), 33 leads, 126,264 impressions, and Reno Tahoe cost/conv reduced from MXN $84.46 to $36.51."
-        }
-      },
-      {
-        leftEs: "WEBFLOW", leftEn: "WEBFLOW",
-        num: "03 / 05",
-        img: "proyecto-web.webp?v=6",
-        back1: "proyecto-rsvp.webp?v=6",
-        back2: "proyecto-coop.webp?v=6",
-        es: {
-          pill: "03 · Figma & Webflow",
-          title: "Plataforma Digital VG & Webflow British Columbia",
-          sub: "Sistemas UX/UI en Figma · Catálogo B2C/B2B y Landings BC",
-          kicker: "03 · UX/UI EN FIGMA Y DESARROLLO EN WEBFLOW",
-          summary: "Arquitectura UX/UI multipágina en Figma e implementación responsive en Webflow para VG Mayorista y capítulos invernales de Super, Natural British Columbia.",
-          challenge: "Unir búsqueda ágil de paquetes para agencias B2B con narrativa inmersiva de destino ('Donde el Pacífico se convierte en Powder Snow').",
-          role: "Diseño de componentes y filtros en Figma y gestión/actualización visual en Webflow.",
-          deliv: "Sistema UI en Figma, vistas de catálogo B2C, zona de agencias B2B y landing editorial mobile-first para BC.",
-          impact: "Flujo limpio de Figma a Webflow que elevó la presentación digital en escritorio y móvil."
-        },
-        en: {
-          pill: "03 · Figma & Webflow",
-          title: "VG Digital Platform & British Columbia Webflow",
-          sub: "Figma UX/UI Systems · B2C/B2B Catalogue & BC Landings",
-          kicker: "03 · FIGMA UX/UI & WEBFLOW EXECUTION",
-          summary: "Multi-page UX/UI architecture in Figma paired with live Webflow updates across VG Mayorista and Super, Natural British Columbia winter pages.",
-          challenge: "Balance fast package discovery for travel agents with cinematic destination storytelling ('Where the Pacific turns into Powder Snow').",
-          role: "Figma component & filter design alongside responsive Webflow content builds.",
-          deliv: "Figma UI screens, B2C travel style navigation, B2B agency zone layouts, and BC mobile-first editorial landing.",
-          impact: "Cohesive Figma-to-Webflow workflow serving both travelers and partner travel agencies."
-        }
-      },
-      {
-        leftEs: "VIP RSVP", leftEn: "VIP RSVP",
-        num: "04 / 05",
-        img: "proyecto-rsvp.webp?v=6",
-        back1: "proyecto-web.webp?v=6",
-        back2: "proyecto-mailing.webp?v=6",
-        es: {
-          pill: "04 · RSVP British Columbia",
-          title: "BC Winter Experience — Invitaciones VIP con Folio",
-          sub: "León y Mérida · Control de cupo privado (20 asientos)",
-          kicker: "04 · UX DE EVENTOS TRADE Y VALIDACIÓN DE FOLIO",
-          summary: "Invitaciones web mobile-first con validación de código nominal para comidas ejecutivas privadas de Destination BC en León y Mérida.",
-          challenge: "Proteger un cupo estricto de 20 invitados por salón privado evitando registros duplicados por enlaces reenviados en WhatsApp.",
-          role: "Diseño UX/UI móvil editorial, flujo de validación por folio (`FOLIO-BC01`) y materiales para ITB Américas 2026.",
-          deliv: "Landings por sede, formulario RSVP nominal por agencia y activos comerciales para eventos presenciales.",
-          impact: "Registro sin fricción desde el celular y control preciso de asistencia ejecutiva."
-        },
-        en: {
-          pill: "04 · BC VIP RSVP",
-          title: "BC Winter Experience — Folio-Gated VIP RSVP",
-          sub: "León & Mérida · 20-Seat Private Capacity Control",
-          kicker: "04 · TRADE EVENT UX & NOMINAL FOLIO FLOW",
-          summary: "Mobile-first web invitations with personal folio validation built for exclusive Destination BC executive dinners in León and Mérida.",
-          challenge: "Protect a strict 20-guest private dining cap from uninvited walk-ins caused by forwarded messaging links.",
-          role: "Mobile editorial UX/UI, folio gate workflow (`FOLIO-BC01`), and ITB Américas 2026 trade materials.",
-          deliv: "City-specific event landings, agency RSVP validation form, and trade activation collateral.",
-          impact: "Zero-friction mobile confirmation and protected VIP seating per invited agency."
-        }
-      },
-      {
-        leftEs: "EMAIL HTML", leftEn: "EMAIL HTML",
-        num: "05 / 05",
-        img: "proyecto-mailing.webp?v=6",
-        back1: "proyecto-libro.webp?v=6",
-        back2: "proyecto-rsvp.webp?v=6",
-        es: {
-          pill: "05 · Mailing 50 Años",
-          title: "“50 Años Viajando Juntos” — Mailing Conmemorativo",
-          sub: "1976–2026 · Mailjet & HTML/CSS en Escritorio y Móvil",
-          kicker: "05 · EMAIL MARKETING Y MAQUETACIÓN RESPONSIVE",
-          summary: "Campaña institucional de cierre de año celebrando el 50 aniversario de Viajes de Gala en bandejas de escritorio y smartphone.",
-          challenge: "Destacar con serenidad emocional en diciembre manteniendo intacto el contraste azul nocturno y acentos dorados en Gmail PC e iOS.",
-          role: "Dirección de arte invernal, redacción conmemorativa y producción responsive en Mailjet y HTML/CSS.",
-          deliv: "Plantilla HTML/Mailjet optimizada para móvil, pruebas reales de bandeja y sistema de mailings co-op.",
-          impact: "Paridad visual limpia entre escritorio y celular fortaleciendo el vínculo con agencias y clientes."
-        },
-        en: {
-          pill: "05 · 50th Holiday Email",
-          title: "“50 Años Viajando Juntos” — Commemorative Email",
-          sub: "1976–2026 · Mailjet & Responsive HTML/CSS",
-          kicker: "05 · EMAIL ART DIRECTION & RESPONSIVE CODE",
-          summary: "Commemorative 50th-anniversary holiday email campaign crafted for clean rendering across desktop Gmail and mobile devices.",
-          challenge: "Stand out in crowded December inboxes while preserving deep nocturnal blue contrast across email clients.",
-          role: "Winter art direction, commemorative copywriting, and mobile-safe Mailjet / HTML production.",
-          deliv: "Responsive holiday HTML campaign, cross-device inbox testing, and destination email templates.",
-          impact: "Consistent desktop-to-mobile visual craft reinforcing 50 years of partner trust."
-        }
-      }
-    ];
-
-    const SPECS = [
-      {
-        metric: "+153.8%",
-        es: {
-          desc: "Dirección de arte y ejecución completa de campañas B2B y B2C para destinos internacionales, desde el concepto y pauta en Meta Ads hasta la aprobación oficial con cada DMO.",
+          desc: "Full-funnel destination campaigns built from real FAM-trip insight, strict DMO brand compliance, and profitable Meta Ads execution.",
           items: [
-            "Parrillas multicanal y anuncios en Meta Ads orientados a conversaciones reales y leads.",
-            "Dominio de manuales de marca de Destination BC, Whistler, Montréal y Reno Tahoe.",
-            "Coordinación creativa de equipo/practicantes y seguimiento comercial de prospectos."
+            "Concept-to-approval co-op management (BC, Whistler, Montréal, Reno Tahoe)",
+            "Paid social creative & Meta Ads optimization (Reno cost/conv cut from $84.46 to $36.51 MXN)",
+            "Intern workflow coordination & quality gates before partner submission"
           ]
         },
-        en: {
-          desc: "End-to-end art direction and execution for international B2B & B2C destination campaigns—from Meta Ads strategy to official DMO partner approvals.",
+        es: {
+          desc: "Campañas integrales de destino creadas desde experiencia real en FAM trips, cumplimiento estricto de marca DMO y pauta rentable en Meta Ads.",
           items: [
-            "Paid social in Meta Ads & organic content systems built for real conversations and leads.",
-            "Strict brand compliance across Destination BC, Whistler, Montréal & Reno Tahoe.",
-            "Intern workflow coordination, quality reviews, and inbound prospect follow-up."
+            "Dirección co-op del concepto a la aprobación (BC, Whistler, Montréal, Reno Tahoe)",
+            "Creativos y optimización en Meta Ads (Reno bajó de $84.46 a $36.51 MXN por conversación)",
+            "Coordinación de dos practicantes y filtro de calidad antes de enviar a partners"
           ]
         }
       },
       {
-        metric: "Figma → Web",
-        es: {
-          desc: "Diseño de interfaces limpias orientadas a conversión turística y construcción directa en Webflow para catálogos de viaje, portales de agencias y landings de campaña.",
+        metric: "150 <span>BOOKS</span>",
+        en: {
+          desc: "Collector-grade print publications and trade event experiences designed with physical presence, clean typography, and zero-friction UX.",
           items: [
-            "Sistemas multipágina en Figma: filtros de destino, fichas de paquete y navegación móvil.",
-            "Actualización y armado responsive en Webflow para audiencias B2C y agencias B2B.",
-            "Arquitectura digital ordenada (reorganización real de +45,000 archivos en sistema de 10 carpetas)."
+            "VG Tours 50th Anniversary hardcover book (“El Pasaporte de Invierno”) — 150 printed copies",
+            "Folio-gated VIP digital invitations for 20-seat BC executive dinners (León & Mérida)",
+            "Trade activation assets for ITB Américas 2026 and international reverse missions"
           ]
         },
-        en: {
-          desc: "Conversion-focused travel UX/UI in Figma paired with responsive Webflow execution for B2C catalogues, B2B agency portals, and destination landings.",
+        es: {
+          desc: "Publicaciones impresas de colección y experiencias para eventos trade diseñadas con presencia física, tipografía limpia y UX sin fricción.",
           items: [
-            "Multi-page Figma systems: destination filters, package cards, and mobile-first layouts.",
-            "Live Webflow management and editorial campaign pages (Super, Natural BC).",
-            "Scalable digital operations (reorganized 45,000+ files into a 10-folder team OS)."
+            "Libro pasta dura 50 Años VG (“El Pasaporte de Invierno”) — 150 ejemplares impresos",
+            "Invitaciones VIP con validación de folio para comidas de 20 lugares de BC (León y Mérida)",
+            "Materiales comerciales para ITB Américas 2026 y misiones internacionales"
           ]
         }
       },
       {
-        metric: "150 Libros",
-        es: {
-          desc: "Diseño editorial tangible y experiencias digitales para eventos comerciales que elevan el prestigio percibido de un destino frente a agencias y socios.",
+        metric: "45K<span>+</span> FILES",
+        en: {
+          desc: "Scalable digital systems bridging Figma UI architecture, live Webflow product pages, responsive Mailjet HTML, and clean team operations.",
           items: [
-            "Diseño de libros conmemorativos, catálogos y supervisión completa de preprensa e imprenta.",
-            "Invitaciones interactivas con validación de folio nominal y control de cupo VIP (León y Mérida).",
-            "Campañas en Mailjet / HTML responsive y materiales para ferias como ITB Américas 2026."
+            "Figma redesign systems & Webflow builds for B2C catalogues, B2B agency portals & BC chapters",
+            "Reorganized 45,000+ chaotic shared files into a structured 10-folder operating system",
+            "Cross-client responsive HTML/Mailjet campaigns tested across desktop & mobile Gmail"
           ]
         },
-        en: {
-          desc: "Collector-grade print publications and VIP trade event systems that elevate destination prestige in front of agencies and international stakeholders.",
+        es: {
+          desc: "Sistemas digitales escalables uniendo arquitectura UI en Figma, páginas vivas en Webflow, HTML responsive en Mailjet y orden operativo.",
           items: [
-            "Commemorative hardcover books, editorial grids, and full print production supervision.",
-            "Folio-validated mobile RSVP invitations for private trade events (León & Mérida).",
-            "Responsive Mailjet / HTML email campaigns and ITB Américas 2026 trade collateral."
+            "Sistemas en Figma y desarrollo Webflow para catálogo B2C, zona B2B y capítulos de BC",
+            "Reorganización de +45,000 archivos en un sistema operativo limpio de 10 carpetas",
+            "Campañas HTML/Mailjet probadas en Gmail de escritorio y móvil con fidelidad visual"
           ]
         }
       }
     ];
 
-    const UI_COPY = {
-      es: {
-        navMenu: "Menú", navContact: "Contacto",
-        mHome: "Inicio", mAbout: "Sobre mí", mWork: "Proyectos (05)", mSpec: "Cómo trabajo", mRes: "Destinos y resultados",
-        heroRoles: "TOURISM MARKETING DESIGNER\nART DIRECTION · PRINT · WEBFLOW",
-        heroMicro: "Campañas internacionales de destino, ediciones impresas de colección y experiencias digitales para Canadá, EE. UU. y México.",
-        manifesto: "UN DISEÑADOR QUE NO SOLO ENTREGA PIEZAS GRÁFICAS, SINO LA HISTORIA QUE VIAJEROS Y AGENCIAS NECESITAN SENTIR PARA QUE UN DESTINO LLEGUE A DONDE QUIERE LLEGAR.",
-        aboutTag: "CDMX · LÍDER INTERINO DE MARKETING EN VG TOURS",
-        aboutTitle: "SOBRE MÍ",
-        aboutP1: "Soy <strong>Jael Gibran Sandoval Sánchez</strong>, diseñador gráfico especializado en marketing turístico internacional. A mediados de octubre de 2026 —en plena temporada alta de invierno— asumí el <strong>liderazgo interino del área de marketing</strong> en Viajes de Gala, coordinando equipo, pauta en Meta Ads y aprobaciones directas con destinos de Canadá y Estados Unidos.",
-        aboutP2: "Conozco el producto pisando el destino en FAM trips como <strong>Reno Tahoe</strong>, cuidando manuales de marca de <strong>British Columbia, Whistler y Montréal</strong>, y llevando ideas desde un libro físico de 150 copias hasta sistemas vivos en Figma y Webflow.",
-        workHeading: "PROYECTOS SELECCIONADOS",
-        workSub: "Toca la pieza central para abrir el caso de estudio completo o cambia entre las 5 entregas clave.",
-        openCaseBtn: "Ver caso →",
-        specHeading: "CÓMO SUMO A TU EQUIPO",
-        tab0: "CAMPAÑAS CO-OP & ADS", tab1: "WEBFLOW & UX/UI", tab2: "EDITORIAL & EVENTOS TRADE",
-        specCta: "Agendar conversación →",
-        incTitle: "QUÉ INCLUYE MI EJECUCIÓN",
-        resHeading: "DESTINOS Y RESULTADOS",
-        rm1: "Crecimiento en conversaciones de Meta Ads (165 conversaciones y 33 leads en oct–dic 2026).",
-        rm2: "Ejemplares pasta dura impresos y entregados del Libro Conmemorativo 50 Años VG.",
-        rm3: "Impresiones pagadas y 1,391 clics al enlace reduciendo -56% el costo por conversación en Reno Tahoe.",
-        rm4: "Archivos de marketing reorganizados en un sistema operativo limpio de 10 carpetas para el equipo.",
-        footQ: "¿Tienes un destino o marca que merece ser contado?",
-        footLegal: "PORTAFOLIO SELECCIONADO · DATOS CONFIDENCIALES OMITIDOS",
-        mc1: "EL RETO", mc2: "DECISIÓN CREATIVA Y ROL", mc3: "ENTREGABLES", mc4: "RESULTADO VERIFICADO"
-      },
+    const TEXTS = {
       en: {
         navMenu: "Menu", navContact: "Contact",
-        mHome: "Home", mAbout: "About me", mWork: "Projects (05)", mSpec: "How I work", mRes: "Partners & results",
-        heroRoles: "TOURISM MARKETING DESIGNER\nART DIRECTION · PRINT · WEBFLOW",
-        heroMicro: "International destination campaigns, collector-grade print editions, and interactive web experiences across Canada, the U.S., and Mexico.",
-        manifesto: "A DESIGNER WHO DOESN’T JUST DELIVER VISUAL ASSETS, BUT THE STORY TRAVELERS AND AGENCIES NEED TO FEEL SO YOUR DESTINATION REACHES WHERE IT WANTS TO GO.",
-        aboutTag: "MEXICO CITY · ACTING MARKETING LEAD AT VG TOURS",
-        aboutTitle: "ABOUT ME",
-        aboutP1: "I’m <strong>Jael Gibran Sandoval Sánchez</strong>, a graphic designer specialized in international tourism marketing. In mid-October 2026—right as peak winter season hit—I stepped up as <strong>acting lead for the marketing area</strong> at Viajes de Gala, coordinating two interns, Meta Ads, and partner approvals across Canada and the U.S.",
-        aboutP2: "I learn destinations first-hand on FAM trips like <strong>Reno Tahoe</strong>, protect DMO guidelines for <strong>British Columbia, Whistler, and Montréal</strong>, and ship everything from a 150-copy hardcover book to live Figma & Webflow systems.",
-        workHeading: "SELECTED PROJECTS",
-        workSub: "Click the center stage to read the full case study or switch across the 5 featured deliverables.",
-        openCaseBtn: "Open case →",
-        specHeading: "HOW I ADD VALUE",
-        tab0: "CO-OP CAMPAIGNS & ADS", tab1: "WEBFLOW & UX/UI", tab2: "PRINT & TRADE EVENTS",
-        specCta: "Start a conversation →",
-        incTitle: "WHAT MY EXECUTION INCLUDES",
-        resHeading: "PARTNERS & RESULTS",
-        rm1: "Meta Ads conversation growth (165 conversations & 33 leads in Oct–Dec 2026).",
-        rm2: "Hardcover copies printed and delivered of the VG 50th Anniversary Book.",
-        rm3: "Paid social impressions & 1,391 link clicks while cutting Reno Tahoe cost/conv by 56%.",
-        rm4: "Marketing files reorganized into a clean 10-folder operating system for the team.",
-        footQ: "Have a destination or brand that deserves to be told?",
-        footLegal: "SELECTED PORTFOLIO · CONFIDENTIAL TARIFFS OMITTED",
-        mc1: "THE CHALLENGE", mc2: "CREATIVE CALL & ROLE", mc3: "DELIVERABLES", mc4: "VERIFIED OUTCOME"
+        dHome: "Index", dVision: "Manifesto", dAbout: "About & Story", dWork: "5 Chronicles", dModes: "Working Modes", dResults: "Partners & Metrics",
+        topStatus: "AVAILABLE FOR CANADA & MEXICO TEAMS",
+        roleBadge: "ART DIRECTION · DESTINATION MARKETING · WEBFLOW",
+        kFocus: "FOCUS",
+        vFocus: "Turning North American destinations (BC, Whistler, Montréal, Reno Tahoe) into high-aura campaigns, collector print & interactive web.",
+        kRole: "LEADERSHIP",
+        vRole: "Acting Marketing Area Lead at VG Tours · +153.8% Meta Ads conversations · 150-copy 50th Anniversary hardcover book.",
+        btnExplore: "Explore 5 Chronicles ↓", btnDeck: "Interactive Deck",
+        floatSub: "STREET-MINIMAL CRAFT",
+        scrubRaw: "A DESIGNER WHO DOESN’T JUST DELIVER ASSETS, BUT BUILDS THE VISUAL *AURA,* EDITORIAL *AUTHORITY* & CAMPAIGN *SYSTEMS* YOUR DESTINATION NEEDS TO MOVE REAL TRAVELERS.",
+        abKick: "[ 02 // BEHIND THE AURA ]", abTitle: "ABOUT ME",
+        abP1: "I’m Jael Gibran Sandoval Sánchez—a Mexico City graphic designer blending minimalist street culture with international tourism marketing. When my manager went on medical leave in mid-October 2026 right as peak winter ski season hit, I stepped up to lead the entire marketing area at VG Tours.",
+        abP2: "Over the next 60 days I coordinated two interns, reorganized 45,000+ chaotic files into a 10-folder OS, cleared strict DMO approvals across Canada & the U.S., cut Reno Tahoe ad costs by more than half, and put 150 hardcover anniversary books into partners’ hands.",
+        abM1: "Meta Ads Conv.", abM2: "Hardcover Books", abM3: "Files Systematized",
+        sideLeft: "CRAFT", sideRight: "IMPACT",
+        d1Title: "El Pasaporte de Invierno", d2Title: "North America Co-op", d3Title: "Digital Catalog & BC Web", d4Title: "BC Folio Invitations",
+        btnShuffle: "Shuffle Stack ↻",
+        workEye: "[ 03 // SELECTED CHRONICLES · CLICK TO OPEN ]", workTitle: "FIVE CASE STUDIES",
+        mSwipeHint: "← SWIPE SIDEWAYS TO EXPLORE →", readFull: "OPEN CHRONICLE",
+        p1Kick: "Editorial Art Direction & Print Production", p1Title: "“El Pasaporte de Invierno” — 50th Book",
+        p1Tension: "How do you turn 50 years of tour-operator heritage into an object international partners actually keep on their desk?",
+        p1Desc: "Illustrated alpine hardcover, Lake Tahoe/Nevada/Canada spreads, and full pre-press coordination for 150 collector copies.",
+        p2Kick: "Destination Co-op & Paid Performance", p2Title: "North America Co-op System",
+        p2Tension: "Four strict DMOs (BC, Whistler, Montréal, Reno Tahoe) and urgent winter targets on a disciplined ad budget.",
+        p2Desc: "Led concept-to-approval creative and Meta Ads: +153.8% conversations and Reno Tahoe cost/conv cut from $84.46 to $36.51 MXN.",
+        p3Kick: "Web UX/UI · B2C & B2B Agency Zone", p3Title: "VG Digital Platform & BC Powder Snow",
+        p3Tension: "Agencies need fast itinerary filters; travelers crave atmosphere (“Where the Pacific turns into Powder Snow”).",
+        p3Desc: "Multi-page Figma UI systems paired with live responsive Webflow builds across B2C, B2B, and British Columbia winter chapters.",
+        p4Kick: "Folio Validation & Trade Activations", p4Title: "British Columbia VIP RSVP — León & Mérida",
+        p4Tension: "20-seat private executive dinners where forwarded WhatsApp links could easily overbook the venue.",
+        p4Desc: "Mobile-first editorial invitations with nominal folio validation before calendar emission, plus ITB Américas 2026 collateral.",
+        p5Kick: "Email Art Direction & Inbox Engineering", p5Title: "“50 Años Viajando Juntos” Holiday Email",
+        p5Tension: "Cutting through December inbox noise with quiet alpine authority across desktop and mobile Gmail.",
+        p5Desc: "Commemorative 1976–2026 seasonal email produced in Mailjet and responsive HTML/CSS with cross-client dark-mode fidelity.",
+        modEye: "[ 04 // WORKING MODES ]", modTitle: "WHAT I BRING TO YOUR TEAM",
+        tab0: "01 · Destination Co-op", tab1: "02 · Editorial & Print", tab2: "03 · Webflow & Ops",
+        prSub: "VERIFIED IMPACT · OCT–DEC 2026",
+        m1: "Paid social impressions & 1,391 link clicks (1.10% CTR)",
+        m2: "Meta Ads conversation growth (165 conv · 33 leads)",
+        m3: "Reno Tahoe cost/conv drop ($84.46 → $36.51 MXN)",
+        m4: "Hardcover 50th Anniversary books printed & delivered",
+        c1: "Destination Co-op & Meta Ads", c2: "Editorial & Print Production", c3: "Figma Systems & Webflow", c4: "VIP Trade RSVP & Mailjet",
+        rExp: "Experience",
+        rVg: "Tourism Marketing Designer · Acting Area Lead (Oct 2026–Present) · Jun 2025–Present",
+        rLobos: "Community Manager & Visual Identity Redesign · 2024",
+        rEdu: "Education",
+        rTec: "B.A. in Graphic Design & Digital Animation · May 2026",
+        rCol: "International Academic Exchange · 2025",
+        rCert: "Stack & Languages",
+        rLang: "Spanish (Native) · English (Working Proficiency)",
+        footKick: "[ 05 // NEXT DESTINATION ]",
+        footPitch: "Open to graphic design, destination marketing, and creative Webflow roles across Canada and Mexico. Let’s talk campaigns, print, or your next launch.",
+        waBtn: "WhatsApp / +52 55 6885 5125 ↗",
+        footSafe: "SELECTED WORK AT VG TOURS (CONFIDENTIAL TARIFFS OMITTED)",
+        mc1: "The Real Friction", mc2: "Creative & Strategic Call", mc3: "What I Shipped", mc4: "Verified Proof", mc5: "System Anatomy"
+      },
+      es: {
+        navMenu: "Menú", navContact: "Contacto",
+        dHome: "Inicio", dVision: "Manifiesto", dAbout: "Sobre Mí", dWork: "5 Crónicas", dModes: "Cómo Sumo Valor", dResults: "Destinos y Métricas",
+        topStatus: "DISPONIBLE PARA EQUIPOS EN CANADÁ Y MÉXICO",
+        roleBadge: "DIRECCIÓN DE ARTE · MARKETING DE DESTINOS · WEBFLOW",
+        kFocus: "ENFOQUE",
+        vFocus: "Transformo destinos de Norteamérica (BC, Whistler, Montréal, Reno Tahoe) en campañas con aura, impresos de colección y web interactiva.",
+        kRole: "LIDERAZGO",
+        vRole: "Líder Interino de Marketing en VG Tours · +153.8% conversaciones en Meta Ads · Libro pasta dura 50 Años (150 copias).",
+        btnExplore: "Ver 5 Crónicas ↓", btnDeck: "Baraja Interactiva",
+        floatSub: "ESTÉTICA STREET-MINIMAL",
+        scrubRaw: "UN DISEÑADOR QUE NO SOLO ENTREGA PIEZAS, SINO QUE CONSTRUYE EL *AURA* VISUAL, LA *AUTORIDAD* EDITORIAL Y LOS *SISTEMAS* QUE TU DESTINO NECESITA PARA MOVER VIAJEROS REALES.",
+        abKick: "[ 02 // DETRÁS DEL AURA ]", abTitle: "SOBRE MÍ",
+        abP1: "Soy Jael Gibran Sandoval Sánchez: diseñador gráfico de CDMX que combina estética minimalista y urbana con marketing turístico internacional. Cuando mi jefa salió por incapacidad médica a mediados de octubre de 2026 en pleno arranque de temporada invernal, di un paso al frente para liderar toda el área de marketing en VG Tours.",
+        abP2: "En los siguientes 60 días coordiné a dos practicantes, ordené +45,000 archivos en un sistema operativo de 10 carpetas, destrabé aprobaciones con DMOs de Canadá y EE. UU., reduje a menos de la mitad el costo por conversación en Reno Tahoe y entregué 150 libros pasta dura de 50 aniversario.",
+        abM1: "Conv. Meta Ads", abM2: "Libros Pasta Dura", abM3: "Archivos en Orden",
+        sideLeft: "OFICIO", sideRight: "IMPACTO",
+        d1Title: "El Pasaporte de Invierno", d2Title: "Co-op Norteamérica", d3Title: "Catálogo Digital & Web BC", d4Title: "Invitaciones BC Folio",
+        btnShuffle: "Barajar Piezas ↻",
+        workEye: "[ 03 // CRÓNICAS SELECCIONADAS · CLIC PARA ABRIR ]", workTitle: "CINCO CASOS DE ESTUDIO",
+        mSwipeHint: "← DESLIZA HACIA LOS LADOS →", readFull: "ABRIR CRÓNICA",
+        p1Kick: "Dirección de Arte Editorial y Producción Impresa", p1Title: "“El Pasaporte de Invierno” — Libro 50 Años",
+        p1Tension: "¿Cómo conviertes 50 años de historia turística en un objeto invernal que un socio internacional quiera exhibir en su escritorio?",
+        p1Desc: "Portada alpina ilustrada en pasta dura, capítulos de Lake Tahoe/Nevada/Canadá y coordinación de 150 ejemplares impresos.",
+        p2Kick: "Campañas Co-op y Rendimiento en Pauta", p2Title: "Sistema Co-op Norteamérica",
+        p2Tension: "Cuatro DMOs estrictos (BC, Whistler, Montréal, Reno Tahoe) y metas urgentes de invierno con presupuesto disciplinado.",
+        p2Desc: "Lideré creativos y Meta Ads del concepto a la aprobación: +153.8% conversaciones y Reno Tahoe bajó de $84.46 a $36.51 MXN.",
+        p3Kick: "UX/UI Web · Catálogo B2C y Zona Agencias B2B", p3Title: "Plataforma Digital VG & BC Powder Snow",
+        p3Tension: "Las agencias requieren filtros rápidos; el viajero busca atmósfera (“Donde el Pacífico se convierte en Powder Snow”).",
+        p3Desc: "Sistemas UI multipágina en Figma conectados con páginas vivas en Webflow para B2C, B2B y capítulos invernales de BC.",
+        p4Kick: "Validación por Folio y Activaciones Trade", p4Title: "British Columbia VIP RSVP — León y Mérida",
+        p4Tension: "Comidas ejecutivas privadas de 20 lugares donde un link reenviado en WhatsApp podía sobrecupar el salón.",
+        p4Desc: "Invitaciones móviles editoriales con validación de folio nominal antes de emitir calendario y materiales para ITB Américas 2026.",
+        p5Kick: "Dirección de Arte en Email y Código Responsive", p5Title: "Mailing “50 Años Viajando Juntos”",
+        p5Tension: "Destacar en diciembre frente a bandejas saturadas con una pieza nocturna serena e impecable en Gmail PC y móvil.",
+        p5Desc: "Campaña conmemorativa 1976–2026 producida en Mailjet y HTML/CSS responsive cuidando contraste y lectura móvil.",
+        modEye: "[ 04 // MODOS DE IMPACTO ]", modTitle: "LO QUE SUMO A TU EQUIPO",
+        tab0: "01 · Co-op de Destinos", tab1: "02 · Editorial e Impresos", tab2: "03 · Webflow y Sistemas",
+        prSub: "IMPACTO VERIFICADO · OCT–DIC 2026",
+        m1: "Impresiones en Meta Ads y 1,391 clics al enlace (1.10% CTR)",
+        m2: "Crecimiento en conversaciones Meta Ads (165 conv · 33 leads)",
+        m3: "Reducción costo/conv en Reno Tahoe ($84.46 → $36.51 MXN)",
+        m4: "Libros pasta dura 50 Años impresos y entregados",
+        c1: "Campañas Co-op & Meta Ads", c2: "Dirección Editorial & Impresos", c3: "Sistemas Figma & Webflow", c4: "Eventos VIP RSVP & Mailjet",
+        rExp: "Experiencia",
+        rVg: "Diseñador Gráfico en Marketing Turístico · Líder Interino (oct 2026–presente) · jun 2025–presente",
+        rLobos: "Community Manager y Rediseño de Identidad Visual · 2024",
+        rEdu: "Educación",
+        rTec: "Lic. en Diseño Gráfico y Animación Digital · Mayo 2026",
+        rCol: "Intercambio Académico Internacional · 2025",
+        rCert: "Stack e Idiomas",
+        rLang: "Español (Nativo) · Inglés (B1 Cambridge)",
+        footKick: "[ 05 // SIGUIENTE DESTINO ]",
+        footPitch: "Abierto a posiciones de diseño gráfico, marketing de destinos y desarrollo creativo en Webflow en Canadá y México. Hablemos de tu próxima campaña.",
+        waBtn: "WhatsApp / +52 55 6885 5125 ↗",
+        footSafe: "TRABAJO SELECCIONADO EN VG TOURS (TARIFAS CONFIDENCIALES OMITIDAS)",
+        mc1: "La Fricción Real", mc2: "Decisión Creativa y Estratégica", mc3: "Entregables", mc4: "Evidencia Real", mc5: "Anatomía del Sistema"
       }
     };
 
+    const CASES = [
+      {
+        kicker: "CHRONICLE 01 — COLLECTOR EDITORIAL & PRINT",
+        images: [
+          { src: "proyecto-libro.webp?v=6", cover: true, labelEn: "Hardcover Object (“El Pasaporte de Invierno”)", labelEs: "Portada Pasta Dura (“El Pasaporte de Invierno”)" },
+          { src: "jael-accion.webp?v=6", cover: true, labelEn: "In Partners’ Hands · Reno Tahoe", labelEs: "En Manos de Partners · Reno Tahoe" }
+        ],
+        en: {
+          title: "VG Tours 50th Anniversary Book — “El Pasaporte de Invierno”",
+          quote: "“A 50th anniversary shouldn’t feel like a corporate binder—it should feel like opening a winter passport to the mountains.”",
+          summary: "Flagship hardcover commemorative book celebrating five decades of Viajes de Gala / VG Tours (1976–2026), conceived as a collector object for international partners and top agencies.",
+          challenge: "Synthesize 50 years of institutional history and multi-destination winter alliances into a cohesive physical edition under peak-season deadlines.",
+          role: "Created the 'El Pasaporte de Invierno' concept—pairing a minimalist alpine vector cover in deep midnight tones with magazine-grade destination spreads.",
+          deliv: "Complete hardcover jacket & spine, modular InDesign grid, destination chapters (Lake Tahoe, Nevada, Canada), and pre-press supervision for 150 copies.",
+          impact: "150 hardcover copies printed and personally presented to international destination partners (including Reno Tahoe) and agency leaders.",
+          anatomy: [
+            "Cover Architecture: Custom vector mountain contours built with clean street-editorial contrast.",
+            "Editorial Pacing: Full-bleed winter photography balanced with sharp typographic hierarchy.",
+            "Print Supervision: Paper stock, ink density, and binding tolerances verified through the 150-copy run."
+          ]
+        },
+        es: {
+          title: "Libro Conmemorativo 50 Años VG — “El Pasaporte de Invierno”",
+          quote: "“Cumplir 50 años en turismo no debía sentirse como carpeta corporativa, sino como abrir un pasaporte directo a la montaña.”",
+          summary: "Publicación insignia en pasta dura celebrando cinco décadas de Viajes de Gala / VG Tours (1976–2026) para socios internacionales y agencias líderes.",
+          challenge: "Condensar medio siglo de historia y alianzas de invierno en una edición física impecable bajo tiempos de temporada alta.",
+          role: "Propuse el concepto 'El Pasaporte de Invierno' con portada vectorial alpina minimalista y pliegos interiores estilo revista contemporánea.",
+          deliv: "Portada y lomo pasta dura, retícula en InDesign, capítulos por destino (Lake Tahoe, Nevada, Canadá) y coordinación de 150 ejemplares.",
+          impact: "150 copias físicas impresas y entregadas en mano a socios internacionales como Reno Tahoe y agencias top.",
+          anatomy: [
+            "Arquitectura de Portada: Ilustración vectorial de montaña con contraste limpio de libro objeto.",
+            "Ritmo Editorial: Fotografía invernal a sangre equilibrada con tipografía respirable.",
+            "Control de Imprenta: Supervisión de pruebas de color, encuadernación y entrega final de 150 unidades."
+          ]
+        }
+      },
+      {
+        kicker: "CHRONICLE 02 — CO-OP CAMPAIGNS & META ADS ROI",
+        images: [
+          { src: "proyecto-coop.webp?v=6", cover: false, labelEn: "4-Destination Social & Ad System", labelEs: "Sistema Multidestino Social & Ads" },
+          { src: "jael-famtrip.webp?v=6", cover: true, labelEn: "Field Research · Reno Tahoe FAM", labelEs: "Investigación en Campo · FAM Reno" }
+        ],
+        en: {
+          title: "North America Destination Co-op System",
+          quote: "“Standing under the Reno neon on a FAM trip changes how you art-direct—you stop using stock clichés and start designing real energy.”",
+          summary: "Integrated B2B and B2C co-op campaigns produced with Destination British Columbia, Tourism Whistler, Tourisme Montréal, and Reno Tahoe.",
+          challenge: "Stepping in as acting marketing lead meant managing four strict DMO approval pipelines, two interns, and Meta Ads efficiency simultaneously.",
+          role: "Built distinct visual hooks per destination, intern quality gates prior to partner submission, and hands-on Meta Ads + inbound lead optimization.",
+          deliv: "Paid social ads, carousels (Reno Tahoe, Whistler Pride & Ski Festival, Bonjour Montréal), vertical stories/reels, and trade media evaluations.",
+          impact: "Oct 26–Dec 26, 2026: 165 conversations (+153.8%), 33 leads, 126,264 impressions, 1.10% CTR; Montréal at $25.84 MXN/conv and Reno Tahoe cut from $84.46 to $36.51.",
+          anatomy: [
+            "Sharp Visual Hooks: Tailored art direction per culture—festival color for Whistler Pride, urban edge for Montréal, iconic landmarks for Reno.",
+            "Approval Velocity: Clean internal review system so co-op assets cleared international brand books fast.",
+            "Commercial Loop: Connected paid ads with direct inbound message follow-up."
+          ]
+        },
+        es: {
+          title: "Sistema de Campañas Co-op Norteamérica",
+          quote: "“Estar bajo el neón de Reno en un FAM trip cambia tu dirección de arte: dejas los clichés de stock y diseñas energía real.”",
+          summary: "Campañas B2B y B2C en alianza oficial con Destination British Columbia, Tourism Whistler, Tourisme Montréal y Reno Tahoe.",
+          challenge: "Como líder interino debía coordinar aprobaciones de 4 DMOs estrictos, guiar a dos practicantes y optimizar el presupuesto de Meta Ads.",
+          role: "Diseñé ángulos visuales propios por destino, filtros de calidad antes de enviar a partners y optimización continua de pauta y prospectos.",
+          deliv: "Pauta en Meta Ads, carruseles (Reno Tahoe, Whistler Pride & Ski Festival, Bonjour Montréal), reels/stories y evaluación de medios trade.",
+          impact: "26 oct–26 dic 2026: 165 conversaciones (+153.8%), 33 leads, 126,264 impresiones, 1.10% CTR; Montréal en $25.84 MXN/conv y Reno Tahoe bajó de $84.46 a $36.51.",
+          anatomy: [
+            "Identidad por Destino: Energía diversa para Whistler Pride, estilo urbano para Montréal e impacto visual en Reno y Las Vegas Sphere.",
+            "Aprobación Ágil: Revisión previa con practicantes respetando manuales oficiales de cada país.",
+            "Cierre Comercial: Seguimiento activo de mensajes entrantes para convertir clics en leads."
+          ]
+        }
+      },
+      {
+        kicker: "CHRONICLE 03 — FIGMA ARCHITECTURE TO LIVE WEBFLOW",
+        images: [
+          { src: "proyecto-web.webp?v=6", cover: false, labelEn: "Figma UI + Webflow B2C/B2B + BC Mobile", labelEs: "Sistema Figma + Webflow + BC Móvil" }
+        ],
+        en: {
+          title: "VG Digital Travel Platform & BC Editorial Webflow",
+          quote: "“Minimalist UX lets the destination breathe—inspiring travelers in three seconds while helping agents filter packages in two clicks.”",
+          summary: "Figma UI systems paired with live Webflow updates across VG Mayorista’s B2C catalogue, B2B agency zone, and Super, Natural British Columbia chapters.",
+          challenge: "Replace static, hard-to-browse flyers with a responsive web architecture capable of serving both consumers and trade agencies.",
+          role: "Contributed multi-page Figma wireframes/components and executed live responsive Webflow updates and editorial co-op destination pages.",
+          deliv: "Figma component screens, travel-style navigation, B2B agency portal layouts, and BC 'Powder Snow' mobile-first editorial landing.",
+          impact: "Unified Figma-to-Webflow pipeline that elevated partner brand presentation and accelerated seasonal updates.",
+          anatomy: [
+            "Dual-Audience Hierarchy: Clear paths for B2C travel styles alongside B2B agency tools.",
+            "Dark-Mode Editorial Chapters: Atmospheric BC winter storytelling ('Donde el Pacífico se convierte en Powder Snow').",
+            "Modular Components: Reusable cards and filters built for fast seasonal swaps."
+          ]
+        },
+        es: {
+          title: "Plataforma Digital VG & Landings Editoriales en Webflow",
+          quote: "“El UX minimalista deja respirar al destino: inspira al viajero en tres segundos y ayuda al agente a filtrar rutas en dos clics.”",
+          summary: "Sistemas UI en Figma y desarrollo/actualización en Webflow para catálogo B2C, zona de agencias B2B y capítulos invernales de British Columbia.",
+          challenge: "Evolucionar materiales estáticos hacia una plataforma web rápida, limpia en móvil y con nivel editorial internacional.",
+          role: "Participé en el rediseño multipágina en Figma y en la implementación responsive continua dentro de Webflow.",
+          deliv: "Sistema de pantallas en Figma, navegación por estilo de viaje, vistas B2B y landing móvil editorial 'Powder Snow' para BC.",
+          impact: "Flujo limpio de Figma a Webflow que agilizó cambios de temporada y elevó la imagen ante socios.",
+          anatomy: [
+            "Jerarquía B2C + B2B: Rutas claras tanto para viajeros finales como para agencias aliadas.",
+            "Capítulos Inmersivos: Narrativa nocturna alpina para Super, Natural British Columbia.",
+            "Sistema Modular: Componentes listos para escalar promociones y destinos."
+          ]
+        }
+      },
+      {
+        kicker: "CHRONICLE 04 — VIP TRADE EVENT UX & FOLIO CONTROL",
+        images: [
+          { src: "proyecto-rsvp.webp?v=6", cover: false, labelEn: "BC Winter Experience · Mobile Invitation & Folio Form", labelEs: "BC Winter Experience · Invitación y Folio" }
+        ],
+        en: {
+          title: "British Columbia Winter Experience — VIP RSVP System",
+          quote: "“For a 20-seat private executive dinner, exclusivity starts the second an agent opens the invitation on their phone.”",
+          summary: "Mobile-first web invitations and nominal folio validation built for exclusive Destination BC trade events in León and Mérida, plus ITB Américas 2026.",
+          challenge: "Strict 20-guest private dining caps meant open links forwarded via WhatsApp could easily cause awkward overbooking.",
+          role: "Designed a sleek dark-pine mobile experience gated by personal folio validation (`FOLIO-BC01`) prior to calendar emission.",
+          deliv: "City-specific web invitations (León & Mérida), folio-validated agency RSVP form, venue cards, and ITB Américas 2026 trade collateral.",
+          impact: "Zero overbooking friction and an elevated VIP digital touchpoint for Destination BC trade guests.",
+          anatomy: [
+            "Co-Branded Authority: Minimalist VG × Super, Natural British Columbia mobile hero.",
+            "Nominal Folio Gate: Personal invitation code check paired with agency & WhatsApp capture.",
+            "Thumb-First UX: Built to be completed in under 30 seconds straight from mobile messages."
+          ]
+        },
+        es: {
+          title: "British Columbia Winter Experience — Sistema RSVP con Folio",
+          quote: "“En una comida ejecutiva para 20 personas, la exclusividad empieza en el segundo en que el agente abre la invitación en su celular.”",
+          summary: "Invitaciones web mobile-first con validación de folio nominal para encuentros exclusivos de Destination BC en León y Mérida, más ITB Américas 2026.",
+          challenge: "Salones privados con límite estricto de 20 invitados donde un link reenviado por WhatsApp podía saturar el cupo.",
+          role: "Diseñé una interfaz móvil sobria y oscura con validación de código personal (`FOLIO-BC01`) antes de emitir calendario.",
+          deliv: "Landings por sede (León y Mérida), formulario RSVP por agencia, tarjetas de coordenadas y materiales para ITB Américas 2026.",
+          impact: "Aforo privado bajo control total y percepción digital premium para los invitados del destino.",
+          anatomy: [
+            "Co-Branding Sobrio: Apertura editorial VG × Super, Natural British Columbia.",
+            "Candado por Folio: Validación nominal integrada con registro de agencia y WhatsApp.",
+            "Ergonomía Móvil: Flujo pensado para completarse en 30 segundos desde el teléfono."
+          ]
+        }
+      },
+      {
+        kicker: "CHRONICLE 05 — EMAIL ART DIRECTION & HTML CRAFT",
+        images: [
+          { src: "proyecto-mailing.webp?v=6", cover: false, labelEn: "Desktop Gmail & Mobile Rendering (1976–2026)", labelEs: "Render en Gmail Escritorio y Móvil" }
+        ],
+        en: {
+          title: "“50 Años Viajando Juntos” — Commemorative Holiday Mailing",
+          quote: "“Minimalism in a crowded December inbox feels like a breath of cold mountain air.”",
+          summary: "Institutional 50th-anniversary holiday campaign (1976–2026) designed and coded in Mailjet and responsive HTML/CSS.",
+          challenge: "Preserve deep nocturnal alpine tones and clean typographic spacing across desktop and mobile Gmail without dark-mode breakage.",
+          role: "Art-directed the starry mountain reflection, wrote restrained commemorative copy, and engineered mobile-safe Mailjet/HTML blocks.",
+          deliv: "Responsive seasonal HTML email, live cross-device inbox QA, and reusable institutional templates.",
+          impact: "Pixel-clean parity across desktop monitors and smartphones, closing VG’s 50th year with quiet authority.",
+          anatomy: [
+            "Restrained Visual Focus: Single strong alpine image paired with gold 50-year typography.",
+            "Mobile-First Legibility: Centered rhythm readable at a glance without zooming.",
+            "Live Inbox QA: Verified directly across real desktop and iOS Gmail threads."
+          ]
+        },
+        es: {
+          title: "“50 Años Viajando Juntos” — Mailing Conmemorativo",
+          quote: "“El minimalismo dentro de una bandeja saturada en diciembre se siente como respirar aire frío de montaña.”",
+          summary: "Campaña institucional de cierre de año por el 50 aniversario (1976–2026) producida en Mailjet y HTML/CSS responsive.",
+          challenge: "Conservar la atmósfera azul nocturna y jerarquía limpia tanto en Gmail de escritorio como en celular sin rupturas de modo oscuro.",
+          role: "Dirigí el arte visual alpino, redacté un mensaje sobrio de medio siglo y estructuré bloques HTML estables para móvil.",
+          deliv: "Mailing conmemorativo responsive, pruebas reales multidispositivo y plantillas institucionales en Mailjet.",
+          impact: "Paridad visual impecable entre monitor y smartphone para cerrar el año del 50 aniversario.",
+          anatomy: [
+            "Foco Visual Limpio: Una sola postal nocturna potente coronada por el sello de 50 años.",
+            "Lectura Móvil Directa: Tipografía clara y espaciada sin necesidad de hacer zoom.",
+            "QA en Bandeja Real: Pruebas verificadas en cuentas reales de escritorio e iOS."
+          ]
+        }
+      }
+    ];
+
     document.addEventListener("DOMContentLoaded", () => {
-      // 1. Menú flotante
+      let lang = "en";
+      let activeModeIdx = 0;
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const isDesktop = window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 961px)").matches;
+
+      const loader = document.getElementById("shutterLoader");
+      const forceHideLoader = () => { if (loader) loader.style.display = "none"; };
+      setTimeout(forceHideLoader, 2300);
+
+      /* Relojes en vivo */
+      const tickClocks = () => {
+        const now = new Date();
+        const fmt = (tz) => new Intl.DateTimeFormat("en-US", { timeZone: tz, hour: "2-digit", minute: "2-digit", hour12: false }).format(now);
+        document.getElementById("clockMx").textContent = fmt("America/Mexico_City");
+        document.getElementById("clockCa").textContent = fmt("America/Vancouver");
+      };
+      tickClocks();
+      setInterval(tickClocks, 15000);
+
+      /* Menú Píldora Desplegable */
       const menuBtn = document.getElementById("menuToggleBtn");
-      const menuDrop = document.getElementById("menuDropdown");
+      const dropdown = document.getElementById("auraDropdown");
       menuBtn.addEventListener("click", (e) => {
         e.stopPropagation();
-        menuDrop.classList.toggle("is-open");
+        const open = dropdown.classList.toggle("is-open");
+        menuBtn.classList.toggle("is-open", open);
       });
-      document.addEventListener("click", () => menuDrop.classList.remove("is-open"));
+      document.addEventListener("click", () => {
+        dropdown.classList.remove("is-open");
+        menuBtn.classList.remove("is-open");
+      });
 
-      // 2. Construir palabras del Manifiesto para Scroll Reveal
-      const manifestoSpan = document.querySelector("[data-manifesto-copy]");
-      const buildManifestoWords = (text) => {
-        manifestoSpan.innerHTML = text
-          .split(" ")
-          .map((w) => `<span class="r-word">${w}</span>`)
-          .join(" ");
-      };
-      buildManifestoWords(UI_COPY[lang].manifesto);
+      /* Progreso superior */
+      const progress = document.getElementById("scrollProgress");
+      window.addEventListener("scroll", () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        if (max > 0) progress.style.transform = `scaleX(${window.scrollY / max})`;
+      }, { passive: true });
 
-      const updateManifestoReveal = () => {
-        const box = document.querySelector(".manifesto-dark");
-        const words = document.querySelectorAll(".r-word");
-        if (!box || !words.length) return;
-        const rect = box.getBoundingClientRect();
-        const vh = window.innerHeight;
-        // Progreso de 0 a 1 mientras la sección cruza la pantalla
-        const progress = Math.max(0, Math.min(1, (vh * 0.85 - rect.top) / (vh * 0.85)));
-        const litCount = Math.floor(progress * words.length);
-        words.forEach((w, idx) => w.classList.toggle("is-lit", idx <= litCount));
-      };
-      window.addEventListener("scroll", updateManifestoReveal, { passive: true });
-      updateManifestoReveal();
-
-      // 3. Renderizar Stage Central de Proyectos
-      const renderProjectStage = (idx) => {
-        activeProj = idx;
-        const p = PROJECTS[idx];
-        const d = p[lang];
-        document.getElementById("stageLeftWord").textContent = lang === "es" ? p.leftEs : p.leftEn;
-        document.getElementById("stageRightWord").textContent = p.num;
-        document.getElementById("stackMainImg").src = p.img;
-        document.getElementById("stackBackImg1").src = p.back1;
-        document.getElementById("stackBackImg2").src = p.back2;
-        document.getElementById("stackTitle").textContent = d.title;
-        document.getElementById("stackSub").textContent = d.sub;
-
-        document.querySelectorAll(".proj-selector-btn").forEach((btn, i) => {
-          btn.classList.toggle("is-active", i === idx);
-          btn.textContent = PROJECTS[i][lang].pill;
+      /* Construir palabras iluminables del Manifiesto Negro (Escena 2) */
+      const scrubContainer = document.getElementById("scrubText");
+      const buildScrubWords = (raw) => {
+        scrubContainer.innerHTML = "";
+        raw.split(" ").forEach((token) => {
+          const span = document.createElement("span");
+          const isAccent = token.startsWith("*") && token.endsWith("*");
+          span.className = "scrub-word" + (isAccent ? " is-accent" : "");
+          span.textContent = isAccent ? token.slice(1, -1) : token;
+          scrubContainer.appendChild(span);
         });
       };
+      buildScrubWords(TEXTS.en.scrubRaw);
 
-      document.querySelectorAll(".proj-selector-btn").forEach((btn) => {
-        btn.addEventListener("click", () => renderProjectStage(Number(btn.getAttribute("data-proj"))));
-      });
-
-      // 4. Abrir Modal al hacer clic en la pieza central
-      const modal = document.getElementById("caseModal");
-      document.getElementById("centerStackCard").addEventListener("click", () => {
-        const p = PROJECTS[activeProj];
-        const d = p[lang];
-        document.getElementById("mKicker").textContent = d.kicker;
-        document.getElementById("mTitle").textContent = d.title;
-        document.getElementById("mImg").src = p.img;
-        document.getElementById("mImg").alt = d.title;
-        document.getElementById("mSummary").textContent = d.summary;
-        document.getElementById("mChallenge").textContent = d.challenge;
-        document.getElementById("mRole").textContent = d.role;
-        document.getElementById("mDeliv").textContent = d.deliv;
-        document.getElementById("mImpact").textContent = d.impact;
-        modal.classList.add("is-open");
-      });
-      document.getElementById("closeModalBtn").addEventListener("click", () => modal.classList.remove("is-open"));
-      modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("is-open"); });
-
-      // 5. Pestañas del Panel Glassmorphism ("Cómo sumo a tu equipo")
-      const renderSpecTab = (idx) => {
-        activeSpec = idx;
-        const s = SPECS[idx];
-        const d = s[lang];
-        document.getElementById("specMetric").textContent =
-          idx === 2 && lang === "en" ? "150 Books" : s.metric;
-        document.getElementById("specDesc").textContent = d.desc;
-        document.getElementById("specList").innerHTML = d.items
-          .map((item) => `<li><span class="check-icon">✓</span><span>${item}</span></li>`)
-          .join("");
-        document.querySelectorAll(".frosted-tab").forEach((t, i) => t.classList.toggle("is-active", i === idx));
+      /* Render de Pestañas Glass (Escena 6) */
+      const renderMode = (idx) => {
+        activeModeIdx = idx;
+        const m = MODES_DATA[idx];
+        const d = m[lang];
+        document.getElementById("modeMetric").innerHTML = m.metric;
+        document.getElementById("modeDesc").textContent = d.desc;
+        const ul = document.getElementById("modeList");
+        ul.innerHTML = "";
+        d.items.forEach((it) => {
+          const li = document.createElement("li");
+          li.innerHTML = `<i>✓</i><span>${it}</span>`;
+          ul.appendChild(li);
+        });
       };
-
-      document.querySelectorAll(".frosted-tab").forEach((tab) => {
-        tab.addEventListener("click", () => renderSpecTab(Number(tab.getAttribute("data-spec"))));
+      document.querySelectorAll(".mode-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          document.querySelectorAll(".mode-tab").forEach((t) => t.classList.remove("is-active"));
+          tab.classList.add("is-active");
+          renderMode(Number(tab.getAttribute("data-mode")));
+        });
       });
 
-      // 6. Copiar correo en el Footer
-      const copyBtn = document.getElementById("copyMailBtn");
-      copyBtn.addEventListener("click", () => {
-        navigator.clipboard.writeText(EMAIL);
-        copyBtn.textContent = lang === "es" ? "✓ ¡Correo copiado!" : "✓ Email copied!";
-        setTimeout(() => {
-          copyBtn.textContent = lang === "es" ? `✉ ${EMAIL} (Copiar)` : `✉ ${EMAIL} (Copy)`;
-        }, 2200);
-      });
+      if (typeof gsap === "undefined") {
+        forceHideLoader();
+        return;
+      }
+      gsap.registerPlugin(ScrollTrigger);
 
-      // 7. Switch Bilingüe ES / EN
-      document.getElementById("langSwitchBtn").addEventListener("click", () => {
-        lang = lang === "es" ? "en" : "es";
-        document.documentElement.lang = lang;
+      /* 1. SHUTTER INTRO */
+      if (reduceMotion) {
+        forceHideLoader();
+      } else {
+        const counterObj = { val: 0 };
+        const countEl = document.getElementById("shutterCount");
+        const introTl = gsap.timeline({ onComplete: forceHideLoader });
 
-        document.querySelectorAll("[data-i18n]").forEach((el) => {
-          const k = el.getAttribute("data-i18n");
-          if (UI_COPY[lang][k]) {
-            if (k === "heroRoles") {
-              el.innerHTML = UI_COPY[lang][k].replace("\n", "<br />");
-            } else {
-              el.textContent = UI_COPY[lang][k];
-            }
+        introTl.to(counterObj, {
+          val: 100,
+          duration: 0.75,
+          ease: "power2.inOut",
+          onUpdate: () => { countEl.textContent = String(Math.round(counterObj.val)).padStart(2, "0"); }
+        })
+        .to(".shutter-top", { yPercent: -102, duration: 0.65, ease: "expo.inOut" })
+        .to(".shutter-bottom", { yPercent: 102, duration: 0.65, ease: "expo.inOut" }, "<")
+        .from(".k-char", { y: 48, opacity: 0, stagger: 0.025, duration: 0.65, ease: "power4.out" }, "-=0.38")
+        .from(".portrait-monolith", { y: 60, opacity: 0, duration: 0.85, ease: "power3.out" }, "-=0.55");
+      }
+
+      /* 2. SCROLL-SCRUBBED TEXT REVEAL EN SECCIÓN NEGRA */
+      const bindScrubTrigger = () => {
+        ScrollTrigger.getAll().filter((st) => st.vars.id === "scrubManifesto").forEach((st) => st.kill());
+        const words = gsap.utils.toArray(".scrub-word");
+        ScrollTrigger.create({
+          id: "scrubManifesto",
+          trigger: "#manifesto",
+          start: "top 72%",
+          end: "bottom 52%",
+          scrub: true,
+          onUpdate: (self) => {
+            const litCount = Math.floor(self.progress * words.length);
+            words.forEach((w, i) => w.classList.toggle("is-lit", i <= litCount));
+          }
+        });
+      };
+      bindScrubTrigger();
+
+      /* 3. CURSOR + BOTONES MAGNÉTICOS */
+      if (isDesktop) {
+        const ring = document.getElementById("cursorRing");
+        const label = document.getElementById("cursorLabel");
+        const xRing = gsap.quickTo(ring, "left", { duration: 0.16, ease: "power3" });
+        const yRing = gsap.quickTo(ring, "top", { duration: 0.16, ease: "power3" });
+
+        window.addEventListener("mousemove", (e) => {
+          xRing(e.clientX);
+          yRing(e.clientY);
+          const noC = e.target.closest("[data-no-cursor]");
+          const hasC = e.target.closest("[data-cursor]");
+          if (noC) {
+            ring.classList.remove("is-expanded");
+            ring.classList.add("is-subtle");
+          } else if (hasC) {
+            ring.classList.remove("is-subtle");
+            label.textContent = hasC.getAttribute("data-cursor");
+            ring.classList.add("is-expanded");
+          } else {
+            ring.classList.remove("is-expanded", "is-subtle");
           }
         });
 
-        document.getElementById("aboutP1").innerHTML = UI_COPY[lang].aboutP1;
-        document.getElementById("aboutP2").innerHTML = UI_COPY[lang].aboutP2;
-        buildManifestoWords(UI_COPY[lang].manifesto);
-        updateManifestoReveal();
-        renderProjectStage(activeProj);
-        renderSpecTab(activeSpec);
-        copyBtn.textContent = lang === "es" ? `✉ ${EMAIL} (Copiar)` : `✉ ${EMAIL} (Copy)`;
+        document.querySelectorAll("[data-magnetic]").forEach((btn) => {
+          btn.addEventListener("mousemove", (e) => {
+            const r = btn.getBoundingClientRect();
+            gsap.to(btn, {
+              x: (e.clientX - (r.left + r.width / 2)) * 0.25,
+              y: (e.clientY - (r.top + r.height / 2)) * 0.25,
+              duration: 0.25,
+              ease: "power2.out"
+            });
+          });
+          btn.addEventListener("mouseleave", () => {
+            gsap.to(btn, { x: 0, y: 0, duration: 0.5, ease: "elastic.out(1, 0.4)" });
+          });
+        });
+      }
+
+      /* 4. LETRAS CINÉTICAS STREET */
+      document.querySelectorAll(".k-char").forEach((ch) => {
+        const triggerChar = () => {
+          gsap.to(ch, {
+            y: -12,
+            color: "#FF3B14",
+            duration: 0.18,
+            ease: "power2.out",
+            onComplete: () => {
+              gsap.to(ch, { y: 0, color: "#101111", duration: 0.5, ease: "elastic.out(1, 0.4)" });
+            }
+          });
+        };
+        ch.addEventListener("mouseenter", triggerChar);
+        ch.addEventListener("touchstart", triggerChar, { passive: true });
+      });
+
+      /* 5. SELLOS URBANOS MINIMALISTAS AL CLIC EN EL HERO */
+      const stamps = ["CDMX // 01", "YVR · BC", "WHISTLER", "MONTRÉAL", "RENO TAHOE", "150 PRINT"];
+      let stampIdx = 0;
+      const stampCanvas = document.getElementById("stampCanvas");
+      document.getElementById("hero").addEventListener("click", (e) => {
+        if (e.target.closest("a, button, .aura-display-name, .portrait-monolith")) return;
+        const rect = e.currentTarget.getBoundingClientRect();
+        const s = document.createElement("span");
+        s.className = "ink-stamp";
+        s.textContent = stamps[stampIdx++ % stamps.length];
+        s.style.left = `${e.clientX - rect.left}px`;
+        s.style.top = `${e.clientY - rect.top}px`;
+        if (stampIdx % 2 === 0) {
+          s.style.borderColor = "#FF3B14";
+          s.style.color = "#FF3B14";
+        }
+        stampCanvas.appendChild(s);
+        gsap.fromTo(s, { scale: 1.6, opacity: 0, rotation: gsap.utils.random(-10, 10) }, { scale: 1, opacity: 1, duration: 0.24, ease: "back.out(2)" });
+        gsap.to(s, { opacity: 0, y: -16, delay: 2.2, duration: 0.5, onComplete: () => s.remove() });
+      });
+
+      /* 6. BARAJA 3D EN ESCENA 4 (CLICK + SWIPE + TILT) */
+      const cards = Array.from(document.querySelectorAll(".deck-card"));
+      const deckCoord = document.getElementById("deckCoord");
+      const deckStage = document.getElementById("deckStage");
+
+      const layoutDeck = () => {
+        const off = window.innerWidth <= 960 ? 8 : 14;
+        cards.forEach((card, i) => {
+          card.style.zIndex = String(20 - i);
+          gsap.to(card, {
+            x: i * off - off,
+            y: i * 8,
+            rotationZ: i === 0 ? -1.5 : (i === 1 ? 3 : (i === 2 ? -4.5 : 6)),
+            scale: 1 - i * 0.045,
+            opacity: i > 2 ? 0.5 : (1 - i * 0.14),
+            rotationX: 0,
+            rotationY: 0,
+            duration: 0.55,
+            ease: "back.out(1.4)"
+          });
+        });
+        deckCoord.textContent = cards[0].getAttribute("data-coord");
+      };
+      layoutDeck();
+
+      const shuffleDeck = (dir = 1) => {
+        const first = cards.shift();
+        cards.push(first);
+        gsap.to(first, {
+          x: dir * 170,
+          rotationZ: dir * 16,
+          duration: 0.2,
+          ease: "power2.in",
+          onComplete: layoutDeck
+        });
+      };
+
+      deckStage.addEventListener("click", () => shuffleDeck(1));
+      document.getElementById("shuffleTrigger").addEventListener("click", () => shuffleDeck(1));
+
+      let startX = 0;
+      deckStage.addEventListener("touchstart", (e) => { startX = e.changedTouches[0].clientX; }, { passive: true });
+      deckStage.addEventListener("touchend", (e) => {
+        const dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 35) shuffleDeck(dx < 0 ? -1 : 1);
+      }, { passive: true });
+
+      if (isDesktop) {
+        cards.forEach((card) => {
+          const glare = card.querySelector(".card-glare");
+          card.addEventListener("mousemove", (e) => {
+            if (card !== cards[0]) return;
+            const r = card.getBoundingClientRect();
+            const px = (e.clientX - r.left) / r.width;
+            const py = (e.clientY - r.top) / r.height;
+            gsap.to(card, { rotationY: (px - 0.5) * 18, rotationX: (0.5 - py) * 18, duration: 0.25, ease: "power2.out" });
+            if (glare) glare.style.background = `radial-gradient(circle at ${px * 100}% ${py * 100}%, rgba(255,255,255,0.75), transparent 58%)`;
+          });
+          card.addEventListener("mouseleave", () => {
+            if (card !== cards[0]) return;
+            gsap.to(card, { rotationY: 0, rotationX: 0, duration: 0.5, ease: "power3.out" });
+          });
+        });
+      }
+
+      /* 7. GALERÍA HORIZONTAL CON PIN */
+      const track = document.getElementById("hTrack");
+      const wrap = document.getElementById("hPinWrap");
+      const bar = document.getElementById("hBarFill");
+
+      const mm = gsap.matchMedia();
+      mm.add("(min-width: 961px)", () => {
+        if (reduceMotion) return;
+        const getDist = () => Math.max(0, track.scrollWidth - window.innerWidth);
+        gsap.to(track, {
+          x: () => -getDist(),
+          ease: "none",
+          scrollTrigger: {
+            trigger: wrap,
+            start: "top top",
+            end: () => `+=${getDist() + 140}`,
+            pin: true,
+            pinSpacing: true,
+            anticipatePin: 1,
+            scrub: 0.85,
+            invalidateOnRefresh: true,
+            onUpdate: (self) => { bar.style.width = `${20 + self.progress * 80}%`; }
+          }
+        });
+      });
+
+      track.addEventListener("scroll", () => {
+        if (window.innerWidth > 960) return;
+        const maxS = track.scrollWidth - track.clientWidth;
+        if (maxS > 0) bar.style.width = `${20 + (track.scrollLeft / maxS) * 80}%`;
+      }, { passive: true });
+
+      window.addEventListener("load", () => ScrollTrigger.refresh());
+
+      /* 8. CONTADORES + CAPACIDADES */
+      document.querySelectorAll("[data-count]").forEach((el) => {
+        const target = Number(el.getAttribute("data-count"));
+        const obj = { val: 0 };
+        ScrollTrigger.create({
+          trigger: el,
+          start: "top 90%",
+          once: true,
+          onEnter: () => {
+            gsap.to(obj, {
+              val: target,
+              duration: 1.4,
+              ease: "power3.out",
+              onUpdate: () => { el.textContent = Math.round(obj.val); }
+            });
+          }
+        });
+      });
+
+      const capRows = document.querySelectorAll(".cap-row");
+      capRows.forEach((row, idx) => {
+        if (idx === 0) row.classList.add("is-open-mobile");
+        row.addEventListener("click", () => {
+          if (window.innerWidth <= 960) {
+            const open = row.classList.contains("is-open-mobile");
+            capRows.forEach((r) => r.classList.remove("is-open-mobile"));
+            if (!open) row.classList.add("is-open-mobile");
+          }
+        });
+      });
+
+      if (isDesktop) {
+        const floater = document.getElementById("velFloater");
+        const floaterImg = document.getElementById("velFloaterImg");
+        const fx = gsap.quickTo(floater, "left", { duration: 0.24, ease: "power3" });
+        const fy = gsap.quickTo(floater, "top", { duration: 0.24, ease: "power3" });
+        let prevX = 0;
+
+        window.addEventListener("mousemove", (e) => {
+          fx(e.clientX);
+          fy(e.clientY);
+          const vx = Math.max(-12, Math.min(12, (e.clientX - prevX) * 0.35));
+          prevX = e.clientX;
+          gsap.to(floater, { rotation: vx, duration: 0.35, ease: "power2.out" });
+        });
+
+        capRows.forEach((row) => {
+          row.addEventListener("mouseenter", () => {
+            floaterImg.src = row.getAttribute("data-img");
+            gsap.to(floater, { opacity: 1, scale: 1, duration: 0.26, ease: "back.out(1.5)" });
+          });
+          row.addEventListener("mouseleave", () => {
+            gsap.to(floater, { opacity: 0, scale: 0.84, duration: 0.2 });
+          });
+        });
+      }
+
+      /* 9. COPIAR CORREO + MODAL + SWITCH EN/ES */
+      const copyBtn = document.getElementById("copyEmailBtn");
+      copyBtn.addEventListener("click", (e) => {
+        navigator.clipboard.writeText(EMAIL);
+        copyBtn.textContent = lang === "en" ? "COPIED // TALK SOON →" : "COPIADO // HABLAMOS →";
+        const tags = ["YVR", "MONTRÉAL", "WHISTLER", "CDMX", "BC", "RENO"];
+        tags.forEach((t, i) => {
+          const p = document.createElement("span");
+          p.className = "burst-particle";
+          p.textContent = t;
+          p.style.left = `${e.clientX || window.innerWidth / 2}px`;
+          p.style.top = `${e.clientY || window.innerHeight / 2}px`;
+          document.body.appendChild(p);
+          const angle = (i / tags.length) * Math.PI * 2;
+          gsap.to(p, {
+            x: Math.cos(angle) * gsap.utils.random(65, 130),
+            y: Math.sin(angle) * gsap.utils.random(55, 115) - 25,
+            opacity: 0,
+            duration: 0.9,
+            ease: "power3.out",
+            onComplete: () => p.remove()
+          });
+        });
+        setTimeout(() => {
+          copyBtn.textContent = lang === "en" ? `Copy email — ${EMAIL}` : `Copiar correo — ${EMAIL}`;
+        }, 2400);
+      });
+
+      const overlay = document.getElementById("caseOverlay");
+      const mImg = document.getElementById("mImg");
+      const mTabs = document.getElementById("mTabs");
+      const mAnatomy = document.getElementById("mAnatomy");
+
+      const setModalImage = (imgObj) => {
+        mImg.src = imgObj.src;
+        mImg.classList.toggle("is-cover-photo", Boolean(imgObj.cover));
+      };
+
+      document.querySelectorAll("[data-case]").forEach((card) => {
+        card.addEventListener("click", () => {
+          const c = CASES[Number(card.getAttribute("data-case"))];
+          const d = c[lang];
+          document.getElementById("mKicker").textContent = c.kicker;
+          document.getElementById("mTitle").textContent = d.title;
+          document.getElementById("mQuote").textContent = d.quote;
+          mImg.alt = d.title;
+          setModalImage(c.images[0]);
+
+          mTabs.innerHTML = "";
+          if (c.images.length > 1) {
+            c.images.forEach((im, idx) => {
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "modal-tab-btn" + (idx === 0 ? " is-active" : "");
+              btn.textContent = lang === "en" ? im.labelEn : im.labelEs;
+              btn.addEventListener("click", () => {
+                mTabs.querySelectorAll(".modal-tab-btn").forEach((b) => b.classList.remove("is-active"));
+                btn.classList.add("is-active");
+                setModalImage(im);
+              });
+              mTabs.appendChild(btn);
+            });
+          }
+
+          document.getElementById("mSummary").textContent = d.summary;
+          document.getElementById("mChallenge").textContent = d.challenge;
+          document.getElementById("mRole").textContent = d.role;
+          document.getElementById("mDeliv").textContent = d.deliv;
+          document.getElementById("mImpact").textContent = d.impact;
+
+          mAnatomy.innerHTML = "";
+          d.anatomy.forEach((b) => {
+            const li = document.createElement("li");
+            li.textContent = b;
+            mAnatomy.appendChild(li);
+          });
+
+          overlay.classList.add("is-open");
+        });
+      });
+
+      document.getElementById("caseClose").addEventListener("click", () => overlay.classList.remove("is-open"));
+      overlay.addEventListener("click", (e) => { if (e.target === overlay) overlay.classList.remove("is-open"); });
+
+      document.getElementById("langBtn").addEventListener("click", () => {
+        lang = lang === "en" ? "es" : "en";
+        document.documentElement.lang = lang;
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const k = el.getAttribute("data-i18n");
+          if (TEXTS[lang][k]) el.textContent = TEXTS[lang][k];
+        });
+
+        buildScrubWords(TEXTS[lang].scrubRaw);
+        bindScrubTrigger();
+        renderMode(activeModeIdx);
+
+        document.getElementById("prHeading").innerHTML = lang === "en"
+          ? `DESTINATIONS &amp; <strong>RESULTS</strong>`
+          : `DESTINOS Y <strong>RESULTADOS</strong>`;
+
+        document.getElementById("footTitle").innerHTML = lang === "en"
+          ? `READY TO BUILD <span>aura?</span>`
+          : `¿CONSTRUIMOS <span>aura?</span>`;
+
+        copyBtn.textContent = lang === "en" ? `Copy email — ${EMAIL}` : `Copiar correo — ${EMAIL}`;
+        ScrollTrigger.refresh();
       });
     });
   </script>
