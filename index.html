@@ -25,12 +25,12 @@
       --line-dark: rgba(250, 250, 245, 0.14);
 
       /* Liquid Glass Apple-style */
-      --lg-light-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.68) 0%, rgba(255, 248, 207, 0.34) 100%);
-      --lg-light-border: rgba(255, 255, 255, 0.82);
-      --lg-light-shadow: 0 22px 54px rgba(10, 11, 10, 0.09), inset 0 1.5px 1px rgba(255, 255, 255, 0.95), inset 0 -1px 1px rgba(10, 11, 10, 0.05);
+      --lg-light-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 248, 207, 0.36) 100%);
+      --lg-light-border: rgba(255, 255, 255, 0.86);
+      --lg-light-shadow: 0 22px 54px rgba(10, 11, 10, 0.08), inset 0 1.5px 1px rgba(255, 255, 255, 0.96), inset 0 -1px 1px rgba(10, 11, 10, 0.05);
 
-      --lg-dark-bg: linear-gradient(135deg, rgba(24, 28, 25, 0.74) 0%, rgba(10, 11, 10, 0.56) 100%);
-      --lg-dark-border: rgba(255, 255, 255, 0.25);
+      --lg-dark-bg: linear-gradient(135deg, rgba(24, 28, 25, 0.76) 0%, rgba(10, 11, 10, 0.58) 100%);
+      --lg-dark-border: rgba(255, 255, 255, 0.24);
       --lg-dark-shadow: 0 26px 64px rgba(0, 0, 0, 0.44), inset 0 1.5px 1px rgba(255, 255, 255, 0.30), inset 0 -1px 1px rgba(0, 0, 0, 0.45);
     }
 
@@ -83,21 +83,26 @@
       pointer-events: none;
     }
 
-    /* Indicador discreto del modo de transición activo */
+    /* Indicador editorial limpio (se oculta en el footer para no tapar enlaces) */
     .stage-hud {
       position: fixed;
       bottom: 18px;
       right: 20px;
       z-index: 310;
-      padding: 5px 12px;
+      padding: 5px 14px;
       border-radius: 999px;
       font-family: "Bebas Neue", sans-serif;
       font-size: 0.95rem;
       letter-spacing: 0.1em;
       color: var(--cream-60);
       pointer-events: none;
-      opacity: 0.85;
-      transition: opacity 0.25s ease;
+      opacity: 0.88;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .stage-hud.is-hidden {
+      opacity: 0;
+      transform: translateY(10px);
     }
 
     .street-grain {
@@ -105,12 +110,12 @@
       inset: 0;
       z-index: 390;
       pointer-events: none;
-      opacity: 0.032;
+      opacity: 0.03;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
     /* =====================================================================
-       1. DOORS PRELOADER (PUERTAS VERTICALES SÓLIDAS)
+       1. DOORS PRELOADER
     ===================================================================== */
     .doors-loader {
       position: fixed;
@@ -276,9 +281,7 @@
     .menu-dropdown button:hover { background: var(--green-30); color: var(--black); }
 
     /* =====================================================================
-       4. CONTENEDOR ANCLADO #1: HERO + IRIS BLACKOUT → MANIFIESTO
-          (La pantalla se congela: el Manifiesto nace como un Iris circular
-          desde 0% adentro del Hero — CERO línea divisoria de sección)
+       4. STAGE 1 ANCLADO: HERO → IRIS BLACKOUT → CENTER DOORS SPLIT
     ===================================================================== */
     .pinned-stage-1 {
       position: relative;
@@ -445,7 +448,6 @@
       pointer-events: none;
     }
 
-    /* CAPA IRIS NEGRA QUE SE TRAGA AL HERO DESDE EL CENTRO */
     .manifesto-iris-layer {
       position: absolute;
       inset: 0;
@@ -460,7 +462,6 @@
       will-change: clip-path;
     }
 
-    /* Aro brillante verde en el borde de la transición y texto */
     .manifesto-box {
       max-width: 1080px;
       width: 100%;
@@ -483,7 +484,6 @@
     .m-word.is-lit { opacity: 1; color: var(--offwhite); }
     .m-word.is-green.is-lit { color: var(--green-30); }
 
-    /* CORTINA DE PUERTAS LUMINOSAS (CENTER DOORS SPLIT) QUE REVELA PROYECTOS */
     .doors-portal-flash {
       position: absolute;
       inset: 0;
@@ -505,7 +505,7 @@
     }
 
     /* =====================================================================
-       5. ESCENA PROYECTOS (EMPALMA SIN COSTURA CON EL PORTAL BLANCO)
+       5. ESCENA PROYECTOS (CONECTA SIN COSTURA CON STAGE 1 Y STAGE 2)
     ===================================================================== */
     .scene-feed {
       position: relative;
@@ -515,7 +515,7 @@
         radial-gradient(circle at 12% 18%, rgba(118, 196, 87, 0.20), transparent 40%),
         radial-gradient(circle at 88% 82%, rgba(42, 124, 19, 0.14), transparent 42%),
         var(--offwhite);
-      padding: 88px 4vw 120px;
+      padding: 84px 4vw 64px;
       overflow: hidden;
     }
 
@@ -759,20 +759,20 @@
     }
 
     /* =====================================================================
-       6. CONTENEDOR ANCLADO #2: PORTAL EXPAND (ABOUT) → DIAGONAL WIPE (RESULTS)
-          (Dos escenas completas se transforman sobre el mismo lienzo 100svh
-          sin que se vea jamás un borde de sección subiendo)
+       6. STAGE 2 ANCLADO: PORTAL EXPAND (ABOUT) → DIAGONAL WIPE (RESULTS)
+          (Arranca ya visible como portal amplio para cero huecos blancos)
     ===================================================================== */
     .pinned-stage-2 {
       position: relative;
       z-index: 30;
       width: 100%;
       height: 100svh;
-      background: var(--offwhite);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(118, 196, 87, 0.16), transparent 48%),
+        var(--offwhite);
       overflow: hidden;
     }
 
-    /* Capa A: Sobre Mí se expande desde una ventana pequeña central hasta 100% pantalla */
     .about-expand-layer {
       position: absolute;
       inset: 0;
@@ -782,8 +782,9 @@
       justify-content: flex-end;
       padding: 80px 6vw;
       background: var(--black);
-      clip-path: inset(22% 24% 22% 24% round 40px);
+      clip-path: inset(8% 10% 10% 10% round 34px);
       will-change: clip-path;
+      box-shadow: 0 30px 70px rgba(10, 11, 10, 0.22);
     }
 
     .about-bg-photo {
@@ -794,7 +795,7 @@
       object-fit: cover;
       object-position: center 38%;
       filter: contrast(1.06) brightness(0.84);
-      transform: scale(1.32);
+      transform: scale(1.24);
       will-change: transform;
     }
 
@@ -813,7 +814,7 @@
       padding: 36px;
       color: var(--offwhite);
       opacity: 0;
-      transform: translateY(40px) scale(0.94);
+      transform: translateY(36px) scale(0.95);
       will-change: transform, opacity;
     }
 
@@ -842,10 +843,13 @@
 
     .about-links-row { display: flex; gap: 10px; flex-wrap: wrap; }
 
-    .about-links-row a {
+    .about-links-row a,
+    .about-links-row button {
       color: var(--black);
       background: var(--cream-60);
       text-decoration: none;
+      border: none;
+      cursor: pointer;
       font-family: "Bebas Neue", sans-serif;
       font-size: 1.05rem;
       letter-spacing: 0.06em;
@@ -854,9 +858,9 @@
       transition: background 0.2s ease;
     }
 
-    .about-links-row a:hover { background: var(--green-30); }
+    .about-links-row a:hover,
+    .about-links-row button:hover { background: var(--green-30); }
 
-    /* Capa B: Resultados entra con cuchilla DIAGONAL CLIP-WIPE sobre About */
     .partners-wipe-layer {
       position: absolute;
       inset: 0;
@@ -869,7 +873,6 @@
       align-items: center;
       justify-content: center;
       padding: 74px 5vw 40px;
-      /* Arranca completamente fuera a la derecha con ángulo diagonal */
       clip-path: polygon(115% 0%, 135% 0%, 115% 100%, 95% 100%);
       will-change: clip-path, transform;
     }
@@ -945,14 +948,14 @@
     .res-glass-card p { font-size: 13px; font-weight: 600; color: #242623; line-height: 1.42; }
 
     /* =====================================================================
-       7. FOOTER CON PARALLAX REVEAL DESDE DEBAJO
+       7. FOOTER
     ===================================================================== */
     .street-footer {
       position: relative;
       z-index: 40;
       background: var(--black);
       color: var(--offwhite);
-      padding: 100px 5vw 48px;
+      padding: 100px 5vw 54px;
       overflow: hidden;
     }
 
@@ -1070,8 +1073,26 @@
     .case-meta-strip strong { font-size: 0.95rem; }
 
     .case-gallery { display: grid; gap: 20px; margin-bottom: 42px; }
-    .case-shot { background: #0B2E40; border-radius: 24px; overflow: hidden; border: 1px solid rgba(10, 11, 10, 0.14); box-shadow: 0 22px 48px rgba(10, 11, 10, 0.12); }
-    .case-shot img { width: 100%; max-height: 600px; object-fit: contain; display: block; margin: 0 auto; }
+    .case-shot {
+      background: #0B2E40;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(10, 11, 10, 0.14);
+      box-shadow: 0 22px 48px rgba(10, 11, 10, 0.12);
+    }
+    .case-shot.is-photo-bleed {
+      background: var(--black);
+    }
+    .case-shot img {
+      width: 100%;
+      max-height: 620px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+    .case-shot.is-photo-bleed img {
+      object-fit: cover;
+    }
 
     .case-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 40px; }
     .case-card { border-radius: 22px; padding: 26px; }
@@ -1112,8 +1133,7 @@
 
       .ig-profile-header { grid-template-columns: 1fr; gap: 16px; padding: 22px; }
 
-      /* En tablet/móvil las capas del Stage 2 permiten scroll cómodo si la pantalla es baja */
-      .about-expand-layer { justify-content: center; padding: 70px 5vw 24px; }
+      .about-expand-layer { justify-content: center; padding: 70px 5vw 24px; clip-path: inset(4% 4% 6% 4% round 26px); }
       .about-glass-card { padding: 24px 20px; }
       .about-glass-card p { font-size: 0.88rem; }
 
@@ -1122,7 +1142,7 @@
       .orbit-ring { width: 195px; height: 62px; }
       .orbit-item { font-size: 1.25rem; }
       .results-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-      .res-glass-card { padding: 14px 14px; }
+      .res-glass-card { padding: 14px; }
       .res-big { font-size: 2rem; }
       .res-glass-card p { font-size: 11.5px; }
 
@@ -1133,7 +1153,7 @@
       .top-capsule { top: 12px; padding: 4px; }
       .menu-trigger, .lang-pill, .contact-pill { font-size: 12px; padding: 7px 12px; }
 
-      .scene-feed { padding: 74px 0 86px; }
+      .scene-feed { padding: 74px 0 56px; }
       .feed-container { padding: 0 4vw; }
 
       .ig-grid {
@@ -1168,7 +1188,7 @@
 </head>
 <body>
   <div class="scroll-bar" id="scrollBar"></div>
-  <div class="stage-hud liquid-glass-dark" id="stageHud">STAGE 01 · HERO</div>
+  <div class="stage-hud liquid-glass-dark" id="stageHud">01 / INTRO</div>
   <div class="street-grain" aria-hidden="true"></div>
 
   <!-- 1. DOORS PRELOADER -->
@@ -1178,7 +1198,7 @@
       <span class="door-label">CDMX ⇄ CANADA</span>
     </div>
     <div class="door-panel door-right">
-      <span class="door-label">SEAMLESS EDITION</span>
+      <span class="door-label">PORTFOLIO 2026</span>
       <span class="door-count" id="doorCount">00%</span>
     </div>
   </div>
@@ -1211,7 +1231,6 @@
        HERO → IRIS BLACKOUT (MANIFIESTO) → CENTER DOORS SPLIT
   ===================================================================== -->
   <section id="stage1" class="pinned-stage-1">
-    <!-- Capa 1: Hero -->
     <div class="hero-layer" id="heroLayer">
       <div class="hero-grid">
         <div class="hero-left">
@@ -1230,41 +1249,39 @@
           </p>
 
           <div class="hero-cta-group">
-            <a href="#projects" class="btn-street" data-i18n="heroBtn1">VIEW PROJECTS ↓</a>
+            <button type="button" class="btn-street" id="heroProjectsBtn" data-i18n="heroBtn1">VIEW PROJECTS ↓</button>
             <a href="https://linkedin.com/in/jaelsandoval" target="_blank" rel="noopener" class="btn-street is-glass liquid-glass-light">LINKEDIN ↗</a>
           </div>
         </div>
 
         <div class="hero-visual-col">
           <div class="portrait-frame">
-            <img src="jael-retrato.webp?v=9" alt="Jael Sandoval" />
+            <img src="jael-retrato.webp?v=10" alt="Jael Sandoval" />
             <div class="aura-green-wash"></div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Capa 2: Iris Negro que crece desde 0% en el centro del Hero -->
     <div class="manifesto-iris-layer" id="manifestoIris">
       <div class="manifesto-box" id="manifestoBox">
         <p class="manifesto-text" id="manifestoText"></p>
       </div>
     </div>
 
-    <!-- Capa 3: Puertas horizontales blancas que se abren desde el centro hacia Proyectos -->
     <div class="doors-portal-flash" id="doorsPortalFlash">
       <div class="doors-portal-line"></div>
     </div>
   </section>
 
   <!-- =====================================================================
-       ESCENA PROYECTOS (CONECTA SIN BORDE CON LAS PUERTAS BLANCAS)
+       ESCENA PROYECTOS
   ===================================================================== -->
   <section id="projects" class="scene-feed">
     <div class="feed-container" id="feedContainer">
       <header class="ig-profile-header liquid-glass-light">
         <div class="ig-story-ring">
-          <img src="jael-retrato.webp?v=9" alt="@the_burning_wheels" />
+          <img src="jael-retrato.webp?v=10" alt="@the_burning_wheels" />
         </div>
 
         <div>
@@ -1301,12 +1318,11 @@
 
   <!-- =====================================================================
        STAGE 2 ANCLADO (PINNED):
-       WINDOW EXPAND (ABOUT) → DIAGONAL RAZOR WIPE (RESULTS)
+       PORTAL EXPAND (ABOUT) → DIAGONAL RAZOR WIPE (RESULTS)
   ===================================================================== -->
   <section id="stage2" class="pinned-stage-2">
-    <!-- Capa A: Sobre Mí se expande desde ventana central flotante hasta pantalla completa -->
     <div class="about-expand-layer" id="aboutExpandLayer">
-      <img class="about-bg-photo" id="aboutBgPhoto" src="jael-famtrip.webp?v=9" alt="Jael Sandoval in Reno Tahoe" />
+      <img class="about-bg-photo" id="aboutBgPhoto" src="jael-famtrip.webp?v=10" alt="Jael Sandoval in Reno Tahoe" />
       <div class="about-scrim"></div>
 
       <div class="about-glass-card liquid-glass-dark" id="aboutGlassCard">
@@ -1335,12 +1351,11 @@
 
         <div class="about-links-row">
           <a href="https://linkedin.com/in/jaelsandoval" target="_blank" rel="noopener">LINKEDIN ↗</a>
-          <a href="mailto:jael.sandoval@hotmail.com">JAEL.SANDOVAL@HOTMAIL.COM</a>
+          <button type="button" id="aboutCopyEmailBtn">JAEL.SANDOVAL@HOTMAIL.COM</button>
         </div>
       </div>
     </div>
 
-    <!-- Capa B: Cuchilla Diagonal Crema con Órbita 3D y Resultados -->
     <div class="partners-wipe-layer" id="partnersWipeLayer">
       <div class="pr-container">
         <h2 class="pr-title" data-i18n="prTitle">DESTINATIONS &amp; VERIFIED RESULTS</h2>
@@ -1381,7 +1396,7 @@
     </div>
   </section>
 
-  <!-- FOOTER CON ENTRADA PROFUNDA -->
+  <!-- FOOTER -->
   <footer id="contact" class="street-footer">
     <div class="footer-wrap" id="footerWrap">
       <h2 class="footer-display" id="footerTitle">LET’S MAKE IT <span>UNFORGETTABLE.</span></h2>
@@ -1413,7 +1428,7 @@
     <header class="case-topbar">
       <button type="button" class="case-back-btn" id="caseBackBtn" data-i18n="backBtn">← BACK TO PROJECTS</button>
       <span class="case-brand">JAEL SANDOVAL</span>
-      <a href="mailto:jael.sandoval@hotmail.com" class="case-back-btn" style="background:rgba(255,255,255,0.14); text-decoration:none;">CONTACT →</a>
+      <button type="button" class="case-back-btn" id="caseTopContactBtn" style="background:rgba(255,255,255,0.16);" data-i18n="caseContactBtn">COPY EMAIL →</button>
     </header>
 
     <main class="case-wrap">
@@ -1450,7 +1465,7 @@
           <h3 id="cvResLbl">VERIFIED OUTCOME</h3>
           <p><strong id="cvResults"></strong></p>
         </div>
-        <a class="case-back-btn" style="text-decoration:none;" href="mailto:jael.sandoval@hotmail.com">JAEL.SANDOVAL@HOTMAIL.COM →</a>
+        <button type="button" class="case-back-btn" id="caseBottomEmailBtn">COPY — JAEL.SANDOVAL@HOTMAIL.COM</button>
       </section>
     </main>
   </div>
@@ -1460,6 +1475,14 @@
 
   <script>
     const EMAIL = "jael.sandoval@hotmail.com";
+
+    /* Imágenes que son fotografía pura (llenan su marco limpio sin fondo azul de mockup) */
+    const PHOTO_BLEED_FILES = new Set([
+      "proyecto-libro.webp",
+      "jael-accion.webp",
+      "jael-famtrip.webp",
+      "jael-retrato.webp"
+    ]);
 
     const PROJECTS = [
       {
@@ -1772,8 +1795,9 @@
         footTitleHtml: "LET’S MAKE IT <span>UNFORGETTABLE.</span>",
         footSub: "Open to creative teams, destination marketers, and agencies across Canada and Mexico. If you value distinct visual aura backed by real operational ownership, let’s talk.",
         copyDefault: "COPY EMAIL — JAEL.SANDOVAL@HOTMAIL.COM",
-        copyDone: "EMAIL COPIED! TALK SOON ✦",
+        copyDone: "EMAIL COPIED TO CLIPBOARD! ✦",
         backBtn: "← BACK TO PROJECTS",
+        caseContactBtn: "COPY EMAIL →",
         roleLbl: "ROLE", yearLbl: "YEAR / SCOPE", stackLbl: "STACK",
         chLbl: "THE CHALLENGE", solLbl: "CREATIVE DIRECTION", procLbl: "STEP-BY-STEP EXECUTION", resLbl: "VERIFIED OUTCOME"
       },
@@ -1807,8 +1831,9 @@
         footTitleHtml: "HAGAMOS RUIDO <span>DEL BUENO.</span>",
         footSub: "Disponible para equipos creativos, destinos turísticos y marcas en México y Canadá. Si buscas diseño con identidad propia y orden real de trabajo, platiquemos.",
         copyDefault: "COPIAR CORREO — JAEL.SANDOVAL@HOTMAIL.COM",
-        copyDone: "¡CORREO COPIADO! HABLEMOS ✦",
+        copyDone: "¡CORREO COPIADO AL PORTAPAPELES! ✦",
         backBtn: "← VOLVER A PROYECTOS",
+        caseContactBtn: "COPIAR CORREO →",
         roleLbl: "ROL", yearLbl: "AÑO / ESCALA", stackLbl: "HERRAMIENTAS",
         chLbl: "EL RETO", solLbl: "LA DECISIÓN CREATIVA", procLbl: "PROCESO PASO A PASO", resLbl: "IMPACTO REAL"
       }
@@ -1828,9 +1853,16 @@
 
       const scrollBar = document.getElementById("scrollBar");
       const stageHud = document.getElementById("stageHud");
+      const footerEl = document.getElementById("contact");
+
       window.addEventListener("scroll", () => {
         const max = document.documentElement.scrollHeight - window.innerHeight;
         if (max > 0) scrollBar.style.transform = `scaleX(${window.scrollY / max})`;
+
+        if (stageHud && footerEl) {
+          const fRect = footerEl.getBoundingClientRect();
+          stageHud.classList.toggle("is-hidden", fRect.top < window.innerHeight * 0.85);
+        }
       }, { passive: true });
 
       const menuBtn = document.getElementById("menuBtn");
@@ -1841,12 +1873,17 @@
       });
       document.addEventListener("click", () => menuDropdown.classList.remove("is-open"));
 
-      /* Navegación precisa incluso dentro de etapas con Pin */
+      const scrollToProjects = () => {
+        document.getElementById("projects").scrollIntoView({ behavior: "smooth" });
+      };
+
+      document.getElementById("heroProjectsBtn").addEventListener("click", scrollToProjects);
+
       document.querySelectorAll("[data-nav]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const target = btn.getAttribute("data-nav");
           if (target === "home") window.scrollTo({ top: 0, behavior: "smooth" });
-          if (target === "projects") document.getElementById("projects").scrollIntoView({ behavior: "smooth" });
+          if (target === "projects") scrollToProjects();
           if (target === "about" && stStage2) {
             window.scrollTo({ top: stStage2.start + (stStage2.end - stStage2.start) * 0.36, behavior: "smooth" });
           } else if (target === "about") {
@@ -1859,6 +1896,15 @@
           }
         });
       });
+
+      /* Función universal para copiar correo con confirmación visual */
+      const copyEmailWithFeedback = (btnEl, defaultText) => {
+        navigator.clipboard.writeText(EMAIL);
+        btnEl.textContent = UI_COPY[lang].copyDone;
+        setTimeout(() => {
+          btnEl.textContent = typeof defaultText === "function" ? defaultText() : defaultText;
+        }, 2100);
+      };
 
       const renderManifestoWords = () => {
         const box = document.getElementById("manifestoText");
@@ -1886,7 +1932,7 @@
 
           const barsHtml = proj.frames.map((_, i) => `<i class="${i === 0 ? "is-on" : ""}"></i>`).join("");
           const imgsHtml = proj.frames.map((f, i) =>
-            `<img class="ig-frame-item ${i === 0 ? "is-visible" : ""}" src="${f.src}?v=9" style="object-position:${f.pos};" alt="${d.title}" />`
+            `<img class="ig-frame-item ${i === 0 ? "is-visible" : ""}" src="${f.src}?v=10" style="object-position:${f.pos};" alt="${d.title}" />`
           ).join("");
 
           card.innerHTML = `
@@ -1944,6 +1990,18 @@
 
       const caseView = document.getElementById("caseView");
       const caseBackBtn = document.getElementById("caseBackBtn");
+      const caseTopContactBtn = document.getElementById("caseTopContactBtn");
+      const caseBottomEmailBtn = document.getElementById("caseBottomEmailBtn");
+
+      caseTopContactBtn.addEventListener("click", () => {
+        copyEmailWithFeedback(caseTopContactBtn, () => UI_COPY[lang].caseContactBtn);
+      });
+      caseBottomEmailBtn.addEventListener("click", () => {
+        copyEmailWithFeedback(caseBottomEmailBtn, () => UI_COPY[lang].copyDefault);
+      });
+      document.getElementById("aboutCopyEmailBtn").addEventListener("click", (e) => {
+        copyEmailWithFeedback(e.currentTarget, "JAEL.SANDOVAL@HOTMAIL.COM");
+      });
 
       const populateCaseView = (project) => {
         const d = project[lang];
@@ -1964,11 +2022,14 @@
         document.getElementById("cvChallenge").textContent = d.challenge;
         document.getElementById("cvSolution").textContent = d.solution;
         document.getElementById("cvResults").textContent = d.results;
+        caseBottomEmailBtn.textContent = u.copyDefault;
+        caseTopContactBtn.textContent = u.caseContactBtn;
 
         const uniqueImgs = Array.from(new Set(project.frames.map((f) => f.src)));
-        document.getElementById("cvGallery").innerHTML = uniqueImgs.map((src) =>
-          `<figure class="case-shot"><img src="${src}?v=9" alt="${d.title}" /></figure>`
-        ).join("");
+        document.getElementById("cvGallery").innerHTML = uniqueImgs.map((src) => {
+          const isPhoto = PHOTO_BLEED_FILES.has(src);
+          return `<figure class="case-shot ${isPhoto ? "is-photo-bleed" : ""}"><img src="${src}?v=10" alt="${d.title}" /></figure>`;
+        }).join("");
 
         document.getElementById("cvSteps").innerHTML = d.steps.map((s, idx) =>
           `<li><span>0${idx + 1}</span><p>${s}</p></li>`
@@ -2017,7 +2078,7 @@
       });
 
       /* =====================================================================
-         MOTOR CINEMATOGRÁFICO DE CÁMARAS ANCLADAS (SONY WALKMAN STYLE)
+         MOTOR CINEMATOGRÁFICO DE CÁMARAS ANCLADAS
       ===================================================================== */
       if (typeof gsap !== "undefined") {
         gsap.registerPlugin(ScrollTrigger);
@@ -2027,6 +2088,7 @@
           document.getElementById("manifestoIris").style.clipPath = "none";
           document.getElementById("aboutExpandLayer").style.clipPath = "none";
           document.getElementById("partnersWipeLayer").style.clipPath = "none";
+          gsap.set("#aboutGlassCard", { opacity: 1, y: 0, scale: 1 });
         } else {
           /* 0. DOORS PRELOADER */
           const cObj = { v: 0 };
@@ -2034,36 +2096,30 @@
           gsap.timeline({ onComplete: hideDoors })
             .to(cObj, {
               v: 100,
-              duration: 0.72,
+              duration: 0.7,
               ease: "power2.inOut",
               onUpdate: () => { cEl.textContent = String(Math.round(cObj.v)).padStart(2, "0") + "%"; }
             })
             .to(".door-left", { xPercent: -102, duration: 0.72, ease: "expo.inOut" })
             .to(".door-right", { xPercent: 102, duration: 0.72, ease: "expo.inOut" }, "<")
-            .from(".hero-left > *", { y: 28, opacity: 0, stagger: 0.08, duration: 0.7, ease: "power3.out" }, "-=0.42")
-            .from(".portrait-frame", { y: 48, opacity: 0, duration: 0.75, ease: "power3.out" }, "-=0.6");
+            .from(".hero-left > *", { y: 26, opacity: 0, stagger: 0.08, duration: 0.7, ease: "power3.out" }, "-=0.42")
+            .from(".portrait-frame", { y: 44, opacity: 0, duration: 0.75, ease: "power3.out" }, "-=0.6");
 
-          /* -----------------------------------------------------------------
-             STAGE 1 PINNED:
-             1) Hero se hunde con blur -> Iris negro crece de 0% a 150%
-             2) Palabras del manifiesto se encienden al ritmo del scroll
-             3) Center Doors blancas se abren de 50%/50% a 0% hacia Proyectos
-          ----------------------------------------------------------------- */
+          /* STAGE 1 PINNED: HERO -> IRIS -> MANIFIESTO -> DOORS */
           const tlStage1 = gsap.timeline({
             scrollTrigger: {
               trigger: "#stage1",
               start: "top top",
-              end: "+=250%",
+              end: "+=245%",
               pin: true,
               scrub: 0.65,
               anticipatePin: 1,
               onUpdate: (self) => {
-                if (!stageHud) return;
-                if (self.progress < 0.25) stageHud.textContent = "STAGE 01 · HERO";
-                else if (self.progress < 0.78) stageHud.textContent = "IRIS TRANSITION · MANIFESTO";
-                else stageHud.textContent = "DOORS SPLIT · PROJECTS";
-
-                /* Iluminación exacta palabra por palabra entre 0.28 y 0.74 */
+                if (stageHud) {
+                  if (self.progress < 0.25) stageHud.textContent = "01 / INTRO";
+                  else if (self.progress < 0.78) stageHud.textContent = "02 / MANIFESTO";
+                  else stageHud.textContent = "03 / ARCHIVE";
+                }
                 const words = document.querySelectorAll("#manifestoText .m-word");
                 const wordProg = gsap.utils.clamp(0, 1, (self.progress - 0.28) / 0.44);
                 const litCount = Math.floor(wordProg * words.length);
@@ -2080,7 +2136,6 @@
               0
             )
             .to("#manifestoBox", { scale: 1, duration: 0.9, ease: "power2.out" }, 0.2)
-            /* Pausa activa mientras las palabras se iluminan (1.0 -> 2.1) */
             .to("#manifestoBox", { scale: 1.06, opacity: 0.2, filter: "blur(6px)", duration: 0.8, ease: "power2.in" }, 2.1)
             .fromTo("#doorsPortalFlash",
               { clipPath: "inset(50% 0% 50% 0%)" },
@@ -2088,76 +2143,65 @@
               2.1
             );
 
-          /* Entrada con zoom-in suave del contenedor del Feed al abrirse las puertas */
+          /* Entrada suave del Feed */
           gsap.from("#feedContainer", {
-            scale: 0.92,
+            scale: 0.94,
             opacity: 0,
-            y: 40,
-            duration: 0.8,
+            y: 32,
             ease: "power3.out",
             scrollTrigger: {
               trigger: "#projects",
-              start: "top 82%",
-              end: "top 35%",
-              scrub: 0.5
+              start: "top 86%",
+              end: "top 40%",
+              scrub: 0.5,
+              onEnter: () => { if (stageHud) stageHud.textContent = "03 / ARCHIVE"; }
             }
           });
 
-          /* -----------------------------------------------------------------
-             STAGE 2 PINNED:
-             1) Ventana flotante de Reno Tahoe se expande de marco pequeño a 100vw/100vh
-             2) Sube la tarjeta Liquid Glass de About Me
-             3) Cuchilla Diagonal Crema barre toda la pantalla hacia Resultados + Órbita 3D
-             4) Al salir hacia el Footer, Resultados se encoge en tarjeta redondeada
-          ----------------------------------------------------------------- */
+          /* STAGE 2 PINNED: PORTAL EXPAND (ABOUT) -> DIAGONAL WIPE (RESULTS) */
           const tlStage2 = gsap.timeline({
             scrollTrigger: {
               trigger: "#stage2",
               start: "top top",
-              end: "+=270%",
+              end: "+=260%",
               pin: true,
-              scrub: 0.7,
+              scrub: 0.65,
               anticipatePin: 1,
               onRefresh: (self) => { stStage2 = self; },
               onUpdate: (self) => {
                 stStage2 = self;
                 if (!stageHud) return;
-                if (self.progress < 0.48) stageHud.textContent = "PORTAL EXPAND · ABOUT ME";
-                else stageHud.textContent = "DIAGONAL WIPE · RESULTS";
+                if (self.progress < 0.48) stageHud.textContent = "04 / PROFILE";
+                else stageHud.textContent = "05 / IMPACT";
               }
             }
           });
 
           tlStage2
-            /* Fase 1: Portal Expand de Reno Tahoe */
             .fromTo("#aboutExpandLayer",
-              { clipPath: "inset(22% 24% 22% 24% round 40px)" },
-              { clipPath: "inset(0% 0% 0% 0% round 0px)", duration: 1, ease: "power2.inOut" },
+              { clipPath: "inset(8% 10% 10% 10% round 34px)" },
+              { clipPath: "inset(0% 0% 0% 0% round 0px)", duration: 0.9, ease: "power2.inOut" },
               0
             )
-            .to("#aboutBgPhoto", { scale: 1, duration: 1.2, ease: "power2.out" }, 0)
-            .to("#aboutGlassCard", { opacity: 1, y: 0, scale: 1, duration: 0.75, ease: "power3.out" }, 0.65)
-            /* Breve respiro de lectura (1.4 -> 1.85) */
-            .to("#aboutGlassCard", { x: -60, opacity: 0, duration: 0.7, ease: "power2.in" }, 1.85)
-            /* Fase 2: Cuchilla Diagonal Crema barriendo de derecha a izquierda */
+            .to("#aboutBgPhoto", { scale: 1, duration: 1.15, ease: "power2.out" }, 0)
+            .to("#aboutGlassCard", { opacity: 1, y: 0, scale: 1, duration: 0.72, ease: "power3.out" }, 0.48)
+            .to("#aboutGlassCard", { x: -60, opacity: 0, duration: 0.65, ease: "power2.in" }, 1.75)
             .fromTo("#partnersWipeLayer",
               { clipPath: "polygon(115% 0%, 225% 0%, 205% 100%, 95% 100%)" },
-              { clipPath: "polygon(-25% 0%, 105% 0%, 105% 100%, -25% 100%)", duration: 1.15, ease: "power2.inOut" },
-              1.85
+              { clipPath: "polygon(-25% 0%, 105% 0%, 105% 100%, -25% 100%)", duration: 1.1, ease: "power2.inOut" },
+              1.75
             )
-            .from(".res-glass-card", { y: 45, opacity: 0, scale: 0.92, stagger: 0.08, duration: 0.65, ease: "power3.out" }, 2.45)
-            /* Breve respiro en Resultados antes del Footer (3.1 -> 3.5) */
-            .to("#partnersWipeLayer", { scale: 0.93, borderRadius: "36px", duration: 0.5, ease: "power2.inOut" }, 3.5);
+            .from(".res-glass-card", { y: 40, opacity: 0, scale: 0.93, stagger: 0.08, duration: 0.6, ease: "power3.out" }, 2.32)
+            .to("#partnersWipeLayer", { scale: 0.94, borderRadius: "34px", duration: 0.48, ease: "power2.inOut" }, 3.35);
 
-          /* Revelado profundo del Footer */
           gsap.from("#footerWrap", {
-            y: 70,
-            opacity: 0.2,
+            y: 64,
+            opacity: 0.25,
             ease: "none",
             scrollTrigger: {
               trigger: "#contact",
               start: "top 95%",
-              end: "top 35%",
+              end: "top 38%",
               scrub: true
             }
           });
@@ -2180,9 +2224,7 @@
 
       const copyBtn = document.getElementById("copyEmailBtn");
       copyBtn.addEventListener("click", () => {
-        navigator.clipboard.writeText(EMAIL);
-        copyBtn.textContent = UI_COPY[lang].copyDone;
-        setTimeout(() => { copyBtn.textContent = UI_COPY[lang].copyDefault; }, 2200);
+        copyEmailWithFeedback(copyBtn, () => UI_COPY[lang].copyDefault);
       });
 
       document.getElementById("langBtn").addEventListener("click", () => {
@@ -2194,6 +2236,7 @@
         });
         document.getElementById("footerTitle").innerHTML = UI_COPY[lang].footTitleHtml;
         copyBtn.textContent = UI_COPY[lang].copyDefault;
+        caseBottomEmailBtn.textContent = UI_COPY[lang].copyDefault;
         renderManifestoWords();
         renderIgFeed();
         if (typeof ScrollTrigger !== "undefined") ScrollTrigger.refresh();
