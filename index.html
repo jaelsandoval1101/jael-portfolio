@@ -25,13 +25,13 @@
       --line-dark: rgba(250, 250, 245, 0.14);
 
       /* Liquid Glass Apple-style */
-      --lg-light-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 248, 207, 0.30) 100%);
-      --lg-light-border: rgba(255, 255, 255, 0.78);
-      --lg-light-shadow: 0 20px 50px rgba(10, 11, 10, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.94), inset 0 -1px 1px rgba(10, 11, 10, 0.04);
+      --lg-light-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.68) 0%, rgba(255, 248, 207, 0.34) 100%);
+      --lg-light-border: rgba(255, 255, 255, 0.82);
+      --lg-light-shadow: 0 22px 54px rgba(10, 11, 10, 0.09), inset 0 1.5px 1px rgba(255, 255, 255, 0.95), inset 0 -1px 1px rgba(10, 11, 10, 0.05);
 
-      --lg-dark-bg: linear-gradient(135deg, rgba(22, 26, 23, 0.72) 0%, rgba(10, 11, 10, 0.54) 100%);
-      --lg-dark-border: rgba(255, 255, 255, 0.24);
-      --lg-dark-shadow: 0 24px 60px rgba(0, 0, 0, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.28), inset 0 -1px 1px rgba(0, 0, 0, 0.4);
+      --lg-dark-bg: linear-gradient(135deg, rgba(24, 28, 25, 0.74) 0%, rgba(10, 11, 10, 0.56) 100%);
+      --lg-dark-border: rgba(255, 255, 255, 0.25);
+      --lg-dark-shadow: 0 26px 64px rgba(0, 0, 0, 0.44), inset 0 1.5px 1px rgba(255, 255, 255, 0.30), inset 0 -1px 1px rgba(0, 0, 0, 0.45);
     }
 
     * {
@@ -56,16 +56,16 @@
 
     .liquid-glass-light {
       background: var(--lg-light-bg);
-      backdrop-filter: blur(26px) saturate(190%);
-      -webkit-backdrop-filter: blur(26px) saturate(190%);
+      backdrop-filter: blur(28px) saturate(195%);
+      -webkit-backdrop-filter: blur(28px) saturate(195%);
       border: 1px solid var(--lg-light-border);
       box-shadow: var(--lg-light-shadow);
     }
 
     .liquid-glass-dark {
       background: var(--lg-dark-bg);
-      backdrop-filter: blur(26px) saturate(190%);
-      -webkit-backdrop-filter: blur(26px) saturate(190%);
+      backdrop-filter: blur(28px) saturate(195%);
+      -webkit-backdrop-filter: blur(28px) saturate(195%);
       border: 1px solid var(--lg-dark-border);
       box-shadow: var(--lg-dark-shadow);
     }
@@ -75,25 +75,42 @@
       top: 0;
       left: 0;
       width: 100%;
-      height: 3px;
+      height: 3.5px;
       background: linear-gradient(90deg, var(--green-10), var(--green-30));
       transform-origin: left center;
       transform: scaleX(0);
-      z-index: 420;
+      z-index: 450;
       pointer-events: none;
+    }
+
+    /* Indicador discreto del modo de transición activo */
+    .stage-hud {
+      position: fixed;
+      bottom: 18px;
+      right: 20px;
+      z-index: 310;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.1em;
+      color: var(--cream-60);
+      pointer-events: none;
+      opacity: 0.85;
+      transition: opacity 0.25s ease;
     }
 
     .street-grain {
       position: fixed;
       inset: 0;
-      z-index: 380;
+      z-index: 390;
       pointer-events: none;
       opacity: 0.032;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
     /* =====================================================================
-       1. DOORS PRELOADER
+       1. DOORS PRELOADER (PUERTAS VERTICALES SÓLIDAS)
     ===================================================================== */
     .doors-loader {
       position: fixed;
@@ -114,7 +131,7 @@
       padding: 6vh 5vw;
     }
 
-    .door-left { border-right: 1px solid var(--line-dark); align-items: flex-start; }
+    .door-left { border-right: 2px solid var(--green-30); align-items: flex-start; }
     .door-right { align-items: flex-end; text-align: right; }
 
     .door-label {
@@ -126,7 +143,7 @@
 
     .door-count {
       font-family: "Bebas Neue", sans-serif;
-      font-size: clamp(4rem, 10vw, 8.5rem);
+      font-size: clamp(4.2rem, 10.5vw, 9rem);
       line-height: 0.9;
       color: var(--cream-60);
     }
@@ -140,7 +157,7 @@
       left: 0;
       padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(10, 11, 10, 0.9);
+      background: rgba(10, 11, 10, 0.92);
       backdrop-filter: blur(12px);
       border: 1px solid var(--green-30);
       color: var(--white);
@@ -161,18 +178,18 @@
     }
 
     @media (hover: none), (pointer: coarse), (max-width: 960px) {
-      .feed-cursor { display: none !important; }
+      .feed-cursor, .stage-hud { display: none !important; }
     }
 
     /* =====================================================================
-       3. CÁPSULA DE NAVEGACIÓN (LIQUID GLASS)
+       3. CÁPSULA SUPERIOR LIQUID GLASS
     ===================================================================== */
     .top-capsule {
       position: fixed;
       top: 16px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 320;
+      z-index: 340;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -199,7 +216,6 @@
     }
 
     .menu-trigger:hover, .lang-pill:hover { background: rgba(255, 255, 255, 0.14); }
-
     .menu-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green-30); }
 
     .contact-pill {
@@ -224,7 +240,7 @@
       top: 70px;
       left: 50%;
       transform: translateX(-50%) translateY(-10px) scale(0.96);
-      z-index: 319;
+      z-index: 339;
       border-radius: 22px;
       padding: 10px;
       display: flex;
@@ -243,36 +259,47 @@
       transform: translateX(-50%) translateY(0) scale(1);
     }
 
-    .menu-dropdown a {
+    .menu-dropdown button {
+      background: transparent;
+      border: none;
       color: var(--offwhite);
-      text-decoration: none;
       font-family: "Bebas Neue", sans-serif;
       font-size: 1.15rem;
       letter-spacing: 0.06em;
       padding: 8px 16px;
       border-radius: 14px;
+      cursor: pointer;
       transition: background 0.2s ease, color 0.2s ease;
       white-space: nowrap;
     }
 
-    .menu-dropdown a:hover { background: var(--green-30); color: var(--black); }
+    .menu-dropdown button:hover { background: var(--green-30); color: var(--black); }
 
     /* =====================================================================
-       4. ESCENAS SEAMLESS CON Z-INDEX ESCALONADO (ESTILO SHOWCASE SONY)
+       4. CONTENEDOR ANCLADO #1: HERO + IRIS BLACKOUT → MANIFIESTO
+          (La pantalla se congela: el Manifiesto nace como un Iris circular
+          desde 0% adentro del Hero — CERO línea divisoria de sección)
     ===================================================================== */
-    .scene-hero {
+    .pinned-stage-1 {
       position: relative;
+      width: 100%;
+      height: 100svh;
+      overflow: hidden;
+      background: var(--black);
       z-index: 10;
-      min-height: 100svh;
+    }
+
+    .hero-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
       background:
-        radial-gradient(circle at 82% 85%, rgba(118, 196, 87, 0.24), transparent 44%),
+        radial-gradient(circle at 82% 85%, rgba(118, 196, 87, 0.26), transparent 44%),
         linear-gradient(180deg, var(--offwhite) 0%, var(--cream-60) 100%);
       display: flex;
       align-items: stretch;
-      overflow: hidden;
       padding: 92px 5vw 0;
-      transform-origin: center top;
-      will-change: transform, opacity;
+      will-change: transform, filter, opacity;
     }
 
     .hero-grid {
@@ -287,7 +314,7 @@
       gap: 32px;
     }
 
-    .hero-left { padding-bottom: 64px; }
+    .hero-left { padding-bottom: 56px; }
 
     .hero-display-name {
       display: flex;
@@ -298,7 +325,7 @@
 
     .hero-first {
       font-family: "Bebas Neue", sans-serif;
-      font-size: clamp(5.2rem, 12.8vw, 11.8rem);
+      font-size: clamp(5.2rem, 12.6vw, 11.6rem);
       line-height: 0.82;
       letter-spacing: 0.02em;
       text-transform: uppercase;
@@ -307,7 +334,7 @@
 
     .hero-last {
       font-family: "Sedgwick Ave Display", cursive;
-      font-size: clamp(3.3rem, 7.5vw, 7.1rem);
+      font-size: clamp(3.2rem, 7.4vw, 7rem);
       line-height: 0.96;
       letter-spacing: 0.01em;
       text-transform: uppercase;
@@ -316,7 +343,7 @@
     }
 
     .hero-role-pill {
-      margin-top: 24px;
+      margin-top: 22px;
       display: inline-flex;
       align-items: center;
       gap: 10px;
@@ -337,16 +364,16 @@
     }
 
     .hero-short-bio {
-      margin-top: 18px;
+      margin-top: 16px;
       max-width: 48ch;
-      font-size: clamp(1rem, 1.15vw, 1.12rem);
+      font-size: clamp(0.98rem, 1.12vw, 1.1rem);
       font-weight: 500;
       color: #242623;
-      line-height: 1.58;
+      line-height: 1.56;
     }
 
     .hero-cta-group {
-      margin-top: 28px;
+      margin-top: 26px;
       display: flex;
       align-items: center;
       gap: 14px;
@@ -373,7 +400,6 @@
     }
 
     .btn-street:hover { background: var(--black); color: var(--green-30); transform: translateY(-2px); }
-
     .btn-street.is-glass { color: var(--black); box-shadow: var(--lg-light-shadow); }
     .btn-street.is-glass:hover { background: var(--black); color: var(--cream-60); }
 
@@ -383,11 +409,13 @@
       display: flex;
       justify-content: center;
       align-items: flex-end;
+      height: 100%;
     }
 
     .portrait-frame {
       position: relative;
-      width: min(100%, 520px);
+      width: min(100%, 510px);
+      max-height: 84svh;
       aspect-ratio: 4 / 4.55;
       border-radius: 32px 32px 0 0;
       overflow: hidden;
@@ -417,26 +445,32 @@
       pointer-events: none;
     }
 
-    /* ESCENA 2: MANIFIESTO NEGRO (CORTINA CLIP-WIPE MARCADÍSIMA) */
-    .scene-manifesto {
-      position: relative;
-      z-index: 20;
+    /* CAPA IRIS NEGRA QUE SE TRAGA AL HERO DESDE EL CENTRO */
+    .manifesto-iris-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
       background: var(--black);
       color: var(--offwhite);
-      min-height: 100svh;
-      padding: 120px 6vw;
       display: flex;
       align-items: center;
       justify-content: center;
+      padding: 80px 6vw;
+      clip-path: circle(0% at 50% 50%);
       will-change: clip-path;
-      box-shadow: 0 -40px 80px rgba(0, 0, 0, 0.45);
     }
 
-    .manifesto-box { max-width: 1080px; width: 100%; }
+    /* Aro brillante verde en el borde de la transición y texto */
+    .manifesto-box {
+      max-width: 1080px;
+      width: 100%;
+      transform: scale(0.88);
+      will-change: transform;
+    }
 
     .manifesto-text {
       font-family: "Bebas Neue", sans-serif;
-      font-size: clamp(2.5rem, 5.8vw, 5.4rem);
+      font-size: clamp(2.4rem, 5.8vw, 5.4rem);
       line-height: 1.02;
       letter-spacing: 0.02em;
       text-transform: uppercase;
@@ -445,24 +479,51 @@
       gap: 0.2em 0.26em;
     }
 
-    .m-word { opacity: 0.14; transition: opacity 0.22s ease, color 0.22s ease; }
+    .m-word { opacity: 0.14; transition: opacity 0.2s ease, color 0.2s ease; }
     .m-word.is-lit { opacity: 1; color: var(--offwhite); }
     .m-word.is-green.is-lit { color: var(--green-30); }
 
-    /* ESCENA 3: FEED INTERACTIVO (APERTURA DE IRIS DESDE EL CENTRO) */
+    /* CORTINA DE PUERTAS LUMINOSAS (CENTER DOORS SPLIT) QUE REVELA PROYECTOS */
+    .doors-portal-flash {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      background: var(--offwhite);
+      clip-path: inset(50% 0% 50% 0%);
+      pointer-events: none;
+      will-change: clip-path;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .doors-portal-line {
+      width: 100%;
+      height: 2px;
+      background: var(--green-30);
+      box-shadow: 0 0 24px var(--green-30);
+    }
+
+    /* =====================================================================
+       5. ESCENA PROYECTOS (EMPALMA SIN COSTURA CON EL PORTAL BLANCO)
+    ===================================================================== */
     .scene-feed {
       position: relative;
-      z-index: 30;
+      z-index: 20;
+      margin-top: -2px;
       background:
         radial-gradient(circle at 12% 18%, rgba(118, 196, 87, 0.20), transparent 40%),
         radial-gradient(circle at 88% 82%, rgba(42, 124, 19, 0.14), transparent 42%),
         var(--offwhite);
-      padding: 100px 4vw 110px;
+      padding: 88px 4vw 120px;
       overflow: hidden;
-      will-change: clip-path;
     }
 
-    .feed-container { max-width: 1140px; margin: 0 auto; }
+    .feed-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      will-change: transform, opacity;
+    }
 
     .ig-profile-header {
       display: grid;
@@ -577,10 +638,8 @@
     }
 
     .ig-tab.is-active, .ig-tab:hover { background: var(--black); color: var(--cream-60); }
-
     .ig-hint-note { font-size: 13px; font-weight: 600; color: var(--gray-muted); }
 
-    /* GRID DE PROYECTOS (3 COLS PC / 2 COLS TABLET / SWIPE SNAP MÓVIL) */
     .ig-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -699,19 +758,32 @@
       color: var(--green-30);
     }
 
-    /* ESCENA 4: SOBRE MÍ PANORÁMICO (EXPAND & DOORS OVERLAY) */
-    .scene-about {
+    /* =====================================================================
+       6. CONTENEDOR ANCLADO #2: PORTAL EXPAND (ABOUT) → DIAGONAL WIPE (RESULTS)
+          (Dos escenas completas se transforman sobre el mismo lienzo 100svh
+          sin que se vea jamás un borde de sección subiendo)
+    ===================================================================== */
+    .pinned-stage-2 {
       position: relative;
-      z-index: 40;
-      min-height: 92svh;
+      z-index: 30;
+      width: 100%;
+      height: 100svh;
+      background: var(--offwhite);
+      overflow: hidden;
+    }
+
+    /* Capa A: Sobre Mí se expande desde una ventana pequeña central hasta 100% pantalla */
+    .about-expand-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      padding: 90px 6vw;
-      overflow: hidden;
+      padding: 80px 6vw;
       background: var(--black);
+      clip-path: inset(22% 24% 22% 24% round 40px);
       will-change: clip-path;
-      box-shadow: 0 -30px 70px rgba(0, 0, 0, 0.35);
     }
 
     .about-bg-photo {
@@ -722,7 +794,7 @@
       object-fit: cover;
       object-position: center 38%;
       filter: contrast(1.06) brightness(0.84);
-      transform: scale(1.18);
+      transform: scale(1.32);
       will-change: transform;
     }
 
@@ -735,35 +807,38 @@
     .about-glass-card {
       position: relative;
       z-index: 3;
-      max-width: 580px;
+      max-width: 560px;
       width: 100%;
       border-radius: 30px;
-      padding: 38px;
+      padding: 36px;
       color: var(--offwhite);
+      opacity: 0;
+      transform: translateY(40px) scale(0.94);
+      will-change: transform, opacity;
     }
 
     .about-heading {
       font-family: "Sedgwick Ave Display", cursive;
-      font-size: clamp(2.5rem, 4.5vw, 3.8rem);
+      font-size: clamp(2.4rem, 4.3vw, 3.6rem);
       color: var(--cream-60);
       line-height: 1;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
-    .about-glass-card p { font-size: 0.98rem; color: rgba(250, 250, 245, 0.9); line-height: 1.62; margin-bottom: 14px; }
+    .about-glass-card p { font-size: 0.95rem; color: rgba(250, 250, 245, 0.9); line-height: 1.58; margin-bottom: 12px; }
 
     .about-highlights {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
-      margin: 22px 0;
-      padding: 16px 0;
+      margin: 18px 0;
+      padding: 14px 0;
       border-top: 1px solid var(--line-dark);
       border-bottom: 1px solid var(--line-dark);
     }
 
-    .about-hl strong { display: block; font-family: "Bebas Neue", sans-serif; font-size: 2.05rem; line-height: 1; color: var(--green-30); }
-    .about-hl span { font-size: 11.5px; color: rgba(250, 250, 245, 0.78); }
+    .about-hl strong { display: block; font-family: "Bebas Neue", sans-serif; font-size: 1.95rem; line-height: 1; color: var(--green-30); }
+    .about-hl span { font-size: 11px; color: rgba(250, 250, 245, 0.78); }
 
     .about-links-row { display: flex; gap: 10px; flex-wrap: wrap; }
 
@@ -781,46 +856,51 @@
 
     .about-links-row a:hover { background: var(--green-30); }
 
-    /* ESCENA 5: DESTINOS EN ÓRBITA 3D & RESULTADOS (CLIP WIPE CREMA) */
-    .scene-partners {
-      position: relative;
-      z-index: 50;
+    /* Capa B: Resultados entra con cuchilla DIAGONAL CLIP-WIPE sobre About */
+    .partners-wipe-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
       background:
         radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.65), transparent 45%),
         var(--cream-60);
       color: var(--black);
-      padding: 100px 5vw 104px;
-      overflow: hidden;
-      will-change: clip-path;
-    }
-
-    .pr-container { max-width: 1280px; margin: 0 auto; }
-
-    .pr-title {
-      font-family: "Bebas Neue", sans-serif;
-      font-size: clamp(2.8rem, 6vw, 5.2rem);
-      line-height: 0.95;
-      letter-spacing: 0.02em;
-      text-align: center;
-      margin-bottom: 14px;
-    }
-
-    .pr-sub { text-align: center; max-width: 54ch; margin: 0 auto 50px; color: #323531; font-weight: 500; }
-
-    .orbit-viewport {
-      perspective: 1200px;
-      height: 165px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 58px;
+      padding: 74px 5vw 40px;
+      /* Arranca completamente fuera a la derecha con ángulo diagonal */
+      clip-path: polygon(115% 0%, 135% 0%, 115% 100%, 95% 100%);
+      will-change: clip-path, transform;
+    }
+
+    .pr-container { max-width: 1280px; width: 100%; margin: 0 auto; }
+
+    .pr-title {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: clamp(2.6rem, 5.5vw, 4.8rem);
+      line-height: 0.95;
+      letter-spacing: 0.02em;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .pr-sub { text-align: center; max-width: 54ch; margin: 0 auto 32px; color: #323531; font-weight: 500; font-size: 0.96rem; }
+
+    .orbit-viewport {
+      perspective: 1200px;
+      height: 135px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 36px;
       overflow: hidden;
     }
 
     .orbit-ring {
       position: relative;
-      width: 265px;
-      height: 82px;
+      width: 250px;
+      height: 76px;
       transform-style: preserve-3d;
       animation: spinOrbit 22s linear infinite;
     }
@@ -836,7 +916,7 @@
       border: 2px solid var(--black);
       border-radius: 16px;
       font-family: "Bebas Neue", sans-serif;
-      font-size: 1.6rem;
+      font-size: 1.5rem;
       letter-spacing: 0.07em;
       color: var(--black);
       box-shadow: 5px 5px 0 var(--green-10);
@@ -848,32 +928,35 @@
       to { transform: rotateY(-360deg); }
     }
 
-    .results-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .results-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 
-    .res-glass-card { border-radius: 24px; padding: 26px 22px; transition: transform 0.25s ease; }
+    .res-glass-card { border-radius: 22px; padding: 22px 20px; transition: transform 0.25s ease; }
     .res-glass-card:hover { transform: translateY(-4px); }
 
     .res-big {
       font-family: "Bebas Neue", sans-serif;
-      font-size: clamp(2.6rem, 4.5vw, 3.8rem);
+      font-size: clamp(2.4rem, 4vw, 3.4rem);
       line-height: 0.95;
       color: var(--green-10);
       display: block;
       margin-bottom: 6px;
     }
 
-    .res-glass-card p { font-size: 13.5px; font-weight: 600; color: #242623; line-height: 1.45; }
+    .res-glass-card p { font-size: 13px; font-weight: 600; color: #242623; line-height: 1.42; }
 
-    /* FOOTER */
+    /* =====================================================================
+       7. FOOTER CON PARALLAX REVEAL DESDE DEBAJO
+    ===================================================================== */
     .street-footer {
       position: relative;
-      z-index: 60;
+      z-index: 40;
       background: var(--black);
       color: var(--offwhite);
-      padding: 96px 5vw 44px;
+      padding: 100px 5vw 48px;
+      overflow: hidden;
     }
 
-    .footer-wrap { max-width: 1280px; margin: 0 auto; }
+    .footer-wrap { max-width: 1280px; margin: 0 auto; will-change: transform, opacity; }
 
     .footer-display {
       font-family: "Sedgwick Ave Display", cursive;
@@ -900,7 +983,9 @@
 
     .footer-credits-row a { color: var(--green-30); text-decoration: none; font-weight: 600; }
 
-    /* VIEW TRANSITION — DETALLE DE PROYECTO */
+    /* =====================================================================
+       8. VIEW TRANSITION MARCADA (IRIS / SCALE MORPH AL ABRIR PROYECTO)
+    ===================================================================== */
     .case-view {
       position: fixed;
       inset: 0;
@@ -913,6 +998,24 @@
     }
 
     .case-view.is-open { display: block; }
+
+    @keyframes vtIrisIn {
+      from { clip-path: circle(0% at 50% 50%); transform: scale(0.94); }
+      to { clip-path: circle(150% at 50% 50%); transform: scale(1); }
+    }
+
+    @keyframes vtScaleBack {
+      from { transform: scale(1); filter: brightness(1); }
+      to { transform: scale(0.92); filter: brightness(0.45); }
+    }
+
+    ::view-transition-old(root) {
+      animation: 0.48s cubic-bezier(0.22, 1, 0.36, 1) both vtScaleBack;
+    }
+
+    ::view-transition-new(root) {
+      animation: 0.56s cubic-bezier(0.16, 1, 0.3, 1) both vtIrisIn;
+    }
 
     .case-topbar {
       position: sticky;
@@ -983,40 +1086,54 @@
     .case-result-banner { border-radius: 24px; padding: 28px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
     .case-result-banner h3 { font-family: "Bebas Neue", sans-serif; font-size: 1.7rem; color: var(--green-10); margin-bottom: 4px; }
 
-    ::view-transition-old(root),
-    ::view-transition-new(root) {
-      animation-duration: 0.44s;
-      animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
     /* =====================================================================
-       RESPONSIVE PROFESIONAL (TABLET + MÓVIL CON SWIPE EN PROYECTOS)
+       RESPONSIVE PROFESIONAL (MÓVIL + TABLET SIN DESBORDES)
     ===================================================================== */
     @media (max-width: 1024px) {
       .ig-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (max-width: 960px) {
-      .scene-hero { padding: 84px 5vw 0; min-height: auto; }
-      .hero-grid { grid-template-columns: 1fr; gap: 24px; }
-      .hero-left { padding-bottom: 8px; }
-      .portrait-frame { width: 100%; max-width: 440px; aspect-ratio: 4 / 4.35; }
-      .scene-manifesto { min-height: 75svh; padding: 90px 6vw; }
+      .hero-layer { padding: 78px 5vw 0; }
+      .hero-grid { grid-template-columns: 1fr; gap: 14px; align-content: space-between; }
+      .hero-left { padding-bottom: 0; }
+      .hero-first { font-size: clamp(4.2rem, 15vw, 6.2rem); }
+      .hero-last { font-size: clamp(2.6rem, 9.5vw, 4.2rem); }
+      .hero-short-bio { font-size: 0.94rem; margin-top: 10px; }
+      .hero-cta-group { margin-top: 16px; }
+      .btn-street { padding: 10px 20px; font-size: 1.1rem; }
+
+      .portrait-frame {
+        width: 100%;
+        max-width: 340px;
+        max-height: 38svh;
+        aspect-ratio: 4 / 3.8;
+      }
+
       .ig-profile-header { grid-template-columns: 1fr; gap: 16px; padding: 22px; }
-      .scene-about { padding: 72px 5vw; min-height: auto; justify-content: center; }
-      .about-glass-card { padding: 28px 22px; }
-      .orbit-ring { width: 210px; height: 68px; }
-      .orbit-item { font-size: 1.3rem; }
-      .results-grid { grid-template-columns: repeat(2, 1fr); }
+
+      /* En tablet/móvil las capas del Stage 2 permiten scroll cómodo si la pantalla es baja */
+      .about-expand-layer { justify-content: center; padding: 70px 5vw 24px; }
+      .about-glass-card { padding: 24px 20px; }
+      .about-glass-card p { font-size: 0.88rem; }
+
+      .partners-wipe-layer { padding: 68px 4vw 24px; overflow-y: auto; align-items: center; }
+      .orbit-viewport { height: 105px; margin-bottom: 20px; }
+      .orbit-ring { width: 195px; height: 62px; }
+      .orbit-item { font-size: 1.25rem; }
+      .results-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .res-glass-card { padding: 14px 14px; }
+      .res-big { font-size: 2rem; }
+      .res-glass-card p { font-size: 11.5px; }
+
       .case-meta-strip, .case-two-col { grid-template-columns: 1fr; }
     }
 
-    /* CARRUSEL TÁCTIL DE PROYECTOS EN CELULAR (adiós a los posts gigantes rotos) */
     @media (max-width: 640px) {
       .top-capsule { top: 12px; padding: 4px; }
       .menu-trigger, .lang-pill, .contact-pill { font-size: 12px; padding: 7px 12px; }
 
-      .scene-feed { padding: 76px 0 84px; }
+      .scene-feed { padding: 74px 0 86px; }
       .feed-container { padding: 0 4vw; }
 
       .ig-grid {
@@ -1038,10 +1155,8 @@
         scroll-snap-align: center;
       }
 
-      .ig-post.is-filtered-out { display: none; }
-
-      .results-grid { grid-template-columns: 1fr; }
-      .about-highlights { grid-template-columns: 1fr 1fr; }
+      .about-highlights { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .about-hl strong { font-size: 1.5rem; }
       .case-wrap { padding-top: 28px; }
       .case-steps { padding: 24px 20px; }
     }
@@ -1053,6 +1168,7 @@
 </head>
 <body>
   <div class="scroll-bar" id="scrollBar"></div>
+  <div class="stage-hud liquid-glass-dark" id="stageHud">STAGE 01 · HERO</div>
   <div class="street-grain" aria-hidden="true"></div>
 
   <!-- 1. DOORS PRELOADER -->
@@ -1062,7 +1178,7 @@
       <span class="door-label">CDMX ⇄ CANADA</span>
     </div>
     <div class="door-panel door-right">
-      <span class="door-label">PORTFOLIO 2026</span>
+      <span class="door-label">SEAMLESS EDITION</span>
       <span class="door-count" id="doorCount">00%</span>
     </div>
   </div>
@@ -1084,58 +1200,71 @@
   </nav>
 
   <div class="menu-dropdown liquid-glass-dark" id="menuDropdown">
-    <a href="#home" data-i18n="mHero">HOME</a>
-    <a href="#projects" data-i18n="mProjects">PROJECTS</a>
-    <a href="#about" data-i18n="mAbout">ABOUT</a>
-    <a href="#results" data-i18n="mResults">RESULTS</a>
+    <button type="button" data-nav="home" data-i18n="mHero">HOME</button>
+    <button type="button" data-nav="projects" data-i18n="mProjects">PROJECTS</button>
+    <button type="button" data-nav="about" data-i18n="mAbout">ABOUT</button>
+    <button type="button" data-nav="results" data-i18n="mResults">RESULTS</button>
   </div>
 
-  <!-- ESCENA 1: HERO -->
-  <section id="home" class="scene-hero">
-    <div class="hero-grid">
-      <div class="hero-left">
-        <h1 class="hero-display-name" aria-label="JAEL SANDOVAL">
-          <span class="hero-first">JAEL</span>
-          <span class="hero-last">SANDOVAL</span>
-        </h1>
+  <!-- =====================================================================
+       STAGE 1 ANCLADO (PINNED):
+       HERO → IRIS BLACKOUT (MANIFIESTO) → CENTER DOORS SPLIT
+  ===================================================================== -->
+  <section id="stage1" class="pinned-stage-1">
+    <!-- Capa 1: Hero -->
+    <div class="hero-layer" id="heroLayer">
+      <div class="hero-grid">
+        <div class="hero-left">
+          <h1 class="hero-display-name" aria-label="JAEL SANDOVAL">
+            <span class="hero-first">JAEL</span>
+            <span class="hero-last">SANDOVAL</span>
+          </h1>
 
-        <div class="hero-role-pill liquid-glass-light">
-          <i></i>
-          <span data-i18n="heroRole">GRAPHIC DESIGNER · ART DIRECTION &amp; TOURISM</span>
+          <div class="hero-role-pill liquid-glass-light">
+            <i></i>
+            <span data-i18n="heroRole">GRAPHIC DESIGNER · ART DIRECTION &amp; TOURISM</span>
+          </div>
+
+          <p class="hero-short-bio" data-i18n="heroBio">
+            Distinct visual identity, clean execution, and destination campaigns connecting British Columbia, Whistler, Montréal, and Reno Tahoe with travelers and trade partners.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#projects" class="btn-street" data-i18n="heroBtn1">VIEW PROJECTS ↓</a>
+            <a href="https://linkedin.com/in/jaelsandoval" target="_blank" rel="noopener" class="btn-street is-glass liquid-glass-light">LINKEDIN ↗</a>
+          </div>
         </div>
 
-        <p class="hero-short-bio" data-i18n="heroBio">
-          Distinct visual identity, clean execution, and destination campaigns connecting British Columbia, Whistler, Montréal, and Reno Tahoe with travelers and trade partners.
-        </p>
-
-        <div class="hero-cta-group">
-          <a href="#projects" class="btn-street" data-i18n="heroBtn1">VIEW PROJECTS ↓</a>
-          <a href="https://linkedin.com/in/jaelsandoval" target="_blank" rel="noopener" class="btn-street is-glass liquid-glass-light">LINKEDIN ↗</a>
-        </div>
-      </div>
-
-      <div class="hero-visual-col">
-        <div class="portrait-frame">
-          <img src="jael-retrato.webp?v=8" alt="Jael Sandoval" />
-          <div class="aura-green-wash"></div>
+        <div class="hero-visual-col">
+          <div class="portrait-frame">
+            <img src="jael-retrato.webp?v=9" alt="Jael Sandoval" />
+            <div class="aura-green-wash"></div>
+          </div>
         </div>
       </div>
     </div>
-  </section>
 
-  <!-- ESCENA 2: MANIFIESTO (CLIP-WIPE DESDE ABAJO) -->
-  <section class="scene-manifesto" id="manifestoSection">
-    <div class="manifesto-box">
-      <p class="manifesto-text" id="manifestoText"></p>
+    <!-- Capa 2: Iris Negro que crece desde 0% en el centro del Hero -->
+    <div class="manifesto-iris-layer" id="manifestoIris">
+      <div class="manifesto-box" id="manifestoBox">
+        <p class="manifesto-text" id="manifestoText"></p>
+      </div>
+    </div>
+
+    <!-- Capa 3: Puertas horizontales blancas que se abren desde el centro hacia Proyectos -->
+    <div class="doors-portal-flash" id="doorsPortalFlash">
+      <div class="doors-portal-line"></div>
     </div>
   </section>
 
-  <!-- ESCENA 3: FEED DE PROYECTOS (APERTURA DE IRIS) -->
+  <!-- =====================================================================
+       ESCENA PROYECTOS (CONECTA SIN BORDE CON LAS PUERTAS BLANCAS)
+  ===================================================================== -->
   <section id="projects" class="scene-feed">
-    <div class="feed-container">
+    <div class="feed-container" id="feedContainer">
       <header class="ig-profile-header liquid-glass-light">
         <div class="ig-story-ring">
-          <img src="jael-retrato.webp?v=8" alt="@the_burning_wheels" />
+          <img src="jael-retrato.webp?v=9" alt="@the_burning_wheels" />
         </div>
 
         <div>
@@ -1149,7 +1278,7 @@
             <span><strong>+153.8%</strong> <span data-i18n="igConv">Meta conversations</span></span>
           </div>
           <p class="ig-bio-copy" data-i18n="igBio">
-            Jael Sandoval · Graphic designer &amp; acting marketing lead in tourism. Click any post to explore the full case study with smooth view transitions.
+            Jael Sandoval · Graphic designer &amp; acting marketing lead in tourism. Click any post to explore the full case study with iris view transitions.
           </p>
         </div>
 
@@ -1170,85 +1299,91 @@
     </div>
   </section>
 
-  <!-- ESCENA 4: SOBRE MÍ PANORÁMICO (EXPAND & DOORS) -->
-  <section id="about" class="scene-about">
-    <img class="about-bg-photo" id="aboutBgPhoto" src="jael-famtrip.webp?v=8" alt="Jael Sandoval in Reno Tahoe" />
-    <div class="about-scrim"></div>
+  <!-- =====================================================================
+       STAGE 2 ANCLADO (PINNED):
+       WINDOW EXPAND (ABOUT) → DIAGONAL RAZOR WIPE (RESULTS)
+  ===================================================================== -->
+  <section id="stage2" class="pinned-stage-2">
+    <!-- Capa A: Sobre Mí se expande desde ventana central flotante hasta pantalla completa -->
+    <div class="about-expand-layer" id="aboutExpandLayer">
+      <img class="about-bg-photo" id="aboutBgPhoto" src="jael-famtrip.webp?v=9" alt="Jael Sandoval in Reno Tahoe" />
+      <div class="about-scrim"></div>
 
-    <div class="about-glass-card liquid-glass-dark" id="aboutGlassCard">
-      <h2 class="about-heading" data-i18n="aboutTitle">ABOUT ME</h2>
-      <p data-i18n="aboutP1">
-        I’m Jael Gibran Sandoval Sánchez—a Mexico City graphic designer blending streetstyle minimalism with hands-on leadership across international tourism campaigns.
-      </p>
-      <p data-i18n="aboutP2">
-        In mid-October 2026 I stepped up as acting marketing lead at Viajes de Gala during peak winter season—coordinating interns, clearing approvals across Canada &amp; the U.S., reorganizing 45,000+ files into a 10-folder OS, and representing the brand on location in Reno Tahoe.
-      </p>
+      <div class="about-glass-card liquid-glass-dark" id="aboutGlassCard">
+        <h2 class="about-heading" data-i18n="aboutTitle">ABOUT ME</h2>
+        <p data-i18n="aboutP1">
+          I’m Jael Gibran Sandoval Sánchez—a Mexico City graphic designer blending streetstyle minimalism with hands-on leadership across international tourism campaigns.
+        </p>
+        <p data-i18n="aboutP2">
+          In mid-October 2026 I stepped up as acting marketing lead at Viajes de Gala during peak winter season—coordinating interns, clearing approvals across Canada &amp; the U.S., reorganizing 45,000+ files into a 10-folder OS, and representing the brand on location in Reno Tahoe.
+        </p>
 
-      <div class="about-highlights">
-        <div class="about-hl">
-          <strong>1Y 7M</strong>
-          <span data-i18n="hl1">International Tourism</span>
+        <div class="about-highlights">
+          <div class="about-hl">
+            <strong>1Y 7M</strong>
+            <span data-i18n="hl1">International Tourism</span>
+          </div>
+          <div class="about-hl">
+            <strong>B1 CAMBRIDGE</strong>
+            <span data-i18n="hl2">Native ES · Working EN</span>
+          </div>
+          <div class="about-hl">
+            <strong>COLOMBIA</strong>
+            <span data-i18n="hl3">Academic Exchange</span>
+          </div>
         </div>
-        <div class="about-hl">
-          <strong>B1 CAMBRIDGE</strong>
-          <span data-i18n="hl2">Native ES · Working EN</span>
-        </div>
-        <div class="about-hl">
-          <strong>COLOMBIA</strong>
-          <span data-i18n="hl3">Academic Exchange</span>
+
+        <div class="about-links-row">
+          <a href="https://linkedin.com/in/jaelsandoval" target="_blank" rel="noopener">LINKEDIN ↗</a>
+          <a href="mailto:jael.sandoval@hotmail.com">JAEL.SANDOVAL@HOTMAIL.COM</a>
         </div>
       </div>
+    </div>
 
-      <div class="about-links-row">
-        <a href="https://linkedin.com/in/jaelsandoval" target="_blank" rel="noopener">LINKEDIN ↗</a>
-        <a href="mailto:jael.sandoval@hotmail.com">JAEL.SANDOVAL@HOTMAIL.COM</a>
+    <!-- Capa B: Cuchilla Diagonal Crema con Órbita 3D y Resultados -->
+    <div class="partners-wipe-layer" id="partnersWipeLayer">
+      <div class="pr-container">
+        <h2 class="pr-title" data-i18n="prTitle">DESTINATIONS &amp; VERIFIED RESULTS</h2>
+        <p class="pr-sub" data-i18n="prSub">
+          Co-op campaigns approved under official North American brand guidelines with measurable impact across conversations, ad efficiency, and print production.
+        </p>
+
+        <div class="orbit-viewport" aria-label="Destinations and partners">
+          <div class="orbit-ring">
+            <div class="orbit-item" style="transform: rotateY(0deg) translateZ(275px);">DESTINATION BC</div>
+            <div class="orbit-item" style="transform: rotateY(60deg) translateZ(275px);">TOURISM WHISTLER</div>
+            <div class="orbit-item" style="transform: rotateY(120deg) translateZ(275px);">TOURISME MONTRÉAL</div>
+            <div class="orbit-item" style="transform: rotateY(180deg) translateZ(275px);">RENO TAHOE</div>
+            <div class="orbit-item" style="transform: rotateY(240deg) translateZ(275px);">VG TOURS · 50 YRS</div>
+            <div class="orbit-item" style="transform: rotateY(300deg) translateZ(275px);">ITB AMÉRICAS 2026</div>
+          </div>
+        </div>
+
+        <div class="results-grid">
+          <article class="res-glass-card liquid-glass-light">
+            <span class="res-big">150 BOOKS</span>
+            <p data-i18n="r1">50th Anniversary hardcover edition designed and print-coordinated for international partners.</p>
+          </article>
+          <article class="res-glass-card liquid-glass-light">
+            <span class="res-big">+153.8%</span>
+            <p data-i18n="r2">Meta Ads conversation growth (165 conversations &amp; 33 leads in Oct–Dec 2026).</p>
+          </article>
+          <article class="res-glass-card liquid-glass-light">
+            <span class="res-big">$36.51 MXN</span>
+            <p data-i18n="r3">Reno Tahoe cost/conversation reduced from MXN $84.46, plus MXN $25.84 in Montréal.</p>
+          </article>
+          <article class="res-glass-card liquid-glass-light">
+            <span class="res-big">45,000+</span>
+            <p data-i18n="r4">Shared marketing files organized into a clean 10-folder operating system.</p>
+          </article>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ESCENA 5: DESTINOS & RESULTADOS (CLIP-WIPE CREMA) -->
-  <section id="results" class="scene-partners">
-    <div class="pr-container">
-      <h2 class="pr-title" data-i18n="prTitle">DESTINATIONS &amp; VERIFIED RESULTS</h2>
-      <p class="pr-sub" data-i18n="prSub">
-        Co-op campaigns approved under official North American brand guidelines with measurable impact across conversations, ad efficiency, and print production.
-      </p>
-
-      <div class="orbit-viewport" aria-label="Destinations and partners">
-        <div class="orbit-ring">
-          <div class="orbit-item" style="transform: rotateY(0deg) translateZ(290px);">DESTINATION BC</div>
-          <div class="orbit-item" style="transform: rotateY(60deg) translateZ(290px);">TOURISM WHISTLER</div>
-          <div class="orbit-item" style="transform: rotateY(120deg) translateZ(290px);">TOURISME MONTRÉAL</div>
-          <div class="orbit-item" style="transform: rotateY(180deg) translateZ(290px);">RENO TAHOE</div>
-          <div class="orbit-item" style="transform: rotateY(240deg) translateZ(290px);">VG TOURS · 50 YRS</div>
-          <div class="orbit-item" style="transform: rotateY(300deg) translateZ(290px);">ITB AMÉRICAS 2026</div>
-        </div>
-      </div>
-
-      <div class="results-grid">
-        <article class="res-glass-card liquid-glass-light">
-          <span class="res-big">150 BOOKS</span>
-          <p data-i18n="r1">50th Anniversary hardcover edition designed and print-coordinated for international partners.</p>
-        </article>
-        <article class="res-glass-card liquid-glass-light">
-          <span class="res-big">+153.8%</span>
-          <p data-i18n="r2">Meta Ads conversation growth (165 conversations &amp; 33 leads in Oct–Dec 2026).</p>
-        </article>
-        <article class="res-glass-card liquid-glass-light">
-          <span class="res-big">$36.51 MXN</span>
-          <p data-i18n="r3">Reno Tahoe cost/conversation reduced from MXN $84.46, plus MXN $25.84 in Montréal.</p>
-        </article>
-        <article class="res-glass-card liquid-glass-light">
-          <span class="res-big">45,000+</span>
-          <p data-i18n="r4">Shared marketing files organized into a clean 10-folder operating system.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
+  <!-- FOOTER CON ENTRADA PROFUNDA -->
   <footer id="contact" class="street-footer">
-    <div class="footer-wrap">
+    <div class="footer-wrap" id="footerWrap">
       <h2 class="footer-display" id="footerTitle">LET’S MAKE IT <span>UNFORGETTABLE.</span></h2>
       <p class="footer-sub" data-i18n="footSub">
         Open to creative teams, destination marketers, and agencies across Canada and Mexico. If you value distinct visual aura backed by real operational ownership, let’s talk.
@@ -1273,7 +1408,7 @@
     </div>
   </footer>
 
-  <!-- VISTA DE PROYECTO CON VIEW TRANSITION API -->
+  <!-- VISTA DE PROYECTO CON IRIS VIEW TRANSITION -->
   <div class="case-view" id="caseView" role="dialog" aria-modal="true" aria-hidden="true">
     <header class="case-topbar">
       <button type="button" class="case-back-btn" id="caseBackBtn" data-i18n="backBtn">← BACK TO PROJECTS</button>
@@ -1621,7 +1756,7 @@
           { t: "HITS", g: false }, { t: "DIFFERENT.", g: true }
         ],
         igPosts: "key projects", igBooks: "printed books", igConv: "Meta conversations",
-        igBio: "Jael Sandoval · Graphic designer & acting marketing lead in tourism. Click any post to explore the full case study with smooth view transitions.",
+        igBio: "Jael Sandoval · Graphic designer & acting marketing lead in tourism. Click any post to explore the full case study with iris view transitions.",
         igBtn: "INSTAGRAM ↗", fAll: "ALL (06)",
         igHint: "▶ Frames loop live · Swipe or click to open",
         aboutTitle: "ABOUT ME",
@@ -1656,7 +1791,7 @@
           { t: "MARCA", g: false }, { t: "SE", g: false }, { t: "SIENTA", g: false }, { t: "REAL.", g: true }
         ],
         igPosts: "proyectos clave", igBooks: "libros impresos", igConv: "conversaciones Meta",
-        igBio: "Jael Sandoval · Diseñador gráfico y líder interino de marketing turístico. Haz clic en cualquier post para explorar el caso completo con transición fluida.",
+        igBio: "Jael Sandoval · Diseñador gráfico y líder interino de marketing turístico. Haz clic en cualquier post para explorar el caso completo con transición iris.",
         igBtn: "INSTAGRAM ↗", fAll: "TODO (06)",
         igHint: "▶ Los fotogramas corren solos · Desliza o toca para abrir",
         aboutTitle: "SOBRE MÍ",
@@ -1685,12 +1820,14 @@
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const isDesktop = window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 961px)").matches;
       const frameTimers = [];
+      let stStage2 = null;
 
       const doorsLoader = document.getElementById("doorsLoader");
       const hideDoors = () => { if (doorsLoader) doorsLoader.style.display = "none"; };
       setTimeout(hideDoors, 2300);
 
       const scrollBar = document.getElementById("scrollBar");
+      const stageHud = document.getElementById("stageHud");
       window.addEventListener("scroll", () => {
         const max = document.documentElement.scrollHeight - window.innerHeight;
         if (max > 0) scrollBar.style.transform = `scaleX(${window.scrollY / max})`;
@@ -1704,7 +1841,26 @@
       });
       document.addEventListener("click", () => menuDropdown.classList.remove("is-open"));
 
-      const renderManifesto = () => {
+      /* Navegación precisa incluso dentro de etapas con Pin */
+      document.querySelectorAll("[data-nav]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-nav");
+          if (target === "home") window.scrollTo({ top: 0, behavior: "smooth" });
+          if (target === "projects") document.getElementById("projects").scrollIntoView({ behavior: "smooth" });
+          if (target === "about" && stStage2) {
+            window.scrollTo({ top: stStage2.start + (stStage2.end - stStage2.start) * 0.36, behavior: "smooth" });
+          } else if (target === "about") {
+            document.getElementById("stage2").scrollIntoView({ behavior: "smooth" });
+          }
+          if (target === "results" && stStage2) {
+            window.scrollTo({ top: stStage2.start + (stStage2.end - stStage2.start) * 0.88, behavior: "smooth" });
+          } else if (target === "results") {
+            document.getElementById("stage2").scrollIntoView({ behavior: "smooth" });
+          }
+        });
+      });
+
+      const renderManifestoWords = () => {
         const box = document.getElementById("manifestoText");
         box.innerHTML = "";
         UI_COPY[lang].manifesto.forEach((w) => {
@@ -1713,20 +1869,6 @@
           span.textContent = w.t;
           box.appendChild(span);
         });
-
-        if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
-          const words = box.querySelectorAll(".m-word");
-          ScrollTrigger.create({
-            trigger: "#manifestoSection",
-            start: "top 68%",
-            end: "bottom 48%",
-            scrub: true,
-            onUpdate: (self) => {
-              const litCount = Math.round(self.progress * words.length);
-              words.forEach((el, idx) => el.classList.toggle("is-lit", idx <= litCount));
-            }
-          });
-        }
       };
 
       const renderIgFeed = () => {
@@ -1744,7 +1886,7 @@
 
           const barsHtml = proj.frames.map((_, i) => `<i class="${i === 0 ? "is-on" : ""}"></i>`).join("");
           const imgsHtml = proj.frames.map((f, i) =>
-            `<img class="ig-frame-item ${i === 0 ? "is-visible" : ""}" src="${f.src}?v=8" style="object-position:${f.pos};" alt="${d.title}" />`
+            `<img class="ig-frame-item ${i === 0 ? "is-visible" : ""}" src="${f.src}?v=9" style="object-position:${f.pos};" alt="${d.title}" />`
           ).join("");
 
           card.innerHTML = `
@@ -1825,7 +1967,7 @@
 
         const uniqueImgs = Array.from(new Set(project.frames.map((f) => f.src)));
         document.getElementById("cvGallery").innerHTML = uniqueImgs.map((src) =>
-          `<figure class="case-shot"><img src="${src}?v=8" alt="${d.title}" /></figure>`
+          `<figure class="case-shot"><img src="${src}?v=9" alt="${d.title}" /></figure>`
         ).join("");
 
         document.getElementById("cvSteps").innerHTML = d.steps.map((s, idx) =>
@@ -1861,7 +2003,7 @@
         if (e.key === "Escape" && caseView.classList.contains("is-open")) closeCaseWithViewTransition();
       });
 
-      renderManifesto();
+      renderManifestoWords();
       renderIgFeed();
 
       document.querySelectorAll(".ig-tab").forEach((tab) => {
@@ -1870,19 +2012,23 @@
           tab.classList.add("is-active");
           currentFilter = tab.getAttribute("data-filter");
           renderIgFeed();
+          if (typeof ScrollTrigger !== "undefined") ScrollTrigger.refresh();
         });
       });
 
       /* =====================================================================
-         TRANSICIONES SEAMLESS MARCADAS (ESTILO SONY SHOWCASE)
+         MOTOR CINEMATOGRÁFICO DE CÁMARAS ANCLADAS (SONY WALKMAN STYLE)
       ===================================================================== */
       if (typeof gsap !== "undefined") {
         gsap.registerPlugin(ScrollTrigger);
 
         if (reduceMotion) {
           hideDoors();
+          document.getElementById("manifestoIris").style.clipPath = "none";
+          document.getElementById("aboutExpandLayer").style.clipPath = "none";
+          document.getElementById("partnersWipeLayer").style.clipPath = "none";
         } else {
-          /* 1. DOORS PRELOADER */
+          /* 0. DOORS PRELOADER */
           const cObj = { v: 0 };
           const cEl = document.getElementById("doorCount");
           gsap.timeline({ onComplete: hideDoors })
@@ -1892,112 +2038,128 @@
               ease: "power2.inOut",
               onUpdate: () => { cEl.textContent = String(Math.round(cObj.v)).padStart(2, "0") + "%"; }
             })
-            .to(".door-left", { xPercent: -102, duration: 0.7, ease: "expo.inOut" })
-            .to(".door-right", { xPercent: 102, duration: 0.7, ease: "expo.inOut" }, "<")
+            .to(".door-left", { xPercent: -102, duration: 0.72, ease: "expo.inOut" })
+            .to(".door-right", { xPercent: 102, duration: 0.72, ease: "expo.inOut" }, "<")
             .from(".hero-left > *", { y: 28, opacity: 0, stagger: 0.08, duration: 0.7, ease: "power3.out" }, "-=0.42")
             .from(".portrait-frame", { y: 48, opacity: 0, duration: 0.75, ease: "power3.out" }, "-=0.6");
 
-          /* 2. HERO ZOOM-OUT & FADE mientras entra el Manifiesto */
-          gsap.to("#home", {
+          /* -----------------------------------------------------------------
+             STAGE 1 PINNED:
+             1) Hero se hunde con blur -> Iris negro crece de 0% a 150%
+             2) Palabras del manifiesto se encienden al ritmo del scroll
+             3) Center Doors blancas se abren de 50%/50% a 0% hacia Proyectos
+          ----------------------------------------------------------------- */
+          const tlStage1 = gsap.timeline({
+            scrollTrigger: {
+              trigger: "#stage1",
+              start: "top top",
+              end: "+=250%",
+              pin: true,
+              scrub: 0.65,
+              anticipatePin: 1,
+              onUpdate: (self) => {
+                if (!stageHud) return;
+                if (self.progress < 0.25) stageHud.textContent = "STAGE 01 · HERO";
+                else if (self.progress < 0.78) stageHud.textContent = "IRIS TRANSITION · MANIFESTO";
+                else stageHud.textContent = "DOORS SPLIT · PROJECTS";
+
+                /* Iluminación exacta palabra por palabra entre 0.28 y 0.74 */
+                const words = document.querySelectorAll("#manifestoText .m-word");
+                const wordProg = gsap.utils.clamp(0, 1, (self.progress - 0.28) / 0.44);
+                const litCount = Math.floor(wordProg * words.length);
+                words.forEach((el, idx) => el.classList.toggle("is-lit", idx <= litCount && self.progress >= 0.24));
+              }
+            }
+          });
+
+          tlStage1
+            .to("#heroLayer", { scale: 0.84, filter: "blur(10px)", opacity: 0.35, duration: 1, ease: "power2.inOut" }, 0)
+            .fromTo("#manifestoIris",
+              { clipPath: "circle(0% at 50% 50%)" },
+              { clipPath: "circle(150% at 50% 50%)", duration: 1, ease: "power2.inOut" },
+              0
+            )
+            .to("#manifestoBox", { scale: 1, duration: 0.9, ease: "power2.out" }, 0.2)
+            /* Pausa activa mientras las palabras se iluminan (1.0 -> 2.1) */
+            .to("#manifestoBox", { scale: 1.06, opacity: 0.2, filter: "blur(6px)", duration: 0.8, ease: "power2.in" }, 2.1)
+            .fromTo("#doorsPortalFlash",
+              { clipPath: "inset(50% 0% 50% 0%)" },
+              { clipPath: "inset(0% 0% 0% 0%)", duration: 0.85, ease: "power3.inOut" },
+              2.1
+            );
+
+          /* Entrada con zoom-in suave del contenedor del Feed al abrirse las puertas */
+          gsap.from("#feedContainer", {
             scale: 0.92,
-            opacity: 0.35,
-            ease: "none",
-            scrollTrigger: {
-              trigger: "#manifestoSection",
-              start: "top bottom",
-              end: "top top",
-              scrub: true
-            }
-          });
-
-          /* 3. MANIFIESTO CLIP-WIPE VERTICAL MARCADO */
-          gsap.fromTo("#manifestoSection",
-            { clipPath: "inset(18% 0% 0% 0%)" },
-            {
-              clipPath: "inset(0% 0% 0% 0%)",
-              ease: "none",
-              scrollTrigger: {
-                trigger: "#manifestoSection",
-                start: "top 95%",
-                end: "top 18%",
-                scrub: true
-              }
-            }
-          );
-
-          /* 4. FEED DE PROYECTOS — APERTURA DE IRIS CIRCULAR DESDE EL CENTRO */
-          gsap.fromTo("#projects",
-            { clipPath: "circle(8% at 50% 6%)" },
-            {
-              clipPath: "circle(155% at 50% 50%)",
-              ease: "none",
-              scrollTrigger: {
-                trigger: "#projects",
-                start: "top 94%",
-                end: "top 18%",
-                scrub: true
-              }
-            }
-          );
-
-          /* 5. SOBRE MÍ — EXPAND + CLIP-WIPE */
-          gsap.fromTo("#about",
-            { clipPath: "inset(12% 4% 0% 4% round 36px)" },
-            {
-              clipPath: "inset(0% 0% 0% 0% round 0px)",
-              ease: "none",
-              scrollTrigger: {
-                trigger: "#about",
-                start: "top 92%",
-                end: "top 20%",
-                scrub: true
-              }
-            }
-          );
-
-          gsap.to("#aboutBgPhoto", {
-            scale: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: "#about",
-              start: "top bottom",
-              end: "bottom top",
-              scrub: true
-            }
-          });
-
-          gsap.from("#aboutGlassCard", {
-            y: 44,
             opacity: 0,
-            scale: 0.95,
+            y: 40,
             duration: 0.8,
             ease: "power3.out",
-            scrollTrigger: { trigger: "#about", start: "top 68%", once: true }
+            scrollTrigger: {
+              trigger: "#projects",
+              start: "top 82%",
+              end: "top 35%",
+              scrub: 0.5
+            }
           });
 
-          /* 6. DESTINOS & RESULTADOS — CLIP-WIPE LATERAL/VERTICAL + EXPAND */
-          gsap.fromTo("#results",
-            { clipPath: "inset(14% 0% 0% 0%)" },
-            {
-              clipPath: "inset(0% 0% 0% 0%)",
-              ease: "none",
-              scrollTrigger: {
-                trigger: "#results",
-                start: "top 92%",
-                end: "top 22%",
-                scrub: true
+          /* -----------------------------------------------------------------
+             STAGE 2 PINNED:
+             1) Ventana flotante de Reno Tahoe se expande de marco pequeño a 100vw/100vh
+             2) Sube la tarjeta Liquid Glass de About Me
+             3) Cuchilla Diagonal Crema barre toda la pantalla hacia Resultados + Órbita 3D
+             4) Al salir hacia el Footer, Resultados se encoge en tarjeta redondeada
+          ----------------------------------------------------------------- */
+          const tlStage2 = gsap.timeline({
+            scrollTrigger: {
+              trigger: "#stage2",
+              start: "top top",
+              end: "+=270%",
+              pin: true,
+              scrub: 0.7,
+              anticipatePin: 1,
+              onRefresh: (self) => { stStage2 = self; },
+              onUpdate: (self) => {
+                stStage2 = self;
+                if (!stageHud) return;
+                if (self.progress < 0.48) stageHud.textContent = "PORTAL EXPAND · ABOUT ME";
+                else stageHud.textContent = "DIAGONAL WIPE · RESULTS";
               }
             }
-          );
+          });
 
-          gsap.from(".res-glass-card", {
-            y: 30,
-            opacity: 0,
-            scale: 0.95,
-            stagger: 0.08,
-            duration: 0.7,
-            ease: "power3.out",
-            scrollTrigger: { trigger: ".results-grid", start: "top 82%", once: true }
+          tlStage2
+            /* Fase 1: Portal Expand de Reno Tahoe */
+            .fromTo("#aboutExpandLayer",
+              { clipPath: "inset(22% 24% 22% 24% round 40px)" },
+              { clipPath: "inset(0% 0% 0% 0% round 0px)", duration: 1, ease: "power2.inOut" },
+              0
+            )
+            .to("#aboutBgPhoto", { scale: 1, duration: 1.2, ease: "power2.out" }, 0)
+            .to("#aboutGlassCard", { opacity: 1, y: 0, scale: 1, duration: 0.75, ease: "power3.out" }, 0.65)
+            /* Breve respiro de lectura (1.4 -> 1.85) */
+            .to("#aboutGlassCard", { x: -60, opacity: 0, duration: 0.7, ease: "power2.in" }, 1.85)
+            /* Fase 2: Cuchilla Diagonal Crema barriendo de derecha a izquierda */
+            .fromTo("#partnersWipeLayer",
+              { clipPath: "polygon(115% 0%, 225% 0%, 205% 100%, 95% 100%)" },
+              { clipPath: "polygon(-25% 0%, 105% 0%, 105% 100%, -25% 100%)", duration: 1.15, ease: "power2.inOut" },
+              1.85
+            )
+            .from(".res-glass-card", { y: 45, opacity: 0, scale: 0.92, stagger: 0.08, duration: 0.65, ease: "power3.out" }, 2.45)
+            /* Breve respiro en Resultados antes del Footer (3.1 -> 3.5) */
+            .to("#partnersWipeLayer", { scale: 0.93, borderRadius: "36px", duration: 0.5, ease: "power2.inOut" }, 3.5);
+
+          /* Revelado profundo del Footer */
+          gsap.from("#footerWrap", {
+            y: 70,
+            opacity: 0.2,
+            ease: "none",
+            scrollTrigger: {
+              trigger: "#contact",
+              start: "top 95%",
+              end: "top 35%",
+              scrub: true
+            }
           });
         }
 
@@ -2032,8 +2194,9 @@
         });
         document.getElementById("footerTitle").innerHTML = UI_COPY[lang].footTitleHtml;
         copyBtn.textContent = UI_COPY[lang].copyDefault;
-        renderManifesto();
+        renderManifestoWords();
         renderIgFeed();
+        if (typeof ScrollTrigger !== "undefined") ScrollTrigger.refresh();
       });
     });
   </script>
