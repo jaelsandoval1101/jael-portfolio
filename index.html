@@ -3,21 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JAEL SANDOVAL — Graphic Designer &amp; Tourism Marketing</title>
-  <meta name="description" content="Jael Sandoval — Graphic Designer & Acting Marketing Lead specializing in international destination campaigns, editorial print, and interactive Webflow experiences." />
+  <title>JAEL SANDOVAL — Graphic Designer &amp; Art Direction</title>
+  <meta name="description" content="Jael Sandoval — Graphic Designer & Acting Marketing Lead crafting destination campaigns, collector print, and interactive Webflow experiences across Canada, the U.S., and Mexico." />
 
+  <!-- Tipografías exactas desde Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sedgwick+Ave+Display&display=swap" rel="stylesheet" />
 
   <style>
-    /* =========================================================
-       SISTEMA VISUAL — PALETA 60 / 30 / 10 + BLANCO & NEGRO
-       60% Base luminosa: #FFF8CF (crema cálido) + #FAFAF5 (casi blanco)
-       30% Verde secundario: #76C457
-       10% Verde intenso de acento: #2A7C13
-       Negro streetstyle indispensable: #0A0B0A
-    ========================================================= */
+    /* =====================================================================
+       1. VARIABLES DE COLOR (60/30/10 + BLANCO/CASI BLANCO + NEGRO)
+          Y TOKENS DE LIQUID GLASS (ESTILO APPLE)
+    ===================================================================== */
     :root {
       --cream-60: #FFF8CF;
       --offwhite: #FAFAF5;
@@ -25,19 +23,19 @@
       --green-30: #76C457;
       --green-10: #2A7C13;
       --black: #0A0B0A;
-      --charcoal: #121512;
-      --gray-muted: #525651;
-      --line-light: rgba(10, 11, 10, 0.10);
+      --charcoal: #141614;
+      --gray-muted: #585C56;
+      --line-light: rgba(10, 11, 10, 0.12);
       --line-dark: rgba(250, 250, 245, 0.14);
 
-      /* Variables Liquid Glass (Apple style) */
-      --glass-dark-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 100%);
-      --glass-light-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 248, 207, 0.45) 100%);
-      --glass-border-light: rgba(255, 255, 255, 0.72);
-      --glass-border-dark: rgba(255, 255, 255, 0.22);
-      --glass-blur: blur(28px) saturate(190%);
-      --glass-shadow-dark: 0 24px 60px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.34), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
-      --glass-shadow-light: 0 20px 50px rgba(10, 11, 10, 0.08), inset 0 1.5px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(10, 11, 10, 0.05);
+      /* Tokens Liquid Glass (Apple-inspired refraction & specular border) */
+      --lg-light-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 248, 207, 0.28) 100%);
+      --lg-light-border: rgba(255, 255, 255, 0.72);
+      --lg-light-shadow: 0 20px 50px rgba(10, 11, 10, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.92), inset 0 -1px 1px rgba(10, 11, 10, 0.04);
+
+      --lg-dark-bg: linear-gradient(135deg, rgba(22, 26, 23, 0.68) 0%, rgba(10, 11, 10, 0.50) 100%);
+      --lg-dark-border: rgba(255, 255, 255, 0.22);
+      --lg-dark-shadow: 0 24px 60px rgba(0, 0, 0, 0.36), inset 0 1px 1px rgba(255, 255, 255, 0.28), inset 0 -1px 1px rgba(0, 0, 0, 0.4);
     }
 
     * {
@@ -60,7 +58,28 @@
       line-height: 1.5;
     }
 
-    /* Barra superior fina de progreso */
+    body.is-modal-open {
+      overflow: hidden;
+    }
+
+    /* Clases utilitarias para Liquid Glass */
+    .liquid-glass-light {
+      background: var(--lg-light-bg);
+      backdrop-filter: blur(26px) saturate(190%);
+      -webkit-backdrop-filter: blur(26px) saturate(190%);
+      border: 1px solid var(--lg-light-border);
+      box-shadow: var(--lg-light-shadow);
+    }
+
+    .liquid-glass-dark {
+      background: var(--lg-dark-bg);
+      backdrop-filter: blur(26px) saturate(190%);
+      -webkit-backdrop-filter: blur(26px) saturate(190%);
+      border: 1px solid var(--lg-dark-border);
+      box-shadow: var(--lg-dark-shadow);
+    }
+
+    /* Barra superior de progreso de lectura */
     .scroll-bar {
       position: fixed;
       top: 0;
@@ -74,111 +93,98 @@
       pointer-events: none;
     }
 
-    /* Grano cinematográfico muy sutil */
+    /* Grano editorial sutil */
     .street-grain {
       position: fixed;
       inset: 0;
-      z-index: 360;
+      z-index: 380;
       pointer-events: none;
       opacity: 0.032;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
-    /* =========================================================
-       1. PRELOADER SHUTTER (SOBRIO Y LIMPIO)
-    ========================================================= */
-    .shutter {
+    /* =====================================================================
+       2. TRANSICIÓN "DOORS" — PRELOADER DE APERTURA EN DOS PUERTAS
+    ===================================================================== */
+    .doors-loader {
       position: fixed;
       inset: 0;
       z-index: 600;
       display: flex;
-      flex-direction: column;
       pointer-events: all;
     }
 
-    .shutter-panel {
+    .door-panel {
       flex: 1;
+      height: 100%;
       background: var(--black);
       color: var(--cream-60);
       display: flex;
-      align-items: center;
+      flex-direction: column;
       justify-content: space-between;
-      padding: 0 6vw;
-      border-bottom: 1px solid var(--line-dark);
+      padding: 6vh 5vw;
     }
 
-    .shutter-tag {
+    .door-left {
+      border-right: 1px solid var(--line-dark);
+      align-items: flex-start;
+    }
+
+    .door-right {
+      align-items: flex-end;
+      text-align: right;
+    }
+
+    .door-label {
       font-family: "Bebas Neue", sans-serif;
-      font-size: clamp(1.1rem, 1.9vw, 1.55rem);
-      letter-spacing: 0.09em;
+      font-size: clamp(1.1rem, 1.8vw, 1.45rem);
+      letter-spacing: 0.1em;
       color: var(--green-30);
     }
 
-    .shutter-num {
+    .door-count {
       font-family: "Bebas Neue", sans-serif;
-      font-size: clamp(3.6rem, 9vw, 7.2rem);
-      letter-spacing: 0.04em;
+      font-size: clamp(4rem, 10vw, 8.5rem);
+      line-height: 0.9;
       color: var(--cream-60);
-      line-height: 1;
     }
 
-    /* =========================================================
-       2. CURSOR MINIMALISTA (SOLO SE ACTIVA EN LAS TARJETAS DEL FEED)
-    ========================================================= */
-    .cursor-pill {
+    /* =====================================================================
+       3. CURSOR MINIMALISTA (SOLO ACTIVO EN LAS TARJETAS DEL FEED)
+    ===================================================================== */
+    .feed-cursor {
       position: fixed;
       top: 0;
       left: 0;
-      width: 12px;
-      height: 12px;
+      padding: 6px 14px;
       border-radius: 999px;
-      background: var(--green-10);
-      transform: translate(-50%, -50%);
-      pointer-events: none;
-      z-index: 500;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      transition: width 0.22s cubic-bezier(0.16, 1, 0.3, 1),
-                  height 0.22s cubic-bezier(0.16, 1, 0.3, 1),
-                  background 0.22s ease,
-                  opacity 0.18s ease;
-    }
-
-    .cursor-pill span {
+      background: rgba(10, 11, 10, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--green-30);
+      color: var(--white);
       font-family: "Bebas Neue", sans-serif;
       font-size: 13px;
       letter-spacing: 0.08em;
-      color: var(--white);
+      transform: translate(16px, -24px) scale(0.8);
       opacity: 0;
+      pointer-events: none;
+      z-index: 480;
       white-space: nowrap;
-      transition: opacity 0.15s ease;
+      transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .cursor-pill.is-feed-active {
+    .feed-cursor.is-visible {
       opacity: 1;
-      width: 82px;
-      height: 32px;
-      background: rgba(10, 11, 10, 0.88);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--green-30);
-      transform: translate(12px, -24px);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
-    }
-
-    .cursor-pill.is-feed-active span {
-      opacity: 1;
+      transform: translate(16px, -24px) scale(1);
     }
 
     @media (hover: none), (pointer: coarse), (max-width: 960px) {
-      .cursor-pill { display: none !important; }
+      .feed-cursor { display: none !important; }
     }
 
-    /* =========================================================
-       3. MINI CÁPSULA LIQUID GLASS (NAVEGACIÓN SUPERIOR)
-    ========================================================= */
+    /* =====================================================================
+       4. MINI CÁPSULA DE NAVEGACIÓN (LIQUID GLASS)
+    ===================================================================== */
     .top-capsule {
       position: fixed;
       top: 18px;
@@ -187,15 +193,9 @@
       z-index: 320;
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
       padding: 5px;
       border-radius: 999px;
-      background: rgba(14, 16, 14, 0.62);
-      backdrop-filter: var(--glass-blur);
-      -webkit-backdrop-filter: var(--glass-blur);
-      border: 1px solid var(--glass-border-dark);
-      box-shadow: var(--glass-shadow-dark);
-      max-width: calc(100vw - 24px);
     }
 
     .menu-trigger,
@@ -226,7 +226,6 @@
       height: 6px;
       border-radius: 50%;
       background: var(--green-30);
-      box-shadow: 0 0 8px var(--green-30);
     }
 
     .contact-pill {
@@ -249,27 +248,23 @@
       color: var(--black);
     }
 
+    /* Menú desplegable Liquid Glass */
     .menu-dropdown {
       position: fixed;
       top: 72px;
       left: 50%;
       transform: translateX(-50%) translateY(-10px) scale(0.96);
       z-index: 319;
-      background: rgba(14, 16, 14, 0.78);
-      backdrop-filter: var(--glass-blur);
-      -webkit-backdrop-filter: var(--glass-blur);
-      border: 1px solid var(--glass-border-dark);
-      box-shadow: var(--glass-shadow-dark);
       border-radius: 22px;
       padding: 10px;
       display: flex;
       gap: 4px;
-      flex-wrap: wrap;
-      justify-content: center;
       opacity: 0;
       pointer-events: none;
       transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
       max-width: calc(100vw - 24px);
+      flex-wrap: wrap;
+      justify-content: center;
     }
 
     .menu-dropdown.is-open {
@@ -295,131 +290,92 @@
       color: var(--black);
     }
 
-    /* =========================================================
-       TRANSICIONES FLUIDAS TIPO VIDEO ENTRE SECCIONES
-    ========================================================= */
-    .cinema-dissolve {
-      position: relative;
-      width: 100%;
-      height: clamp(72px, 12vw, 150px);
-      pointer-events: none;
-      z-index: 10;
-    }
-
-    .dissolve-cream-to-black {
-      background: linear-gradient(180deg, var(--cream-60) 0%, rgba(20, 22, 20, 0.55) 55%, var(--black) 100%);
-    }
-
-    .dissolve-black-to-offwhite {
-      background: linear-gradient(180deg, var(--black) 0%, rgba(20, 22, 20, 0.45) 52%, var(--offwhite) 100%);
-    }
-
-    .dissolve-offwhite-to-black {
-      background: linear-gradient(180deg, var(--offwhite) 0%, rgba(16, 18, 16, 0.52) 55%, var(--black) 100%);
-    }
-
-    .dissolve-black-to-cream {
-      background: linear-gradient(180deg, var(--black) 0%, rgba(118, 196, 87, 0.28) 48%, var(--cream-60) 100%);
-    }
-
-    .dissolve-cream-to-black-end {
-      background: linear-gradient(180deg, var(--cream-60) 0%, rgba(42, 124, 19, 0.28) 48%, var(--black) 100%);
-    }
-
-    /* Clase de escena para animaciones suaves de entrada/escala al scroll */
-    .video-scene {
-      will-change: transform, opacity;
-    }
-
-    /* =========================================================
-       4. HERO — JAEL (BEBAS NEUE) + SANDOVAL (SEDGWICK AVE DISPLAY)
-    ========================================================= */
+    /* =====================================================================
+       5. HERO — JAEL (BEBAS NEUE) + SANDOVAL (SEDGWICK AVE DISPLAY)
+    ===================================================================== */
     .hero-section {
       position: relative;
       min-height: 100svh;
-      background: linear-gradient(180deg, var(--offwhite) 0%, var(--cream-60) 100%);
+      background:
+        radial-gradient(circle at 82% 85%, rgba(118, 196, 87, 0.22), transparent 44%),
+        linear-gradient(180deg, var(--offwhite) 0%, var(--cream-60) 100%);
       display: flex;
       align-items: stretch;
       overflow: hidden;
-      padding: 96px 5vw 0;
+      padding: 94px 5vw 0;
     }
 
     .hero-grid {
       position: relative;
       z-index: 5;
-      max-width: 1400px;
+      max-width: 1420px;
       width: 100%;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 1.04fr 0.96fr;
+      grid-template-columns: 1.05fr 0.95fr;
       align-items: center;
       gap: 32px;
     }
 
     .hero-left {
-      padding-bottom: 56px;
+      padding-bottom: 64px;
     }
 
-    /* JAEL en Bebas Neue / SANDOVAL en Sedgwick Ave Display */
-    .hero-name-stack {
+    /* Nombre con combinación solicitada: JAEL en Bebas Neue, SANDOVAL en Sedgwick Ave Display */
+    .hero-display-name {
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
+      color: var(--black);
       user-select: none;
     }
 
     .hero-first {
       font-family: "Bebas Neue", sans-serif;
-      font-size: clamp(5.8rem, 13.5vw, 12.2rem);
-      line-height: 0.78;
+      font-size: clamp(5.2rem, 12.8vw, 11.8rem);
+      line-height: 0.82;
       letter-spacing: 0.02em;
-      color: var(--black);
       text-transform: uppercase;
+      color: var(--black);
     }
 
     .hero-last {
       font-family: "Sedgwick Ave Display", cursive;
-      font-size: clamp(3.3rem, 7.6vw, 6.8rem);
+      font-size: clamp(3.4rem, 7.6vw, 7.2rem);
       line-height: 0.96;
       letter-spacing: 0.01em;
-      color: var(--green-10);
       text-transform: uppercase;
-      margin-top: 2px;
+      color: var(--green-10);
+      margin-top: -0.04em;
     }
 
-    /* Píldora Liquid Glass clara */
-    .hero-role-glass {
-      margin-top: 22px;
+    /* Badge de rol con Liquid Glass */
+    .hero-role-pill {
+      margin-top: 24px;
       display: inline-flex;
       align-items: center;
       gap: 10px;
       padding: 8px 18px;
       border-radius: 999px;
-      background: var(--glass-light-bg);
-      backdrop-filter: var(--glass-blur);
-      -webkit-backdrop-filter: var(--glass-blur);
-      border: 1px solid var(--glass-border-light);
-      box-shadow: var(--glass-shadow-light);
       font-family: "Bebas Neue", sans-serif;
       font-size: 1.2rem;
       letter-spacing: 0.08em;
       color: var(--black);
     }
 
-    .hero-role-glass i {
+    .hero-role-pill i {
       width: 8px;
       height: 8px;
       border-radius: 50%;
       background: var(--green-10);
-      box-shadow: 0 0 10px var(--green-30);
+      box-shadow: 0 0 10px rgba(42, 124, 19, 0.65);
     }
 
     .hero-short-bio {
       margin-top: 18px;
-      max-width: 46ch;
-      font-size: clamp(1rem, 1.15vw, 1.1rem);
+      max-width: 48ch;
+      font-size: clamp(1rem, 1.15vw, 1.12rem);
       font-weight: 500;
-      color: #222521;
+      color: #242623;
       line-height: 1.58;
     }
 
@@ -427,14 +383,15 @@
       margin-top: 28px;
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
     .btn-street {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      justify-content: center;
+      gap: 10px;
       padding: 13px 26px;
       border-radius: 999px;
       background: var(--green-10);
@@ -445,7 +402,7 @@
       text-decoration: none;
       border: none;
       cursor: pointer;
-      box-shadow: 0 12px 28px rgba(42, 124, 19, 0.25);
+      box-shadow: 0 12px 26px rgba(42, 124, 19, 0.24);
       transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
     }
 
@@ -455,21 +412,17 @@
       transform: translateY(-2px);
     }
 
-    .btn-street.is-glass-btn {
-      background: var(--glass-light-bg);
-      backdrop-filter: var(--glass-blur);
-      -webkit-backdrop-filter: var(--glass-blur);
-      border: 1px solid rgba(10, 11, 10, 0.18);
+    .btn-street.is-glass {
       color: var(--black);
-      box-shadow: var(--glass-shadow-light);
+      box-shadow: var(--lg-light-shadow);
     }
 
-    .btn-street.is-glass-btn:hover {
+    .btn-street.is-glass:hover {
       background: var(--black);
       color: var(--cream-60);
     }
 
-    /* Retrato B&N limpio + Aura verde inferior (sin etiquetas encimadas) */
+    /* Retrato B&N limpio (sin etiquetas encima) con aura verde inferior */
     .hero-visual-col {
       position: relative;
       align-self: end;
@@ -478,76 +431,75 @@
       align-items: flex-end;
     }
 
-    .portrait-aura-card {
+    .portrait-frame {
       position: relative;
-      width: min(100%, 530px);
+      width: min(100%, 520px);
       aspect-ratio: 4 / 4.55;
-      border-radius: 34px 34px 0 0;
+      border-radius: 32px 32px 0 0;
       overflow: hidden;
       background: var(--black);
-      box-shadow: 0 30px 75px rgba(10, 11, 10, 0.2);
-      border: 1px solid rgba(255, 255, 255, 0.6);
-      border-bottom: none;
+      box-shadow: 0 30px 70px rgba(10, 11, 10, 0.16);
     }
 
-    .portrait-aura-card img {
+    .portrait-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: 48% 22%;
-      filter: grayscale(100%) contrast(1.2) brightness(1.04);
+      filter: grayscale(100%) contrast(1.2) brightness(1.03);
       display: block;
-      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), filter 0.45s ease;
+      transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
     }
 
-    .portrait-aura-card:hover img {
+    .portrait-frame:hover img {
       transform: scale(1.03);
-      filter: grayscale(18%) contrast(1.08);
+      filter: grayscale(15%) contrast(1.08);
     }
 
-    .aura-bottom-glow {
+    .aura-green-wash {
       position: absolute;
-      left: -10%;
-      right: -10%;
-      bottom: -5%;
-      height: 40%;
+      left: -8%;
+      right: -8%;
+      bottom: -4%;
+      height: 38%;
       background: linear-gradient(
         0deg,
         var(--green-10) 0%,
-        rgba(118, 196, 87, 0.78) 42%,
+        rgba(118, 196, 87, 0.85) 42%,
         rgba(118, 196, 87, 0) 100%
       );
       pointer-events: none;
-      z-index: 3;
     }
 
-    /* =========================================================
-       5. MANIFIESTO EN NEGRO (ILUMINACIÓN PROGRESIVA)
-    ========================================================= */
+    /* =====================================================================
+       6. TRANSICIÓN "CLIP WIPE" + "TRANSITION AS SCROLL" — MANIFIESTO NEGRO
+    ===================================================================== */
     .manifesto-black {
+      position: relative;
       background: var(--black);
       color: var(--offwhite);
-      padding: 110px 6vw;
+      padding: 130px 6vw;
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 68svh;
+      min-height: 76svh;
+      will-change: clip-path;
     }
 
     .manifesto-box {
-      max-width: 1060px;
+      max-width: 1080px;
       width: 100%;
     }
 
     .manifesto-text {
       font-family: "Bebas Neue", sans-serif;
-      font-size: clamp(2.4rem, 5.4vw, 5rem);
-      line-height: 1.04;
+      font-size: clamp(2.5rem, 5.6vw, 5.2rem);
+      line-height: 1.02;
       letter-spacing: 0.02em;
       text-transform: uppercase;
       display: flex;
       flex-wrap: wrap;
-      gap: 0.2em 0.25em;
+      gap: 0.2em 0.26em;
     }
 
     .m-word {
@@ -564,38 +516,38 @@
       color: var(--green-30);
     }
 
-    /* =========================================================
-       6. FEED DE PROYECTOS (ESTILO IG + LIQUID GLASS)
-    ========================================================= */
-    .ig-feed-section {
-      background: var(--offwhite);
-      padding: 64px 4vw 80px;
+    /* =====================================================================
+       7. TRANSICIÓN "IRIS" — FEED INTERACTIVO DE PROYECTOS (LIQUID GLASS)
+    ===================================================================== */
+    .feed-section {
+      position: relative;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(118, 196, 87, 0.18), transparent 40%),
+        radial-gradient(circle at 88% 82%, rgba(42, 124, 19, 0.12), transparent 42%),
+        var(--offwhite);
+      padding: 100px 4vw 110px;
+      overflow: hidden;
     }
 
-    .ig-container {
+    .feed-container {
       max-width: 1140px;
       margin: 0 auto;
     }
 
-    /* Cabecera de perfil con Liquid Glass Apple */
+    /* Cabecera de perfil Liquid Glass */
     .ig-profile-header {
       display: grid;
       grid-template-columns: auto 1fr auto;
       gap: 28px;
       align-items: center;
       padding: 28px 32px;
-      background: var(--glass-light-bg);
-      backdrop-filter: var(--glass-blur);
-      -webkit-backdrop-filter: var(--glass-blur);
-      border: 1px solid var(--glass-border-light);
       border-radius: 28px;
-      box-shadow: var(--glass-shadow-light);
-      margin-bottom: 32px;
+      margin-bottom: 30px;
     }
 
     .ig-story-ring {
-      width: 90px;
-      height: 90px;
+      width: 92px;
+      height: 92px;
       border-radius: 50%;
       padding: 3.5px;
       background: linear-gradient(135deg, var(--green-10), var(--green-30), var(--black));
@@ -617,11 +569,11 @@
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .ig-handle {
-      font-size: clamp(1.2rem, 2vw, 1.5rem);
+      font-size: clamp(1.18rem, 2vw, 1.5rem);
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--black);
@@ -651,7 +603,7 @@
 
     .ig-bio-copy {
       font-size: 14px;
-      color: #2C2E2B;
+      color: #2B2E2A;
       max-width: 58ch;
       line-height: 1.48;
     }
@@ -674,27 +626,27 @@
       color: var(--white);
     }
 
-    /* Barra de filtros */
+    /* Barra de filtros Liquid Glass */
     .ig-tabs-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 16px;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
       flex-wrap: wrap;
     }
 
     .ig-filter-group {
-      display: flex;
-      gap: 8px;
+      display: inline-flex;
+      gap: 6px;
+      padding: 6px;
+      border-radius: 999px;
       flex-wrap: wrap;
     }
 
     .ig-tab {
-      background: var(--glass-light-bg);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(10, 11, 10, 0.16);
+      background: transparent;
+      border: none;
       color: var(--black);
       font-family: "Bebas Neue", sans-serif;
       font-size: 1.1rem;
@@ -707,9 +659,8 @@
 
     .ig-tab.is-active,
     .ig-tab:hover {
-      background: var(--green-10);
-      border-color: var(--green-10);
-      color: var(--white);
+      background: var(--black);
+      color: var(--cream-60);
     }
 
     .ig-hint-note {
@@ -718,7 +669,7 @@
       color: var(--gray-muted);
     }
 
-    /* Grid 3x2 de Instagram */
+    /* Grid 3x2 con fotogramas pasando cuadro por cuadro */
     .ig-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -733,13 +684,13 @@
       overflow: hidden;
       cursor: pointer;
       border: 1px solid rgba(10, 11, 10, 0.14);
-      box-shadow: 0 14px 36px rgba(10, 11, 10, 0.08);
+      box-shadow: 0 18px 40px rgba(10, 11, 10, 0.09);
       transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
     }
 
     .ig-post:hover {
       transform: translateY(-6px);
-      box-shadow: 0 24px 52px rgba(10, 11, 10, 0.2);
+      box-shadow: 0 26px 54px rgba(10, 11, 10, 0.18);
     }
 
     .ig-post.is-filtered-out {
@@ -749,8 +700,6 @@
     .ig-frames-stack {
       position: absolute;
       inset: 0;
-      width: 100%;
-      height: 100%;
     }
 
     .ig-frame-item {
@@ -760,7 +709,7 @@
       height: 100%;
       object-fit: cover;
       opacity: 0;
-      transition: opacity 0.22s ease, transform 0.55s ease;
+      transition: opacity 0.2s ease, transform 0.6s ease;
     }
 
     .ig-frame-item.is-visible {
@@ -768,7 +717,7 @@
     }
 
     .ig-post:hover .ig-frame-item.is-visible {
-      transform: scale(1.04);
+      transform: scale(1.045);
     }
 
     .ig-top-hud {
@@ -793,7 +742,7 @@
       height: 3px;
       border-radius: 99px;
       background: rgba(255, 255, 255, 0.34);
-      transition: background 0.15s ease;
+      transition: background 0.18s ease;
     }
 
     .ig-story-bars i.is-on {
@@ -807,10 +756,8 @@
     }
 
     .ig-cat-pill {
-      background: rgba(10, 11, 10, 0.62);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(10, 11, 10, 0.78);
+      backdrop-filter: blur(8px);
       color: var(--cream-60);
       font-family: "Bebas Neue", sans-serif;
       font-size: 0.95rem;
@@ -833,35 +780,35 @@
       position: absolute;
       inset: 0;
       z-index: 3;
-      background: linear-gradient(180deg, rgba(10,11,10,0.18) 0%, rgba(10,11,10,0) 40%, rgba(10,11,10,0.92) 100%);
+      background: linear-gradient(180deg, rgba(10,11,10,0.20) 0%, rgba(10,11,10,0) 40%, rgba(10,11,10,0.92) 100%);
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      padding: 18px;
+      padding: 20px;
       color: var(--white);
     }
 
     .ig-post-title {
       font-family: "Bebas Neue", sans-serif;
-      font-size: clamp(1.55rem, 2.1vw, 1.95rem);
+      font-size: clamp(1.55rem, 2.2vw, 2.05rem);
       line-height: 0.98;
       letter-spacing: 0.03em;
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
 
     .ig-post-caption {
       font-size: 12.5px;
-      color: rgba(255, 255, 255, 0.84);
-      line-height: 1.38;
+      color: rgba(255, 255, 255, 0.82);
+      line-height: 1.4;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
 
-    .ig-open-tab-row {
+    .ig-open-row {
       margin-top: 10px;
-      padding-top: 9px;
+      padding-top: 10px;
       border-top: 1px solid rgba(255, 255, 255, 0.16);
       display: flex;
       justify-content: space-between;
@@ -872,9 +819,9 @@
       color: var(--green-30);
     }
 
-    /* =========================================================
-       7. SOBRE MÍ PANORÁMICO + TARJETA LIQUID GLASS OSCURA
-    ========================================================= */
+    /* =====================================================================
+       8. TRANSICIÓN "EXPAND & FADE" — SOBRE MÍ PANORÁMICO (LIQUID GLASS)
+    ===================================================================== */
     .about-panoramic {
       position: relative;
       min-height: 86svh;
@@ -894,24 +841,21 @@
       object-fit: cover;
       object-position: center 38%;
       filter: contrast(1.06) brightness(0.84);
+      transform: scale(1.08);
+      will-change: transform;
     }
 
     .about-scrim {
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, rgba(10,11,10,0.18) 0%, rgba(10,11,10,0.72) 60%, rgba(10,11,10,0.92) 100%);
+      background: linear-gradient(90deg, rgba(10,11,10,0.18) 0%, rgba(10,11,10,0.78) 60%, rgba(10,11,10,0.92) 100%);
     }
 
     .about-glass-card {
       position: relative;
       z-index: 3;
-      max-width: 590px;
+      max-width: 580px;
       width: 100%;
-      background: var(--glass-dark-bg);
-      backdrop-filter: var(--glass-blur);
-      -webkit-backdrop-filter: var(--glass-blur);
-      border: 1px solid var(--glass-border-dark);
-      box-shadow: var(--glass-shadow-dark);
       border-radius: 30px;
       padding: 38px;
       color: var(--offwhite);
@@ -919,11 +863,10 @@
 
     .about-heading {
       font-family: "Sedgwick Ave Display", cursive;
-      font-size: clamp(2.4rem, 4.4vw, 3.6rem);
+      font-size: clamp(2.5rem, 4.5vw, 3.8rem);
       color: var(--cream-60);
       line-height: 1;
       margin-bottom: 16px;
-      text-transform: uppercase;
     }
 
     .about-glass-card p {
@@ -946,7 +889,7 @@
     .about-hl strong {
       display: block;
       font-family: "Bebas Neue", sans-serif;
-      font-size: 2rem;
+      font-size: 2.05rem;
       line-height: 1;
       color: var(--green-30);
     }
@@ -956,35 +899,37 @@
       color: rgba(250, 250, 245, 0.78);
     }
 
-    .about-social-pills {
+    .about-links-row {
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
     }
 
-    .about-social-pills a {
+    .about-links-row a {
       color: var(--black);
       background: var(--cream-60);
       text-decoration: none;
       font-family: "Bebas Neue", sans-serif;
       font-size: 1.05rem;
       letter-spacing: 0.06em;
-      padding: 8px 16px;
+      padding: 8px 18px;
       border-radius: 999px;
       transition: background 0.2s ease;
     }
 
-    .about-social-pills a:hover {
+    .about-links-row a:hover {
       background: var(--green-30);
     }
 
-    /* =========================================================
-       8. DESTINOS (ÓRBITA 3D) & RESULTADOS LIQUID GLASS
-    ========================================================= */
-    .partners-results-section {
-      background: var(--cream-60);
+    /* =====================================================================
+       9. TRANSICIÓN "FADE + EXPAND" — DESTINOS EN ÓRBITA 3D & RESULTADOS
+    ===================================================================== */
+    .partners-section {
+      background:
+        radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.6), transparent 45%),
+        var(--cream-60);
       color: var(--black);
-      padding: 72px 5vw 86px;
+      padding: 96px 5vw 104px;
       overflow: hidden;
     }
 
@@ -999,31 +944,31 @@
       line-height: 0.95;
       letter-spacing: 0.02em;
       text-align: center;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .pr-sub {
       text-align: center;
-      max-width: 56ch;
-      margin: 0 auto 46px;
-      color: #323631;
+      max-width: 54ch;
+      margin: 0 auto 50px;
+      color: #323531;
       font-weight: 500;
     }
 
     .orbit-viewport {
       perspective: 1200px;
-      height: 155px;
+      height: 165px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 52px;
+      margin-bottom: 58px;
       overflow: hidden;
     }
 
     .orbit-ring {
       position: relative;
-      width: 255px;
-      height: 78px;
+      width: 265px;
+      height: 82px;
       transform-style: preserve-3d;
       animation: spinOrbit 22s linear infinite;
     }
@@ -1037,13 +982,11 @@
       inset: 0;
       display: grid;
       place-items: center;
-      background: var(--glass-light-bg);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      background: var(--white);
       border: 2px solid var(--black);
       border-radius: 16px;
       font-family: "Bebas Neue", sans-serif;
-      font-size: 1.5rem;
+      font-size: 1.6rem;
       letter-spacing: 0.07em;
       color: var(--black);
       box-shadow: 5px 5px 0 var(--green-10);
@@ -1055,50 +998,45 @@
       to { transform: rotateY(-360deg); }
     }
 
-    .results-cards {
+    .results-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 18px;
     }
 
-    .res-box {
-      background: var(--glass-light-bg);
-      backdrop-filter: var(--glass-blur);
-      -webkit-backdrop-filter: var(--glass-blur);
-      border: 1px solid var(--glass-border-light);
-      box-shadow: var(--glass-shadow-light);
+    .res-glass-card {
       border-radius: 24px;
       padding: 26px 22px;
       transition: transform 0.25s ease;
     }
 
-    .res-box:hover {
+    .res-glass-card:hover {
       transform: translateY(-4px);
     }
 
     .res-big {
       font-family: "Bebas Neue", sans-serif;
-      font-size: clamp(2.8rem, 4.4vw, 3.8rem);
+      font-size: clamp(2.8rem, 4.5vw, 3.8rem);
       line-height: 0.95;
       color: var(--green-10);
       display: block;
       margin-bottom: 6px;
     }
 
-    .res-box p {
+    .res-glass-card p {
       font-size: 13.5px;
       font-weight: 600;
-      color: #262825;
-      line-height: 1.44;
+      color: #242623;
+      line-height: 1.45;
     }
 
-    /* =========================================================
-       9. FOOTER STREET-MINIMAL
-    ========================================================= */
+    /* =====================================================================
+       10. FOOTER STREETSTYLE
+    ===================================================================== */
     .street-footer {
       background: var(--black);
       color: var(--offwhite);
-      padding: 72px 5vw 46px;
+      padding: 96px 5vw 44px;
     }
 
     .footer-wrap {
@@ -1108,11 +1046,11 @@
 
     .footer-display {
       font-family: "Sedgwick Ave Display", cursive;
-      font-size: clamp(3rem, 8.8vw, 7.6rem);
+      font-size: clamp(3rem, 9vw, 8rem);
       line-height: 0.96;
       text-transform: uppercase;
       color: var(--cream-60);
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .footer-display span {
@@ -1123,19 +1061,19 @@
       max-width: 54ch;
       color: rgba(250, 250, 245, 0.78);
       font-size: 1.02rem;
-      margin-bottom: 30px;
+      margin-bottom: 32px;
     }
 
     .footer-btns {
       display: flex;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
-      padding-bottom: 48px;
+      padding-bottom: 54px;
       border-bottom: 1px solid var(--line-dark);
     }
 
     .footer-credits-row {
-      padding-top: 22px;
+      padding-top: 24px;
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
@@ -1144,31 +1082,234 @@
       color: rgba(250, 250, 245, 0.6);
     }
 
-    /* =========================================================
-       10. RESPONSIVE COMPLETO (TABLET Y CELULAR)
-    ========================================================= */
-    @media (max-width: 1024px) {
-      .ig-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .results-cards {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .orbit-ring {
-        width: 210px;
-        height: 68px;
-      }
-
-      .orbit-item {
-        font-size: 1.25rem;
-      }
+    .footer-credits-row a {
+      color: var(--green-30);
+      text-decoration: none;
+      font-weight: 600;
     }
 
-    @media (max-width: 900px) {
+    /* =====================================================================
+       11. VIEW TRANSITION — VISTA DE DETALLE DEL PROYECTO (MISMA PESTAÑA)
+    ===================================================================== */
+    .case-view {
+      position: fixed;
+      inset: 0;
+      z-index: 520;
+      background: var(--offwhite);
+      color: var(--black);
+      overflow-y: auto;
+      display: none;
+      padding-bottom: 84px;
+    }
+
+    .case-view.is-open {
+      display: block;
+    }
+
+    .case-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(10, 11, 10, 0.9);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      color: var(--white);
+      padding: 14px 5vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .case-back-btn {
+      background: var(--green-10);
+      color: var(--white);
+      border: none;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .case-back-btn:hover {
+      background: var(--green-30);
+      color: var(--black);
+    }
+
+    .case-brand {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 1.3rem;
+      letter-spacing: 0.08em;
+      color: var(--cream-60);
+    }
+
+    .case-wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 48px 5vw 0;
+    }
+
+    .case-badge {
+      display: inline-block;
+      background: var(--black);
+      color: var(--green-30);
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.08em;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .case-title {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: clamp(2.6rem, 6.2vw, 5.2rem);
+      line-height: 0.95;
+      margin-bottom: 16px;
+    }
+
+    .case-intro {
+      font-size: clamp(1.05rem, 1.45vw, 1.24rem);
+      font-weight: 500;
+      max-width: 68ch;
+      color: #242623;
+      margin-bottom: 32px;
+    }
+
+    .case-meta-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      border-radius: 22px;
+      padding: 22px 26px;
+      margin-bottom: 38px;
+    }
+
+    .case-meta-strip small {
+      display: block;
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+      color: var(--green-10);
+      margin-bottom: 2px;
+    }
+
+    .case-meta-strip strong {
+      font-size: 0.95rem;
+    }
+
+    .case-gallery {
+      display: grid;
+      gap: 20px;
+      margin-bottom: 42px;
+    }
+
+    .case-shot {
+      background: #0B2E40;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(10, 11, 10, 0.14);
+      box-shadow: 0 22px 48px rgba(10, 11, 10, 0.12);
+    }
+
+    .case-shot img {
+      width: 100%;
+      max-height: 600px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .case-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .case-card {
+      border-radius: 22px;
+      padding: 26px;
+    }
+
+    .case-card h2 {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 1.7rem;
+      letter-spacing: 0.04em;
+      color: var(--green-10);
+      margin-bottom: 8px;
+    }
+
+    .case-steps {
+      background: var(--black);
+      color: var(--offwhite);
+      border-radius: 26px;
+      padding: 34px;
+      margin-bottom: 34px;
+    }
+
+    .case-steps h2 {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 2rem;
+      color: var(--green-30);
+      margin-bottom: 18px;
+      letter-spacing: 0.05em;
+    }
+
+    .case-steps ul {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+    }
+
+    .case-steps li {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .case-steps li span {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 1.4rem;
+      color: var(--cream-60);
+    }
+
+    .case-result-banner {
+      border-radius: 24px;
+      padding: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .case-result-banner h3 {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 1.7rem;
+      color: var(--green-10);
+      margin-bottom: 4px;
+    }
+
+    /* Animaciones suaves de View Transitions API */
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation-duration: 0.42s;
+      animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* =====================================================================
+       12. RESPONSIVE COMPLETO (TABLET Y MÓVIL)
+    ===================================================================== */
+    @media (max-width: 960px) {
       .hero-section {
-        padding: 90px 5vw 0;
+        padding: 86px 5vw 0;
         min-height: auto;
       }
 
@@ -1178,25 +1319,34 @@
       }
 
       .hero-left {
-        padding-bottom: 10px;
+        padding-bottom: 8px;
       }
 
-      .portrait-aura-card {
+      .portrait-frame {
         width: 100%;
         max-width: 440px;
         aspect-ratio: 4 / 4.35;
       }
 
+      .manifesto-black {
+        padding: 96px 6vw;
+        min-height: auto;
+      }
+
       .ig-profile-header {
         grid-template-columns: 1fr;
-        text-align: left;
-        padding: 22px;
         gap: 16px;
+        padding: 22px;
+      }
+
+      .ig-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
       }
 
       .about-panoramic {
-        min-height: auto;
         padding: 72px 5vw;
+        min-height: auto;
         justify-content: center;
       }
 
@@ -1204,13 +1354,26 @@
         padding: 28px 22px;
       }
 
-      .about-highlights {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 8px;
+      .orbit-ring {
+        width: 210px;
+        height: 68px;
+      }
+
+      .orbit-item {
+        font-size: 1.3rem;
+      }
+
+      .results-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .case-meta-strip,
+      .case-two-col {
+        grid-template-columns: 1fr;
       }
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 580px) {
       .top-capsule {
         top: 12px;
         padding: 4px;
@@ -1223,30 +1386,11 @@
         padding: 7px 12px;
       }
 
-      .hero-first {
-        font-size: clamp(4.8rem, 22vw, 6.4rem);
-      }
-
-      .hero-last {
-        font-size: clamp(2.8rem, 13.5vw, 3.8rem);
-      }
-
-      .hero-cta-group {
-        width: 100%;
-      }
-
-      .btn-street {
-        flex: 1;
-        justify-content: center;
-        padding: 12px 18px;
-        font-size: 1.15rem;
-      }
-
       .ig-grid {
         grid-template-columns: 1fr;
       }
 
-      .results-cards {
+      .results-grid {
         grid-template-columns: 1fr;
       }
 
@@ -1254,12 +1398,18 @@
         grid-template-columns: 1fr 1fr;
       }
 
-      .orbit-viewport {
-        height: 120px;
+      .case-wrap {
+        padding-top: 28px;
       }
 
+      .case-steps {
+        padding: 24px 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
       .orbit-ring {
-        transform: scale(0.75);
+        animation: none;
       }
     }
   </style>
@@ -1268,25 +1418,23 @@
   <div class="scroll-bar" id="scrollBar"></div>
   <div class="street-grain" aria-hidden="true"></div>
 
-  <!-- 1. ENTRADA CON SHUTTER (SIN @ DE INSTAGRAM) -->
-  <div class="shutter" id="shutterLoader" aria-hidden="true">
-    <div class="shutter-panel shutter-top">
-      <span class="shutter-tag">JAEL SANDOVAL</span>
-      <span class="shutter-num" id="shutterCount">00%</span>
+  <!-- 1. TRANSICIÓN DOORS — PRELOADER -->
+  <div class="doors-loader" id="doorsLoader" aria-hidden="true">
+    <div class="door-panel door-left">
+      <span class="door-label">JAEL SANDOVAL</span>
+      <span class="door-label">CDMX ⇄ CANADA</span>
     </div>
-    <div class="shutter-panel shutter-bottom">
-      <span class="shutter-tag">GRAPHIC DESIGN &amp; TOURISM MARKETING</span>
-      <span class="shutter-tag">CDMX ⇄ CANADA</span>
+    <div class="door-panel door-right">
+      <span class="door-label">PORTFOLIO 2026</span>
+      <span class="door-count" id="doorCount">00%</span>
     </div>
   </div>
 
-  <!-- 2. CURSOR MINIMALISTA (SOLO EN EL FEED) -->
-  <div class="cursor-pill" id="cursorPill" aria-hidden="true">
-    <span id="cursorText">OPEN ↗</span>
-  </div>
+  <!-- 2. CURSOR MINIMALISTA SOLO PARA PROYECTOS -->
+  <div class="feed-cursor" id="feedCursor" aria-hidden="true">OPEN CASE ↗</div>
 
-  <!-- 3. MINI CÁPSULA LIQUID GLASS -->
-  <nav class="top-capsule">
+  <!-- 3. CÁPSULA SUPERIOR LIQUID GLASS -->
+  <nav class="top-capsule liquid-glass-dark">
     <button type="button" class="menu-trigger" id="menuBtn">
       <span class="menu-dot"></span>
       <span data-i18n="navMenu">Menu</span>
@@ -1298,72 +1446,66 @@
     </a>
   </nav>
 
-  <div class="menu-dropdown" id="menuDropdown">
+  <div class="menu-dropdown liquid-glass-dark" id="menuDropdown">
     <a href="#home" data-i18n="mHero">HOME</a>
-    <a href="#feed" data-i18n="mFeed">PROJECTS</a>
+    <a href="#projects" data-i18n="mProjects">PROJECTS</a>
     <a href="#about" data-i18n="mAbout">ABOUT</a>
-    <a href="#results" data-i18n="mRes">DESTINATIONS</a>
+    <a href="#results" data-i18n="mResults">RESULTS</a>
   </div>
 
-  <!-- =========================================================
-       4. HERO: JAEL (BEBAS NEUE) + SANDOVAL (SEDGWICK AVE DISPLAY)
-  ========================================================= -->
+  <!-- =====================================================================
+       4. HERO — JAEL (BEBAS NEUE) + SANDOVAL (SEDGWICK AVE DISPLAY)
+  ===================================================================== -->
   <section id="home" class="hero-section">
     <div class="hero-grid">
-      <div class="hero-left video-scene">
-        <div class="hero-name-stack" aria-label="JAEL SANDOVAL">
-          <h1 class="hero-first">JAEL</h1>
+      <div class="hero-left">
+        <h1 class="hero-display-name" aria-label="JAEL SANDOVAL">
+          <span class="hero-first">JAEL</span>
           <span class="hero-last">SANDOVAL</span>
-        </div>
+        </h1>
 
-        <div class="hero-role-glass">
+        <div class="hero-role-pill liquid-glass-light">
           <i></i>
-          <span data-i18n="heroRole">GRAPHIC DESIGNER · TOURISM MARKETING &amp; ART DIRECTION</span>
+          <span data-i18n="heroRole">GRAPHIC DESIGNER · ART DIRECTION &amp; TOURISM</span>
         </div>
 
         <p class="hero-short-bio" data-i18n="heroBio">
-          Street-minimalist eye, clean execution, and campaigns connecting real destinations—British Columbia, Whistler, Montréal, and Reno Tahoe—with travelers and trade partners.
+          Distinct visual identity, clean execution, and destination campaigns connecting British Columbia, Whistler, Montréal, and Reno Tahoe with travelers and trade partners.
         </p>
 
         <div class="hero-cta-group">
-          <a href="#feed" class="btn-street" data-i18n="heroBtn1">VIEW PROJECTS ↓</a>
-          <a href="https://linkedin.com/in/jaelsandoval" target="_blank" rel="noopener" class="btn-street is-glass-btn">LINKEDIN ↗</a>
+          <a href="#projects" class="btn-street" data-i18n="heroBtn1">VIEW PROJECTS ↓</a>
+          <a href="https://linkedin.com/in/jaelsandoval" target="_blank" rel="noopener" class="btn-street is-glass liquid-glass-light">LINKEDIN ↗</a>
         </div>
       </div>
 
-      <div class="hero-visual-col video-scene">
-        <div class="portrait-aura-card">
+      <div class="hero-visual-col">
+        <div class="portrait-frame">
           <img src="jael-retrato.webp?v=7" alt="Jael Sandoval" />
-          <div class="aura-bottom-glow"></div>
+          <div class="aura-green-wash"></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- TRANSICIÓN FLUIDA DE VIDEO -->
-  <div class="cinema-dissolve dissolve-cream-to-black" aria-hidden="true"></div>
-
-  <!-- =========================================================
-       5. MANIFIESTO EN NEGRO (ILUMINACIÓN AL SCROLL)
-  ========================================================= -->
-  <section class="manifesto-black">
-    <div class="manifesto-box video-scene">
+  <!-- =====================================================================
+       5. TRANSICIÓN "CLIP WIPE" + "TRANSITION AS SCROLL" — MANIFIESTO NEGRO
+  ===================================================================== -->
+  <section class="manifesto-black" id="manifestoSection">
+    <div class="manifesto-box">
       <p class="manifesto-text" id="manifestoText"></p>
     </div>
   </section>
 
-  <!-- TRANSICIÓN FLUIDA DE VIDEO -->
-  <div class="cinema-dissolve dissolve-black-to-offwhite" aria-hidden="true"></div>
-
-  <!-- =========================================================
-       6. FEED INTERACTIVO DE PROYECTOS (IG #1 DE 2 EN TODO EL SITIO)
-  ========================================================= -->
-  <section id="feed" class="ig-feed-section">
-    <div class="ig-container video-scene">
-
-      <header class="ig-profile-header">
+  <!-- =====================================================================
+       6. TRANSICIÓN "IRIS" — FEED INTERACTIVO DE PROYECTOS (LIQUID GLASS)
+  ===================================================================== -->
+  <section id="projects" class="feed-section">
+    <div class="feed-container">
+      <!-- Cabecera de perfil (Aparición #1 de @the_burning_wheels) -->
+      <header class="ig-profile-header liquid-glass-light">
         <div class="ig-story-ring">
-          <img src="jael-retrato.webp?v=7" alt="Jael Sandoval" />
+          <img src="jael-retrato.webp?v=7" alt="@the_burning_wheels" />
         </div>
 
         <div>
@@ -1377,7 +1519,7 @@
             <span><strong>+153.8%</strong> <span data-i18n="igConv">Meta conversations</span></span>
           </div>
           <p class="ig-bio-copy" data-i18n="igBio">
-            Curated feed of real tourism campaigns, collector print, and Webflow systems. Click any post to open the full project breakdown in a new tab.
+            Jael Sandoval · Graphic designer &amp; acting marketing lead in tourism. Click any post to explore the full case study with smooth view transitions.
           </p>
         </div>
 
@@ -1385,36 +1527,33 @@
       </header>
 
       <div class="ig-tabs-bar">
-        <div class="ig-filter-group">
+        <div class="ig-filter-group liquid-glass-light">
           <button type="button" class="ig-tab is-active" data-filter="all" data-i18n="fAll">ALL (06)</button>
           <button type="button" class="ig-tab" data-filter="print">PRINT</button>
           <button type="button" class="ig-tab" data-filter="coop">CO-OP &amp; ADS</button>
           <button type="button" class="ig-tab" data-filter="web">WEB &amp; UX</button>
         </div>
-        <span class="ig-hint-note" data-i18n="igHint">▶ Frames cycle automatically · Click opens full case in new tab</span>
+        <span class="ig-hint-note" data-i18n="igHint">▶ Frames loop live · Click opens full case study</span>
       </div>
 
       <div class="ig-grid" id="igGrid"></div>
     </div>
   </section>
 
-  <!-- TRANSICIÓN FLUIDA DE VIDEO -->
-  <div class="cinema-dissolve dissolve-offwhite-to-black" aria-hidden="true"></div>
-
-  <!-- =========================================================
-       7. SOBRE MÍ PANORÁMICO (LIQUID GLASS OSCURO)
-  ========================================================= -->
+  <!-- =====================================================================
+       7. TRANSICIÓN "EXPAND & FADE" — SOBRE MÍ PANORÁMICO (LIQUID GLASS)
+  ===================================================================== -->
   <section id="about" class="about-panoramic">
-    <img class="about-bg-photo" src="jael-famtrip.webp?v=7" alt="Jael Sandoval in Reno Tahoe" />
+    <img class="about-bg-photo" id="aboutBgPhoto" src="jael-famtrip.webp?v=7" alt="Jael Sandoval in Reno Tahoe" />
     <div class="about-scrim"></div>
 
-    <div class="about-glass-card video-scene">
+    <div class="about-glass-card liquid-glass-dark" id="aboutGlassCard">
       <h2 class="about-heading" data-i18n="aboutTitle">ABOUT ME</h2>
       <p data-i18n="aboutP1">
         I’m Jael Gibran Sandoval Sánchez—a Mexico City graphic designer blending streetstyle minimalism with hands-on leadership across international tourism campaigns.
       </p>
       <p data-i18n="aboutP2">
-        In mid-October 2026 I stepped up as acting marketing lead at Viajes de Gala during peak winter season—coordinating two interns, managing partner approvals across Canada &amp; the U.S., reorganizing 45,000+ files into a 10-folder OS, and representing the brand on location in Reno Tahoe.
+        In mid-October 2026 I stepped up as acting marketing lead at Viajes de Gala during peak winter season—coordinating interns, clearing approvals across Canada &amp; the U.S., reorganizing 45,000+ files into a 10-folder OS, and representing the brand on location in Reno Tahoe.
       </p>
 
       <div class="about-highlights">
@@ -1432,90 +1571,135 @@
         </div>
       </div>
 
-      <div class="about-social-pills">
+      <div class="about-links-row">
         <a href="https://linkedin.com/in/jaelsandoval" target="_blank" rel="noopener">LINKEDIN ↗</a>
         <a href="mailto:jael.sandoval@hotmail.com">JAEL.SANDOVAL@HOTMAIL.COM</a>
       </div>
     </div>
   </section>
 
-  <!-- TRANSICIÓN FLUIDA DE VIDEO -->
-  <div class="cinema-dissolve dissolve-black-to-cream" aria-hidden="true"></div>
-
-  <!-- =========================================================
-       8. DESTINOS (ÓRBITA 3D) & RESULTADOS LIQUID GLASS
-  ========================================================= -->
-  <section id="results" class="partners-results-section">
-    <div class="pr-container video-scene">
+  <!-- =====================================================================
+       8. TRANSICIÓN "FADE + EXPAND" — ÓRBITA 3D & RESULTADOS (LIQUID GLASS)
+  ===================================================================== -->
+  <section id="results" class="partners-section">
+    <div class="pr-container">
       <h2 class="pr-title" data-i18n="prTitle">DESTINATIONS &amp; VERIFIED RESULTS</h2>
       <p class="pr-sub" data-i18n="prSub">
-        Co-op work approved under official North American brand guidelines with measurable gains across conversations, ad efficiency, and print production.
+        Co-op campaigns approved under official North American brand guidelines with measurable impact across conversations, ad efficiency, and print production.
       </p>
 
-      <div class="orbit-viewport" aria-label="Destination partners">
+      <div class="orbit-viewport" aria-label="Destinations and partners">
         <div class="orbit-ring">
-          <div class="orbit-item" style="transform: rotateY(0deg) translateZ(275px);">DESTINATION BC</div>
-          <div class="orbit-item" style="transform: rotateY(60deg) translateZ(275px);">TOURISM WHISTLER</div>
-          <div class="orbit-item" style="transform: rotateY(120deg) translateZ(275px);">TOURISME MONTRÉAL</div>
-          <div class="orbit-item" style="transform: rotateY(180deg) translateZ(275px);">RENO TAHOE</div>
-          <div class="orbit-item" style="transform: rotateY(240deg) translateZ(275px);">VG TOURS · 50 YRS</div>
-          <div class="orbit-item" style="transform: rotateY(300deg) translateZ(275px);">ITB AMÉRICAS 2026</div>
+          <div class="orbit-item" style="transform: rotateY(0deg) translateZ(290px);">DESTINATION BC</div>
+          <div class="orbit-item" style="transform: rotateY(60deg) translateZ(290px);">TOURISM WHISTLER</div>
+          <div class="orbit-item" style="transform: rotateY(120deg) translateZ(290px);">TOURISME MONTRÉAL</div>
+          <div class="orbit-item" style="transform: rotateY(180deg) translateZ(290px);">RENO TAHOE</div>
+          <div class="orbit-item" style="transform: rotateY(240deg) translateZ(290px);">VG TOURS · 50 YRS</div>
+          <div class="orbit-item" style="transform: rotateY(300deg) translateZ(290px);">ITB AMÉRICAS 2026</div>
         </div>
       </div>
 
-      <div class="results-cards">
-        <article class="res-box">
+      <div class="results-grid">
+        <article class="res-glass-card liquid-glass-light">
           <span class="res-big">150 BOOKS</span>
           <p data-i18n="r1">50th Anniversary hardcover edition designed and print-coordinated for international partners.</p>
         </article>
-        <article class="res-box">
+        <article class="res-glass-card liquid-glass-light">
           <span class="res-big">+153.8%</span>
           <p data-i18n="r2">Meta Ads conversation growth (165 conversations &amp; 33 leads in Oct–Dec 2026).</p>
         </article>
-        <article class="res-box">
+        <article class="res-glass-card liquid-glass-light">
           <span class="res-big">$36.51 MXN</span>
-          <p data-i18n="r3">Reno Tahoe cost/conversation cut down from MXN $84.46, plus MXN $25.84 in Montréal.</p>
+          <p data-i18n="r3">Reno Tahoe cost/conversation reduced from MXN $84.46, plus MXN $25.84 in Montréal.</p>
         </article>
-        <article class="res-box">
+        <article class="res-glass-card liquid-glass-light">
           <span class="res-big">45,000+</span>
-          <p data-i18n="r4">Shared marketing files structured into a clean 10-folder operating system.</p>
+          <p data-i18n="r4">Shared marketing files organized into a clean 10-folder operating system.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- TRANSICIÓN FLUIDA DE VIDEO -->
-  <div class="cinema-dissolve dissolve-cream-to-black-end" aria-hidden="true"></div>
-
-  <!-- =========================================================
-       9. FOOTER (IG #2 DE 2 DISCRETO)
-  ========================================================= -->
+  <!-- =====================================================================
+       9. FOOTER
+  ===================================================================== -->
   <footer id="contact" class="street-footer">
-    <div class="footer-wrap video-scene">
+    <div class="footer-wrap">
       <h2 class="footer-display" id="footerTitle">LET’S MAKE IT <span>UNFORGETTABLE.</span></h2>
       <p class="footer-sub" data-i18n="footSub">
-        Open to creative teams, destination marketers, and agencies across Canada and Mexico. If you value distinct visual identity backed by real operational ownership, let’s talk.
+        Open to creative teams, destination marketers, and agencies across Canada and Mexico. If you value distinct visual aura backed by real operational ownership, let’s talk.
       </p>
 
       <div class="footer-btns">
         <button type="button" class="btn-street" id="copyEmailBtn">
           COPY EMAIL — JAEL.SANDOVAL@HOTMAIL.COM
         </button>
-        <a href="https://wa.me/525568855125" target="_blank" rel="noopener" class="btn-street is-glass-btn" style="background:rgba(255,255,255,0.08); color:var(--cream-60); border-color:rgba(255,255,255,0.22);">
+        <a href="https://wa.me/525568855125" target="_blank" rel="noopener" class="btn-street" style="background:transparent; border:1.5px solid var(--cream-60); color:var(--cream-60); box-shadow:none;">
           WHATSAPP / +52 55 6885 5125 ↗
         </a>
-        <a href="https://www.instagram.com/the_burning_wheels/" target="_blank" rel="noopener" class="btn-street is-glass-btn" style="background:rgba(255,255,255,0.06); color:var(--green-30); border-color:rgba(118,196,87,0.4);">
-          INSTAGRAM ↗
+        <a href="https://linkedin.com/in/jaelsandoval" target="_blank" rel="noopener" class="btn-street" style="background:transparent; border:1.5px solid var(--green-30); color:var(--green-30); box-shadow:none;">
+          LINKEDIN ↗
         </a>
       </div>
 
       <div class="footer-credits-row">
         <span>JAEL GIBRAN SANDOVAL SÁNCHEZ · CDMX ⇄ CANADA</span>
-        <span data-i18n="footSafe">Creative direction &amp; graphic design portfolio (confidential tariffs omitted).</span>
+        <!-- Aparición #2 y discreta de @the_burning_wheels -->
+        <span>IG: <a href="https://www.instagram.com/the_burning_wheels/" target="_blank" rel="noopener">@the_burning_wheels</a></span>
       </div>
     </div>
   </footer>
 
+  <!-- =====================================================================
+       10. VISTA DE CASO DE ESTUDIO CON VIEW TRANSITION API NATIVA
+  ===================================================================== -->
+  <div class="case-view" id="caseView" role="dialog" aria-modal="true" aria-hidden="true">
+    <header class="case-topbar">
+      <button type="button" class="case-back-btn" id="caseBackBtn" data-i18n="backBtn">← BACK TO PROJECTS</button>
+      <span class="case-brand">JAEL SANDOVAL</span>
+      <a href="mailto:jael.sandoval@hotmail.com" class="case-back-btn" style="background:rgba(255,255,255,0.14); text-decoration:none;">CONTACT →</a>
+    </header>
+
+    <main class="case-wrap">
+      <span class="case-badge" id="cvBadge"></span>
+      <h1 class="case-title" id="cvTitle"></h1>
+      <p class="case-intro" id="cvIntro"></p>
+
+      <section class="case-meta-strip liquid-glass-light">
+        <div><small id="cvRoleLbl">ROLE</small><strong id="cvRole"></strong></div>
+        <div><small id="cvYearLbl">YEAR / SCOPE</small><strong id="cvYear"></strong></div>
+        <div><small id="cvStackLbl">STACK</small><strong id="cvStack"></strong></div>
+      </section>
+
+      <section class="case-gallery" id="cvGallery"></section>
+
+      <section class="case-two-col">
+        <article class="case-card liquid-glass-light">
+          <h2 id="cvChLbl">THE CHALLENGE</h2>
+          <p id="cvChallenge"></p>
+        </article>
+        <article class="case-card liquid-glass-light">
+          <h2 id="cvSolLbl">CREATIVE DIRECTION</h2>
+          <p id="cvSolution"></p>
+        </article>
+      </section>
+
+      <section class="case-steps">
+        <h2 id="cvProcLbl">STEP-BY-STEP EXECUTION</h2>
+        <ul id="cvSteps"></ul>
+      </section>
+
+      <section class="case-result-banner liquid-glass-light">
+        <div style="max-width:65ch;">
+          <h3 id="cvResLbl">VERIFIED OUTCOME</h3>
+          <p><strong id="cvResults"></strong></p>
+        </div>
+        <a class="case-back-btn" style="text-decoration:none;" href="mailto:jael.sandoval@hotmail.com">JAEL.SANDOVAL@HOTMAIL.COM →</a>
+      </section>
+    </main>
+  </div>
+
+  <!-- GSAP + ScrollTrigger -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 
@@ -1524,7 +1708,7 @@
 
     const PROJECTS = [
       {
-        id: "pasaporte-invierno-50",
+        id: "winter-passport-50",
         cat: "print",
         badge: "PRINT · 150 COPIES",
         frames: [
@@ -1553,7 +1737,7 @@
         es: {
           title: "LIBRO 50 AÑOS — EL PASAPORTE DE INVIERNO",
           short: "Dirección editorial pasta dura y producción impresa de 150 ejemplares de colección.",
-          openLabel: "ABRIR CASO COMPLETO ↗",
+          openLabel: "VER CASO COMPLETO ↗",
           role: "DISEÑADOR PRINCIPAL & COORDINADOR DE PRODUCCIÓN IMPRESA",
           year: "2026 · EDICIÓN LIMITADA (150 EJEMPLARES)",
           tools: "ADOBE INDESIGN · ILLUSTRATOR · PHOTOSHOP · PREPRENSA",
@@ -1600,7 +1784,7 @@
         es: {
           title: "CAMPAÑAS CO-OP NORTEAMÉRICA & META ADS",
           short: "Whistler Pride, Bonjour Montréal, Reno Tahoe y Destination BC: +153.8% conversaciones.",
-          openLabel: "ABRIR CASO COMPLETO ↗",
+          openLabel: "VER CASO COMPLETO ↗",
           role: "LÍDER INTERINO DE MARKETING & DIRECCIÓN DE ARTE",
           year: "2025–2026 · CANADÁ & ESTADOS UNIDOS",
           tools: "META ADS · ADOBE SUITE · CO-OP BRAND BOOKS · SOCIAL SYSTEMS",
@@ -1646,7 +1830,7 @@
         es: {
           title: "CATÁLOGO DIGITAL VG & LANDING BC POWDER SNOW",
           short: "Arquitectura UX/UI en Figma y páginas interactivas en Webflow para B2C, B2B y British Columbia.",
-          openLabel: "ABRIR CASO COMPLETO ↗",
+          openLabel: "VER CASO COMPLETO ↗",
           role: "DISEÑO UX/UI EN FIGMA & GESTIÓN WEBFLOW",
           year: "2026 · PLATAFORMA DIGITAL B2C / B2B",
           tools: "FIGMA ADVANCED · WEBFLOW · RESPONSIVE UI · DESIGN SYSTEMS",
@@ -1692,7 +1876,7 @@
         es: {
           title: "BC WINTER EXPERIENCE — INVITACIONES RSVP CON FOLIO",
           short: "Experiencia móvil exclusiva con validación de folio nominal para encuentros BC en León y Mérida.",
-          openLabel: "ABRIR CASO COMPLETO ↗",
+          openLabel: "VER CASO COMPLETO ↗",
           role: "DISEÑADOR UX/UI & MATERIALES DE EVENTOS TRADE",
           year: "2026–2027 · LEÓN, MÉRIDA & ITB AMÉRICAS",
           tools: "WEBFLOW · MOBILE UX · FOLIO VALIDATION · EVENT DESIGN",
@@ -1709,7 +1893,7 @@
         }
       },
       {
-        id: "mailing-50-anios",
+        id: "mailing-50-years",
         cat: "coop",
         badge: "HTML EMAIL · MAILJET",
         frames: [
@@ -1738,7 +1922,7 @@
         es: {
           title: "MAILING 50 AÑOS — FELICES FIESTAS (1976–2026)",
           short: "Dirección de arte invernal nocturna y maquetación responsive en Mailjet y HTML/CSS.",
-          openLabel: "ABRIR CASO COMPLETO ↗",
+          openLabel: "VER CASO COMPLETO ↗",
           role: "DIRECCIÓN VISUAL & PRODUCCIÓN EMAIL MARKETING",
           year: "2026 · CAMPAÑA CONMEMORATIVA MULTIDISPOSITIVO",
           tools: "MAILJET · HTML / CSS EMAIL · RESPONSIVE TESTING",
@@ -1748,7 +1932,7 @@
           steps: [
             "Curaduría visual y composición nocturna coronada por el emblema de 50 años.",
             "Jerarquía tipográfica centrada de lectura inmediata sin necesidad de hacer zoom en celular.",
-            "Construcción y pruebas reales en clientes de escritorio y móvil para asegurar contraste.",
+            "Construcción y pruebas reales (`[TEST]`) en clientes de escritorio y móvil para asegurar contraste.",
             "Integración dentro del sistema anual de mailings institucionales y de destinos en Mailjet."
           ],
           results: "Paridad visual exacta entre monitor y móvil, cerrando el año del 50 aniversario con identidad y calidez."
@@ -1784,7 +1968,7 @@
         es: {
           title: "RENO TAHOE FAM TRIP & SISTEMA OPERATIVO 45K+",
           short: "Representación en destino + reorganización de +45,000 archivos de marketing en 10 carpetas.",
-          openLabel: "ABRIR CASO COMPLETO ↗",
+          openLabel: "VER CASO COMPLETO ↗",
           role: "LÍDER INTERINO DE ÁREA · OPERACIONES & CAMPO",
           year: "2026 · RENO TAHOE & CIUDAD DE MÉXICO",
           tools: "CONTENT OPERATIONS · AI-READY ARCHIVE · FAM TRIPS · TEAM LEAD",
@@ -1805,9 +1989,9 @@
     const UI_COPY = {
       en: {
         navMenu: "Menu", navContact: "Contact",
-        mHero: "HOME", mFeed: "PROJECTS", mAbout: "ABOUT", mRes: "DESTINATIONS",
-        heroRole: "GRAPHIC DESIGNER · TOURISM MARKETING & ART DIRECTION",
-        heroBio: "Street-minimalist eye, clean execution, and campaigns connecting real destinations—British Columbia, Whistler, Montréal, and Reno Tahoe—with travelers and trade partners.",
+        mHero: "HOME", mProjects: "PROJECTS", mAbout: "ABOUT", mResults: "RESULTS",
+        heroRole: "GRAPHIC DESIGNER · ART DIRECTION & TOURISM",
+        heroBio: "Distinct visual identity, clean execution, and destination campaigns connecting British Columbia, Whistler, Montréal, and Reno Tahoe with travelers and trade partners.",
         heroBtn1: "VIEW PROJECTS ↓",
         manifesto: [
           { t: "I", g: false }, { t: "DON’T", g: false }, { t: "SHIP", g: false }, { t: "GENERIC", g: false }, { t: "TEMPLATES.", g: true },
@@ -1817,31 +2001,33 @@
           { t: "HITS", g: false }, { t: "DIFFERENT.", g: true }
         ],
         igPosts: "key projects", igBooks: "printed books", igConv: "Meta conversations",
-        igBio: "Curated feed of real tourism campaigns, collector print, and Webflow systems. Click any post to open the full project breakdown in a new tab.",
+        igBio: "Jael Sandoval · Graphic designer & acting marketing lead in tourism. Click any post to explore the full case study with smooth view transitions.",
         igBtn: "INSTAGRAM ↗",
         fAll: "ALL (06)",
-        igHint: "▶ Frames cycle automatically · Click opens full case in new tab",
+        igHint: "▶ Frames loop live · Click opens full case study",
         aboutTitle: "ABOUT ME",
         aboutP1: "I’m Jael Gibran Sandoval Sánchez—a Mexico City graphic designer blending streetstyle minimalism with hands-on leadership across international tourism campaigns.",
-        aboutP2: "In mid-October 2026 I stepped up as acting marketing lead at Viajes de Gala during peak winter season—coordinating two interns, managing partner approvals across Canada & the U.S., reorganizing 45,000+ files into a 10-folder OS, and representing the brand on location in Reno Tahoe.",
+        aboutP2: "In mid-October 2026 I stepped up as acting marketing lead at Viajes de Gala during peak winter season—coordinating interns, clearing approvals across Canada & the U.S., reorganizing 45,000+ files into a 10-folder OS, and representing the brand on location in Reno Tahoe.",
         hl1: "International Tourism", hl2: "Native ES · Working EN", hl3: "Academic Exchange",
         prTitle: "DESTINATIONS & VERIFIED RESULTS",
-        prSub: "Co-op work approved under official North American brand guidelines with measurable gains across conversations, ad efficiency, and print production.",
+        prSub: "Co-op campaigns approved under official North American brand guidelines with measurable impact across conversations, ad efficiency, and print production.",
         r1: "50th Anniversary hardcover edition designed and print-coordinated for international partners.",
         r2: "Meta Ads conversation growth (165 conversations & 33 leads in Oct–Dec 2026).",
-        r3: "Reno Tahoe cost/conversation cut down from MXN $84.46, plus MXN $25.84 in Montréal.",
-        r4: "Shared marketing files structured into a clean 10-folder operating system.",
+        r3: "Reno Tahoe cost/conversation reduced from MXN $84.46, plus MXN $25.84 in Montréal.",
+        r4: "Shared marketing files organized into a clean 10-folder operating system.",
         footTitleHtml: "LET’S MAKE IT <span>UNFORGETTABLE.</span>",
-        footSub: "Open to creative teams, destination marketers, and agencies across Canada and Mexico. If you value distinct visual identity backed by real operational ownership, let’s talk.",
+        footSub: "Open to creative teams, destination marketers, and agencies across Canada and Mexico. If you value distinct visual aura backed by real operational ownership, let’s talk.",
         copyDefault: "COPY EMAIL — JAEL.SANDOVAL@HOTMAIL.COM",
         copyDone: "EMAIL COPIED! TALK SOON ✦",
-        footSafe: "Creative direction & graphic design portfolio (confidential tariffs omitted)."
+        backBtn: "← BACK TO PROJECTS",
+        roleLbl: "ROLE", yearLbl: "YEAR / SCOPE", stackLbl: "STACK",
+        chLbl: "THE CHALLENGE", solLbl: "CREATIVE DIRECTION", procLbl: "STEP-BY-STEP EXECUTION", resLbl: "VERIFIED OUTCOME"
       },
       es: {
         navMenu: "Menú", navContact: "Contacto",
-        mHero: "INICIO", mFeed: "PROYECTOS", mAbout: "SOBRE MÍ", mRes: "DESTINOS",
-        heroRole: "DISEÑADOR GRÁFICO · MARKETING TURÍSTICO & DIRECCIÓN DE ARTE",
-        heroBio: "Estilo propio, ejecución limpia y campañas que conectan destinos reales —British Columbia, Whistler, Montréal y Reno Tahoe— con viajeros y agencias.",
+        mHero: "INICIO", mProjects: "PROYECTOS", mAbout: "SOBRE MÍ", mResults: "RESULTADOS",
+        heroRole: "DISEÑADOR GRÁFICO · DIRECCIÓN DE ARTE & TURISMO",
+        heroBio: "Identidad visual propia, ejecución limpia y campañas que conectan destinos reales —British Columbia, Whistler, Montréal y Reno Tahoe— con viajeros y agencias.",
         heroBtn1: "VER PROYECTOS ↓",
         manifesto: [
           { t: "NO", g: false }, { t: "DISEÑO", g: false }, { t: "PLANTILLAS", g: false }, { t: "GENÉRICAS.", g: true },
@@ -1851,10 +2037,10 @@
           { t: "MARCA", g: false }, { t: "SE", g: false }, { t: "SIENTA", g: false }, { t: "REAL.", g: true }
         ],
         igPosts: "proyectos clave", igBooks: "libros impresos", igConv: "conversaciones Meta",
-        igBio: "Feed curado con campañas turísticas reales, impresos de colección y sistemas en Webflow. Toca cualquier post para abrir el desglose completo en una pestaña nueva.",
+        igBio: "Jael Sandoval · Diseñador gráfico y líder interino de marketing turístico. Haz clic en cualquier post para explorar el caso completo con transición fluida.",
         igBtn: "INSTAGRAM ↗",
         fAll: "TODO (06)",
-        igHint: "▶ Los fotogramas corren solos · Clic abre pestaña nueva con el caso completo",
+        igHint: "▶ Los fotogramas corren solos · Clic abre el caso completo",
         aboutTitle: "SOBRE MÍ",
         aboutP1: "Soy Jael Gibran Sandoval Sánchez, diseñador gráfico de CDMX con estética urbana, criterio minimalista y experiencia real liderando campañas internacionales de turismo.",
         aboutP2: "En octubre de 2026 tomé el liderazgo interino del área de marketing en Viajes de Gala en plena temporada invernal: coordiné practicantes, aprobaciones directas con Canadá y EE. UU., organicé +45,000 archivos en un sistema limpio de 10 carpetas y representé a la marca en campo en Reno Tahoe.",
@@ -1863,133 +2049,30 @@
         prSub: "Campañas aprobadas bajo lineamientos oficiales de Norteamérica con impacto medible en conversaciones, costos y producción física.",
         r1: "Edición pasta dura del 50 Aniversario diseñada y producida para partners internacionales.",
         r2: "Crecimiento en conversaciones de Meta Ads (165 conversaciones y 33 leads en oct–dic 2026).",
-        r3: "Reducción del costo por conversación en Reno Tahoe (bajando desde $84.46 MXN) y $25.84 en Montréal.",
+        r3: "Reducción del costo por conversación en Reno Tahoe (desde $84.46 MXN) y $25.84 en Montréal.",
         r4: "Archivos reorganizados en una arquitectura operativa de 10 carpetas para diseño e IA.",
         footTitleHtml: "HAGAMOS RUIDO <span>DEL BUENO.</span>",
         footSub: "Disponible para equipos creativos, destinos turísticos y marcas en México y Canadá. Si buscas diseño con identidad propia y orden real de trabajo, platiquemos.",
         copyDefault: "COPIAR CORREO — JAEL.SANDOVAL@HOTMAIL.COM",
         copyDone: "¡CORREO COPIADO! HABLEMOS ✦",
-        footSafe: "Portafolio de dirección creativa y diseño (datos tarifarios confidenciales omitidos)."
+        backBtn: "← VOLVER A PROYECTOS",
+        roleLbl: "ROL", yearLbl: "AÑO / ESCALA", stackLbl: "HERRAMIENTAS",
+        chLbl: "EL RETO", solLbl: "LA DECISIÓN CREATIVA", procLbl: "PROCESO PASO A PASO", resLbl: "IMPACTO REAL"
       }
     };
 
-    /* =========================================================
-       ABRE UNA PESTAÑA NUEVA CON EL CASO DE ESTUDIO COMPLETO
-    ========================================================= */
-    function openProjectInNewTab(project, lang) {
-      const d = project[lang];
-      const baseHref = window.location.href.split("#")[0].replace(/[^/]*$/, "");
-      const uniqueImgs = Array.from(new Set(project.frames.map((f) => f.src)));
-
-      const labels = lang === "es"
-        ? { back: "← VOLVER AL PORTAFOLIO", role: "ROL", year: "AÑO / ESCALA", stack: "HERRAMIENTAS", ch: "EL RETO", sol: "LA DECISIÓN CREATIVA", proc: "PROCESO PASO A PASO", res: "IMPACTO REAL" }
-        : { back: "← BACK TO PORTFOLIO", role: "ROLE", year: "YEAR / SCOPE", stack: "STACK", ch: "THE CHALLENGE", sol: "CREATIVE DIRECTION", proc: "STEP-BY-STEP EXECUTION", res: "VERIFIED OUTCOME" };
-
-      const galleryHtml = uniqueImgs.map((src) =>
-        `<figure class="shot"><img src="${baseHref}${src}?v=7" alt="${d.title}" /></figure>`
-      ).join("");
-
-      const stepsHtml = d.steps.map((s, idx) =>
-        `<li><span>0${idx + 1}</span><p>${s}</p></li>`
-      ).join("");
-
-      const tabHtml = `<!DOCTYPE html>
-<html lang="${lang}">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${d.title} — Jael Sandoval</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sedgwick+Ave+Display&display=swap" rel="stylesheet" />
-  <style>
-    :root { --cream:#FFF8CF; --off:#FAFAF5; --g30:#76C457; --g10:#2A7C13; --black:#0A0B0A; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { background:var(--off); color:var(--black); font-family:"Plus Jakarta Sans",sans-serif; line-height:1.6; padding-bottom:80px; }
-    .topbar { position:sticky; top:0; z-index:20; background:rgba(10,11,10,0.88); backdrop-filter:blur(18px); color:#fff; padding:14px 5vw; display:flex; justify-content:space-between; align-items:center; gap:12px; }
-    .back-btn { background:var(--g10); color:#fff; border:none; padding:8px 18px; border-radius:999px; font-family:"Bebas Neue",sans-serif; font-size:1.1rem; letter-spacing:0.08em; cursor:pointer; text-decoration:none; }
-    .back-btn:hover { background:var(--g30); color:var(--black); }
-    .brand { font-family:"Bebas Neue",sans-serif; font-size:1.5rem; letter-spacing:0.05em; color:var(--cream); }
-    .brand em { font-family:"Sedgwick Ave Display",cursive; font-style:normal; color:var(--g30); font-size:1.25rem; margin-left:4px; }
-    .wrap { max-width:1080px; margin:0 auto; padding:54px 5vw 0; }
-    .badge { display:inline-block; background:var(--black); color:var(--g30); font-family:"Bebas Neue",sans-serif; font-size:1.1rem; letter-spacing:0.08em; padding:5px 14px; border-radius:999px; margin-bottom:14px; }
-    h1 { font-family:"Bebas Neue",sans-serif; font-size:clamp(2.8rem,6.5vw,5.4rem); line-height:0.95; margin-bottom:18px; }
-    .intro { font-size:clamp(1.08rem,1.5vw,1.26rem); font-weight:500; max-width:68ch; color:#222521; margin-bottom:34px; }
-    .meta-strip { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; background:var(--cream); border:1.5px solid var(--black); border-radius:20px; padding:22px; box-shadow:6px 6px 0 var(--black); margin-bottom:44px; }
-    .meta-strip small { display:block; font-family:"Bebas Neue",sans-serif; font-size:1rem; letter-spacing:0.08em; color:var(--g10); }
-    .meta-strip strong { font-size:0.95rem; }
-    .gallery { display:grid; gap:20px; margin-bottom:48px; }
-    .shot { background:#0B2E40; border:1.5px solid var(--black); border-radius:22px; overflow:hidden; box-shadow:0 20px 45px rgba(0,0,0,0.12); }
-    .shot img { width:100%; max-height:620px; object-fit:contain; display:block; margin:0 auto; }
-    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-bottom:44px; }
-    .card { background:#fff; border:1.5px solid var(--black); border-radius:20px; padding:26px; }
-    .card h2 { font-family:"Bebas Neue",sans-serif; font-size:1.7rem; letter-spacing:0.04em; color:var(--g10); margin-bottom:8px; }
-    .steps-box { background:var(--black); color:var(--off); border-radius:24px; padding:34px; margin-bottom:36px; }
-    .steps-box h2 { font-family:"Bebas Neue",sans-serif; font-size:2rem; color:var(--g30); margin-bottom:18px; letter-spacing:0.05em; }
-    .steps-box ul { list-style:none; display:grid; gap:14px; }
-    .steps-box li { display:grid; grid-template-columns:42px 1fr; gap:12px; align-items:start; padding-bottom:12px; border-bottom:1px solid rgba(255,255,255,0.12); }
-    .steps-box li span { font-family:"Bebas Neue",sans-serif; font-size:1.4rem; color:var(--cream); }
-    .result-banner { background:var(--cream); border:2px solid var(--black); border-radius:22px; padding:28px; box-shadow:6px 6px 0 var(--g10); display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
-    .result-banner h3 { font-family:"Bebas Neue",sans-serif; font-size:1.7rem; color:var(--g10); }
-    @media(max-width:780px){ .meta-strip,.two-col{ grid-template-columns:1fr; } }
-  </style>
-</head>
-<body>
-  <header class="topbar">
-    <button class="back-btn" onclick="window.close(); setTimeout(()=>location.href='${baseHref}index.html#feed',150);">${labels.back}</button>
-    <span class="brand">JAEL <em>SANDOVAL</em></span>
-  </header>
-  <main class="wrap">
-    <span class="badge">${project.badge}</span>
-    <h1>${d.title}</h1>
-    <p class="intro">${d.intro}</p>
-
-    <section class="meta-strip">
-      <div><small>${labels.role}</small><strong>${d.role}</strong></div>
-      <div><small>${labels.year}</small><strong>${d.year}</strong></div>
-      <div><small>${labels.stack}</small><strong>${d.tools}</strong></div>
-    </section>
-
-    <section class="gallery">${galleryHtml}</section>
-
-    <section class="two-col">
-      <article class="card"><h2>${labels.ch}</h2><p>${d.challenge}</p></article>
-      <article class="card"><h2>${labels.sol}</h2><p>${d.solution}</p></article>
-    </section>
-
-    <section class="steps-box">
-      <h2>${labels.proc}</h2>
-      <ul>${stepsHtml}</ul>
-    </section>
-
-    <section class="result-banner">
-      <div style="max-width:65ch;">
-        <h3>${labels.res}</h3>
-        <p><strong>${d.results}</strong></p>
-      </div>
-      <a class="back-btn" href="mailto:${EMAIL}">JAEL.SANDOVAL@HOTMAIL.COM →</a>
-    </section>
-  </main>
-</body>
-</html>`;
-
-      const blob = new Blob([tabHtml], { type: "text/html;charset=utf-8" });
-      const blobUrl = URL.createObjectURL(blob);
-      window.open(blobUrl, "_blank");
-    }
-
     document.addEventListener("DOMContentLoaded", () => {
-      /* INICIO POR DEFECTO EN INGLÉS (EN) */
+      /* Arranca por defecto en INGLÉS */
       let lang = "en";
       let currentFilter = "all";
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const isDesktop = window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 961px)").matches;
       const frameTimers = [];
 
-      /* Failsafe preloader */
-      const loader = document.getElementById("shutterLoader");
-      const hideLoader = () => { if (loader) loader.style.display = "none"; };
-      setTimeout(hideLoader, 2200);
+      /* Failsafe del preloader Doors */
+      const doorsLoader = document.getElementById("doorsLoader");
+      const hideDoors = () => { if (doorsLoader) doorsLoader.style.display = "none"; };
+      setTimeout(hideDoors, 2300);
 
       /* Barra superior de lectura */
       const scrollBar = document.getElementById("scrollBar");
@@ -1998,7 +2081,7 @@
         if (max > 0) scrollBar.style.transform = `scaleX(${window.scrollY / max})`;
       }, { passive: true });
 
-      /* Menú cápsula desplegable */
+      /* Menú desplegable */
       const menuBtn = document.getElementById("menuBtn");
       const menuDropdown = document.getElementById("menuDropdown");
       menuBtn.addEventListener("click", (e) => {
@@ -2007,7 +2090,7 @@
       });
       document.addEventListener("click", () => menuDropdown.classList.remove("is-open"));
 
-      /* Render del Manifiesto */
+      /* Render del Manifiesto (Transition as scroll) */
       const renderManifesto = () => {
         const box = document.getElementById("manifestoText");
         box.innerHTML = "";
@@ -2022,8 +2105,8 @@
           const words = box.querySelectorAll(".m-word");
           ScrollTrigger.create({
             trigger: ".manifesto-black",
-            start: "top 74%",
-            end: "bottom 50%",
+            start: "top 72%",
+            end: "bottom 52%",
             scrub: true,
             onUpdate: (self) => {
               const litCount = Math.round(self.progress * words.length);
@@ -2045,7 +2128,6 @@
           const d = proj[lang];
           const card = document.createElement("article");
           card.className = "ig-post" + (currentFilter !== "all" && proj.cat !== currentFilter ? " is-filtered-out" : "");
-          card.setAttribute("data-feed-cursor", lang === "es" ? "ABRIR ↗" : "OPEN ↗");
 
           const barsHtml = proj.frames.map((_, i) => `<i class="${i === 0 ? "is-on" : ""}"></i>`).join("");
           const imgsHtml = proj.frames.map((f, i) =>
@@ -2064,7 +2146,7 @@
             <div class="ig-post-overlay">
               <h3 class="ig-post-title">${d.title}</h3>
               <p class="ig-post-caption">${d.short}</p>
-              <div class="ig-open-tab-row">
+              <div class="ig-open-row">
                 <span>${d.openLabel}</span>
                 <span>↗</span>
               </div>
@@ -2086,25 +2168,100 @@
           };
 
           if (!reduceMotion && imgs.length > 1) {
-            let baseInterval = setInterval(stepFrame, 1500 + pIndex * 180);
-            frameTimers.push(baseInterval);
+            let timer = setInterval(stepFrame, 1450 + pIndex * 180);
+            frameTimers.push(timer);
 
             card.addEventListener("mouseenter", () => {
-              clearInterval(baseInterval);
-              baseInterval = setInterval(stepFrame, 600);
-              frameTimers.push(baseInterval);
+              clearInterval(timer);
+              timer = setInterval(stepFrame, 560);
+              frameTimers.push(timer);
             });
             card.addEventListener("mouseleave", () => {
-              clearInterval(baseInterval);
-              baseInterval = setInterval(stepFrame, 1500 + pIndex * 180);
-              frameTimers.push(baseInterval);
+              clearInterval(timer);
+              timer = setInterval(stepFrame, 1450 + pIndex * 180);
+              frameTimers.push(timer);
             });
           }
 
-          card.addEventListener("click", () => openProjectInNewTab(proj, lang));
+          /* Abrir caso con View Transition API nativa */
+          card.addEventListener("click", () => openCaseWithViewTransition(proj));
           grid.appendChild(card);
         });
       };
+
+      /* =====================================================================
+         VIEW TRANSITION API — ABRE Y CIERRA EL PROYECTO CON MORPHING NATIVO
+      ===================================================================== */
+      const caseView = document.getElementById("caseView");
+      const caseBackBtn = document.getElementById("caseBackBtn");
+
+      const populateCaseView = (project) => {
+        const d = project[lang];
+        const u = UI_COPY[lang];
+        document.getElementById("cvBadge").textContent = project.badge;
+        document.getElementById("cvTitle").textContent = d.title;
+        document.getElementById("cvIntro").textContent = d.intro;
+        document.getElementById("cvRoleLbl").textContent = u.roleLbl;
+        document.getElementById("cvYearLbl").textContent = u.yearLbl;
+        document.getElementById("cvStackLbl").textContent = u.stackLbl;
+        document.getElementById("cvRole").textContent = d.role;
+        document.getElementById("cvYear").textContent = d.year;
+        document.getElementById("cvStack").textContent = d.tools;
+        document.getElementById("cvChLbl").textContent = u.chLbl;
+        document.getElementById("cvSolLbl").textContent = u.solLbl;
+        document.getElementById("cvProcLbl").textContent = u.procLbl;
+        document.getElementById("cvResLbl").textContent = u.resLbl;
+        document.getElementById("cvChallenge").textContent = d.challenge;
+        document.getElementById("cvSolution").textContent = d.solution;
+        document.getElementById("cvResults").textContent = d.results;
+
+        const uniqueImgs = Array.from(new Set(project.frames.map((f) => f.src)));
+        document.getElementById("cvGallery").innerHTML = uniqueImgs.map((src) =>
+          `<figure class="case-shot"><img src="${src}?v=7" alt="${d.title}" /></figure>`
+        ).join("");
+
+        document.getElementById("cvSteps").innerHTML = d.steps.map((s, idx) =>
+          `<li><span>0${idx + 1}</span><p>${s}</p></li>`
+        ).join("");
+
+        caseView.scrollTop = 0;
+      };
+
+      const openCaseWithViewTransition = (project) => {
+        const show = () => {
+          populateCaseView(project);
+          caseView.classList.add("is-open");
+          caseView.setAttribute("aria-hidden", "false");
+          document.body.classList.add("is-modal-open");
+        };
+
+        if (document.startViewTransition && !reduceMotion) {
+          document.startViewTransition(show);
+        } else {
+          show();
+        }
+      };
+
+      const closeCaseWithViewTransition = () => {
+        const hide = () => {
+          caseView.classList.remove("is-open");
+          caseView.setAttribute("aria-hidden", "true");
+          document.body.classList.remove("is-modal-open");
+        };
+
+        if (document.startViewTransition && !reduceMotion) {
+          document.startViewTransition(hide);
+        } else {
+          hide();
+        }
+      };
+
+      caseBackBtn.addEventListener("click", closeCaseWithViewTransition);
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && caseView.classList.contains("is-open")) {
+          closeCaseWithViewTransition();
+        }
+      });
 
       renderManifesto();
       renderIgFeed();
@@ -2119,76 +2276,127 @@
         });
       });
 
-      /* Animaciones GSAP — Transiciones suaves tipo video */
+      /* =====================================================================
+         COREOGRAFÍA GSAP DE TRANSICIONES ENTRE SECCIONES
+         (Doors, Clip Wipe, Iris, Expand & Fade)
+      ===================================================================== */
       if (typeof gsap !== "undefined") {
         gsap.registerPlugin(ScrollTrigger);
 
         if (reduceMotion) {
-          hideLoader();
+          hideDoors();
         } else {
+          /* DOORS PRELOADER */
           const cObj = { v: 0 };
-          const cEl = document.getElementById("shutterCount");
-          gsap.timeline({ onComplete: hideLoader })
+          const cEl = document.getElementById("doorCount");
+          gsap.timeline({ onComplete: hideDoors })
             .to(cObj, {
               v: 100,
-              duration: 0.7,
+              duration: 0.72,
               ease: "power2.inOut",
               onUpdate: () => { cEl.textContent = String(Math.round(cObj.v)).padStart(2, "0") + "%"; }
             })
-            .to(".shutter-top", { yPercent: -102, duration: 0.65, ease: "expo.inOut" })
-            .to(".shutter-bottom", { yPercent: 102, duration: 0.65, ease: "expo.inOut" }, "<")
-            .from(".hero-first", { y: 40, opacity: 0, duration: 0.7, ease: "power3.out" }, "-=0.4")
-            .from(".hero-last", { y: 40, opacity: 0, duration: 0.7, ease: "power3.out" }, "-=0.52")
-            .from(".portrait-aura-card", { y: 50, opacity: 0, scale: 0.96, duration: 0.75, ease: "power3.out" }, "-=0.55");
+            .to(".door-left", { xPercent: -102, duration: 0.7, ease: "expo.inOut" })
+            .to(".door-right", { xPercent: 102, duration: 0.7, ease: "expo.inOut" }, "<")
+            .from(".hero-left > *", { y: 28, opacity: 0, stagger: 0.08, duration: 0.7, ease: "power3.out" }, "-=0.42")
+            .from(".portrait-frame", { y: 48, opacity: 0, duration: 0.75, ease: "power3.out" }, "-=0.6");
 
-          /* Revelado cinematográfico suave en cada escena al hacer scroll */
-          gsap.utils.toArray(".video-scene").forEach((scene) => {
-            if (scene.closest("#home")) return;
-            gsap.from(scene, {
-              y: 36,
-              opacity: 0,
-              scale: 0.985,
-              duration: 0.85,
-              ease: "power3.out",
+          /* CLIP WIPE — Manifiesto Negro */
+          gsap.fromTo("#manifestoSection",
+            { clipPath: "inset(14% 0% 0% 0%)" },
+            {
+              clipPath: "inset(0% 0% 0% 0%)",
+              ease: "none",
               scrollTrigger: {
-                trigger: scene,
-                start: "top 86%",
-                toggleActions: "play none none none"
+                trigger: "#manifestoSection",
+                start: "top 95%",
+                end: "top 25%",
+                scrub: true
               }
-            });
+            }
+          );
+
+          /* IRIS — Apertura circular del Feed de Proyectos */
+          gsap.fromTo("#projects",
+            { clipPath: "circle(18% at 50% 0%)" },
+            {
+              clipPath: "circle(140% at 50% 50%)",
+              ease: "none",
+              scrollTrigger: {
+                trigger: "#projects",
+                start: "top 92%",
+                end: "top 22%",
+                scrub: true
+              }
+            }
+          );
+
+          /* EXPAND & FADE — Sobre Mí Panorámico */
+          gsap.to("#aboutBgPhoto", {
+            scale: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: "#about",
+              start: "top bottom",
+              end: "bottom top",
+              scrub: true
+            }
+          });
+
+          gsap.from("#aboutGlassCard", {
+            y: 44,
+            opacity: 0,
+            scale: 0.96,
+            duration: 0.85,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: "#about",
+              start: "top 68%",
+              once: true
+            }
+          });
+
+          /* FADE + EXPAND — Resultados */
+          gsap.from(".res-glass-card", {
+            y: 30,
+            opacity: 0,
+            scale: 0.95,
+            stagger: 0.08,
+            duration: 0.7,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: ".results-grid",
+              start: "top 82%",
+              once: true
+            }
           });
         }
 
-        /* Cursor minimalista exclusivamente sobre las tarjetas del feed */
+        /* Cursor minimalista exclusivo para las tarjetas del Feed */
         if (isDesktop) {
-          const pill = document.getElementById("cursorPill");
-          const pText = document.getElementById("cursorText");
-          const qx = gsap.quickTo(pill, "left", { duration: 0.14, ease: "power3" });
-          const qy = gsap.quickTo(pill, "top", { duration: 0.14, ease: "power3" });
+          const fc = document.getElementById("feedCursor");
+          const fx = gsap.quickTo(fc, "left", { duration: 0.14, ease: "power3" });
+          const fy = gsap.quickTo(fc, "top", { duration: 0.14, ease: "power3" });
 
           window.addEventListener("mousemove", (e) => {
-            qx(e.clientX);
-            qy(e.clientY);
-            const feedCard = e.target.closest("[data-feed-cursor]");
-            if (feedCard) {
-              pText.textContent = feedCard.getAttribute("data-feed-cursor");
-              pill.classList.add("is-feed-active");
-            } else {
-              pill.classList.remove("is-feed-active");
-            }
+            fx(e.clientX);
+            fy(e.clientY);
+            const onPost = Boolean(e.target.closest(".ig-post")) && !caseView.classList.contains("is-open");
+            fc.classList.toggle("is-visible", onPost);
+            fc.textContent = lang === "en" ? "OPEN CASE ↗" : "VER CASO ↗";
           });
         }
       }
 
-      /* Copiar correo limpio (sin explosión de stickers) */
+      /* Copiar correo */
       const copyBtn = document.getElementById("copyEmailBtn");
       copyBtn.addEventListener("click", () => {
         navigator.clipboard.writeText(EMAIL);
         copyBtn.textContent = UI_COPY[lang].copyDone;
-        setTimeout(() => { copyBtn.textContent = UI_COPY[lang].copyDefault; }, 2300);
+        setTimeout(() => { copyBtn.textContent = UI_COPY[lang].copyDefault; }, 2200);
       });
 
-      /* Switch de idioma EN / ES */
+      /* Switch bilingüe EN / ES */
       document.getElementById("langBtn").addEventListener("click", () => {
         lang = lang === "en" ? "es" : "en";
         document.documentElement.lang = lang;
@@ -2200,7 +2408,6 @@
         copyBtn.textContent = UI_COPY[lang].copyDefault;
         renderManifesto();
         renderIgFeed();
-        if (typeof ScrollTrigger !== "undefined") ScrollTrigger.refresh();
       });
     });
   </script>
